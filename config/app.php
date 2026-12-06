@@ -41,6 +41,10 @@ return [
 
     'debug' => (bool) env('APP_DEBUG', false),
 
+    // Add a Server-Timing header to API responses (app time, database time,
+    // query count) to diagnose a slow server. See App\Http\Middleware\ServerTiming.
+    'server_timing' => (bool) env('SERVER_TIMING', false),
+
     /*
     |--------------------------------------------------------------------------
     | Application URL

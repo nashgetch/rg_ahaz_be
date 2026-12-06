@@ -35,10 +35,6 @@ class GameRoomUpdated implements ShouldBroadcastNow
     /** Never fails the request that triggered it. */
     public static function send(string $roomCode, string $reason = 'updated'): void
     {
-        try {
-            broadcast(new self($roomCode, $reason));
-        } catch (\Throwable $e) {
-            report($e);
-        }
+        \App\Support\Broadcasts::later(new self($roomCode, $reason));
     }
 }

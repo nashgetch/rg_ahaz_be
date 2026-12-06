@@ -1456,7 +1456,7 @@ class MultiplayerController extends Controller
             'inviter' => Auth::user()->only(['id', 'name'])
         ];
         
-        broadcast(new InvitationReceived($invitedUser->id, $invitationData));
+        \App\Support\Broadcasts::later(new InvitationReceived($invitedUser->id, $invitationData));
 
         return response()->json([
             'success' => true,
@@ -1836,7 +1836,7 @@ class MultiplayerController extends Controller
                 'is_replay' => true
             ];
             
-            broadcast(new InvitationReceived($participant->user_id, $invitationData));
+            \App\Support\Broadcasts::later(new InvitationReceived($participant->user_id, $invitationData));
         }
 
         return response()->json([
