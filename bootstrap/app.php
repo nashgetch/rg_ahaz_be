@@ -18,6 +18,9 @@ return Application::configure(basePath: dirname(__DIR__))
             'room.lock' => \App\Http\Middleware\SerializeRoomActions::class,
         ]);
 
+        // First in, last out: it times everything the API does (SERVER_TIMING=true).
+        $middleware->prependToGroup('api', \App\Http\Middleware\ServerTiming::class);
+
         $middleware->redirectGuestsTo(function ($request) {
             // For API routes, always return null to prevent redirects
             if ($request->is('api/*') || 

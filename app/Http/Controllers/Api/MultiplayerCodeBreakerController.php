@@ -264,7 +264,7 @@ class MultiplayerCodeBreakerController extends Controller
                 ]);
 
                 // Broadcast that this player broke the code
-                broadcast(new CodebreakerGameUpdated(
+                \App\Support\Broadcasts::later(new CodebreakerGameUpdated(
                     $room->room_code,
                     'code_broken',
                     Auth::id(),
@@ -325,7 +325,7 @@ class MultiplayerCodeBreakerController extends Controller
             ]);
 
             // Broadcast game update via WebSocket
-            broadcast(new CodebreakerGameUpdated(
+            \App\Support\Broadcasts::later(new CodebreakerGameUpdated(
                 $room->room_code,
                 'guess_made',
                 Auth::id(),
@@ -360,7 +360,7 @@ class MultiplayerCodeBreakerController extends Controller
             ]);
 
             // Broadcast game update via WebSocket
-            broadcast(new CodebreakerGameUpdated(
+            \App\Support\Broadcasts::later(new CodebreakerGameUpdated(
                 $room->room_code,
                 'guess_made',
                 Auth::id(),
@@ -497,7 +497,7 @@ class MultiplayerCodeBreakerController extends Controller
         ]);
 
         // Broadcast hint update via WebSocket
-        broadcast(new CodebreakerGameUpdated(
+        \App\Support\Broadcasts::later(new CodebreakerGameUpdated(
             $room->room_code,
             'hint_used',
             Auth::id(),
@@ -886,7 +886,7 @@ class MultiplayerCodeBreakerController extends Controller
         $winner = $result['final_scores'][0] ?? null;
 
         // Announce only after the result is committed.
-        broadcast(new CodebreakerGameUpdated(
+        \App\Support\Broadcasts::later(new CodebreakerGameUpdated(
             $result['room']->room_code,
             'game_completed',
             null,

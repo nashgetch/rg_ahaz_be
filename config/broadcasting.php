@@ -49,10 +49,21 @@ return [
             'key' => env('REVERB_APP_KEY'),
             'secret' => env('REVERB_APP_SECRET'),
             'app_id' => env('REVERB_APP_ID'),
+            // Where this server sends its updates. On a live server the
+            // browser reaches Reverb through the public domain (REVERB_HOST),
+            // but the app should call it directly on the same machine: set
+            // REVERB_PUBLISH_HOST=127.0.0.1, REVERB_PUBLISH_PORT to the port
+            // Reverb listens on (REVERB_SERVER_PORT) and REVERB_PUBLISH_SCHEME=http.
             'options' => [
-                'host' => env('REVERB_HOST', '127.0.0.1'),
-                'port' => env('REVERB_PORT', 8080),
-                'scheme' => env('REVERB_SCHEME', 'http'),
+                'host' => env('REVERB_PUBLISH_HOST', env('REVERB_HOST', '127.0.0.1')),
+                'port' => env('REVERB_PUBLISH_PORT', env('REVERB_PORT', 8080)),
+                'scheme' => env('REVERB_PUBLISH_SCHEME', env('REVERB_SCHEME', 'http')),
+                'useTLS' => env('REVERB_PUBLISH_SCHEME', env('REVERB_SCHEME', 'http')) === 'https',
+            ],
+            // A slow or unreachable Reverb must not hold a worker for long.
+            'client_options' => [
+                'connect_timeout' => (float) env('REVERB_PUBLISH_CONNECT_TIMEOUT', 1),
+                'timeout' => (float) env('REVERB_PUBLISH_TIMEOUT', 3),
             ],
         ],
 

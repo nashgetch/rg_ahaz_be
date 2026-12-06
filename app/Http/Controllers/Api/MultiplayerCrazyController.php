@@ -274,7 +274,7 @@ class MultiplayerCrazyController extends Controller
                 'card' => $cardsToPlay[0],
                 'new_suit' => $newSuit
             ]);
-            event(new CardDropped($room->room_code, Auth::id(), $cardsToPlay[0], $newSuit));
+            \App\Support\Broadcasts::later(new CardDropped($room->room_code, Auth::id(), $cardsToPlay[0], $newSuit));
         }
 
         // Broadcast turn advancement if it changed
@@ -284,7 +284,7 @@ class MultiplayerCrazyController extends Controller
                 'next_player' => $gameState['current_player'],
                 'direction' => !$gameState['direction']
             ]);
-            event(new TurnAdvanced($room->room_code, $gameState['current_player'], !$gameState['direction']));
+            \App\Support\Broadcasts::later(new TurnAdvanced($room->room_code, $gameState['current_player'], !$gameState['direction']));
         }
 
         // Broadcast shape change if suit was changed
@@ -293,7 +293,7 @@ class MultiplayerCrazyController extends Controller
                 'room_code' => $room->room_code,
                 'new_suit' => $newSuit
             ]);
-            event(new ShapeChanged($room->room_code, $newSuit));
+            \App\Support\Broadcasts::later(new ShapeChanged($room->room_code, $newSuit));
         }
 
         // Broadcast general game update via WebSocket to trigger frontend refresh
@@ -305,7 +305,7 @@ class MultiplayerCrazyController extends Controller
             'turn_advanced' => isset($result['turn_advanced']) ? $result['turn_advanced'] : false
         ]);
         
-        broadcast(new CrazyGameUpdated(
+        \App\Support\Broadcasts::later(new CrazyGameUpdated(
             $room->room_code,
             [], // Don't send full game state - let frontend fetch it
             'card_played',
@@ -412,7 +412,7 @@ class MultiplayerCrazyController extends Controller
         ]);
         
         // Create a simplified broadcast that triggers frontend state refresh
-        broadcast(new CrazyGameUpdated(
+        \App\Support\Broadcasts::later(new CrazyGameUpdated(
             $room->room_code,
             [], // Don't send full game state - let frontend fetch it
             'card_drawn',
@@ -501,7 +501,7 @@ class MultiplayerCrazyController extends Controller
             'room_code' => $room->room_code,
             'player_id' => Auth::id()
         ]);
-        event(new QeregnAnnounced($room->room_code, Auth::id()));
+        \App\Support\Broadcasts::later(new QeregnAnnounced($room->room_code, Auth::id()));
 
         // Broadcast general game update via WebSocket to trigger frontend refresh
         \Log::info('Broadcasting CrazyGameUpdated (qeregn_declared) event', [
@@ -510,7 +510,7 @@ class MultiplayerCrazyController extends Controller
             'player_id' => Auth::id()
         ]);
         
-        broadcast(new CrazyGameUpdated(
+        \App\Support\Broadcasts::later(new CrazyGameUpdated(
             $room->room_code,
             [], // Don't send full game state - let frontend fetch it
             'qeregn_declared',
@@ -612,7 +612,7 @@ class MultiplayerCrazyController extends Controller
         $room->update(['game_state' => $gameState]);
 
         // Broadcast specific penalty event
-        event(new PenaltyApplied($room->room_code, $gameState['players'][$targetIndex]['user_id'], 2, 'crazy_call'));
+        \App\Support\Broadcasts::later(new PenaltyApplied($room->room_code, $gameState['players'][$targetIndex]['user_id'], 2, 'crazy_call'));
 
         // Broadcast general game update via WebSocket to trigger frontend refresh
         \Log::info('Broadcasting CrazyGameUpdated (crazy_called) event', [
@@ -622,7 +622,7 @@ class MultiplayerCrazyController extends Controller
             'target_player' => $targetIndex
         ]);
         
-        broadcast(new CrazyGameUpdated(
+        \App\Support\Broadcasts::later(new CrazyGameUpdated(
             $room->room_code,
             [], // Don't send full game state - let frontend fetch it
             'crazy_called',
@@ -733,7 +733,7 @@ class MultiplayerCrazyController extends Controller
             'penalty_count' => $penaltyCount
         ]);
         
-        broadcast(new CrazyGameUpdated(
+        \App\Support\Broadcasts::later(new CrazyGameUpdated(
             $room->room_code,
             [], // Don't send full game state - let frontend fetch it
             'penalty_faced',
@@ -861,7 +861,7 @@ class MultiplayerCrazyController extends Controller
             'new_current_player' => $gameState['current_player']
         ]);
         
-        broadcast(new CrazyGameUpdated(
+        \App\Support\Broadcasts::later(new CrazyGameUpdated(
             $room->room_code,
             [], // Don't send full game state - let frontend fetch it
             'turn_passed',
@@ -1271,7 +1271,7 @@ class MultiplayerCrazyController extends Controller
     private function announce(MultiplayerRoom $room, string $action, ?array $notification = null): void
     {
         try {
-            broadcast(new CrazyGameUpdated($room->room_code, [], $action, null, null, $notification));
+            \App\Support\Broadcasts::later(new CrazyGameUpdated($room->room_code, [], $action, null, null, $notification));
         } catch (\Throwable $e) {
             report($e);
         }

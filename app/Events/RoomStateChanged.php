@@ -52,10 +52,6 @@ class RoomStateChanged implements ShouldBroadcastNow
      */
     public static function send(string $roomCode, string $type, ?int $userId = null, ?string $userName = null): void
     {
-        try {
-            broadcast(new self($roomCode, $type, $userId, $userName));
-        } catch (\Throwable $e) {
-            report($e);
-        }
+        \App\Support\Broadcasts::later(new self($roomCode, $type, $userId, $userName));
     }
 }
