@@ -9,7 +9,10 @@ use App\Models\MultiplayerParticipant;
 use App\Models\User;
 use App\Services\StrictBettingService;
 use App\Events\InvitationReceived;
-use App\Events\LobbyUpdated;
+use App\Events\RoomStateChanged;
+use App\Support\RoomLock;
+use Illuminate\Support\Facades\Cache;
+use App\Multiplayer\GameRegistry;
 use Illuminate\Http\Request;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Support\Facades\Auth;
@@ -39,6 +42,8 @@ class MultiplayerController extends Controller
             $query = MultiplayerRoom::with(['host:id,name', 'game:id,title,slug', 'participants.user:id,name'])
                 ->public()
                 ->joinable()
+                // Matchmaking rooms fill themselves; they are not for browsing.
+                ->where(fn ($q) => $q->whereNull('game_config->quick_match')->orWhere('game_config->quick_match', false))
                 ->orderBy('created_at', 'desc');
         } else {
             // Show only rooms user is in or invited to
@@ -81,6 +86,148 @@ class MultiplayerController extends Controller
     }
 
     /**
+     * Open games: every public room that is waiting with a free seat, whether
+     * its host tapped "play now" or made a room. This is what lets one player
+     * see another who is looking for an opponent, and join them.
+     */
+    public function open(Request $request): JsonResponse
+    {
+        $user = Auth::user();
+
+        $rooms = $this->openRoomsFor($user)
+            ->when($request->filled('game_id'), fn ($q) => $q->where('game_id', (int) $request->game_id))
+            ->with(['host:id,name', 'game:id,title,slug,token_cost,config'])
+            ->limit(30)
+            ->get();
+
+        return response()->json([
+            'success' => true,
+            'data' => $rooms->map(fn (MultiplayerRoom $room) => [
+                'room_code' => $room->room_code,
+                'room_name' => $room->room_name,
+                'quick_match' => (bool) ($room->game_config['quick_match'] ?? false),
+                'variant' => $room->game_config['options']['variant'] ?? null,
+                'current_players' => (int) $room->current_players,
+                'max_players' => (int) $room->max_players,
+                'host' => ['name' => $room->host?->name],
+                'game' => [
+                    'id' => $room->game->id,
+                    'slug' => $room->game->slug,
+                    'title' => $room->game->title,
+                    'token_cost' => (int) $room->game->token_cost,
+                    'winner_prize' => (int) $room->game->getConfigValue('winner_prize', 0),
+                ],
+                'waiting_since' => $room->created_at,
+            ])->values(),
+        ]);
+    }
+
+    /**
+     * Join any open game: the one that has been waiting longest and that the
+     * player can afford. Optionally only for one game.
+     */
+    public function joinAny(Request $request): JsonResponse
+    {
+        $data = $request->validate(['game_id' => 'sometimes|integer|exists:games,id']);
+        $user = Auth::user();
+
+        if ($seated = $this->seatedElsewhere($user)) {
+            return $seated;
+        }
+
+        $candidates = $this->openRoomsFor($user)
+            ->when(isset($data['game_id']), fn ($q) => $q->where('game_id', $data['game_id']))
+            ->with('game')
+            ->limit(10)
+            ->get();
+
+        foreach ($candidates as $candidate) {
+            if (!$user->canAffordWithLocked((int) $candidate->game->token_cost)) {
+                continue;
+            }
+
+            try {
+                // The room may fill or close between listing it and reaching it: try the next.
+                $response = RoomLock::block($candidate->room_code, fn () => $this->join($request, $candidate->room_code));
+            } catch (\Illuminate\Contracts\Cache\LockTimeoutException) {
+                continue;
+            }
+
+            if ($response->isSuccessful()) {
+                RoomStateChanged::send($candidate->room_code, 'join', $user->id, $user->name);
+
+                return $response;
+            }
+        }
+
+        return response()->json([
+            'success' => false,
+            'message' => 'Nobody is waiting for a game right now. Start one and others can join you.',
+        ], 404);
+    }
+
+    /** Public rooms that are waiting, have a free seat and do not already hold this player. Longest wait first. */
+    private function openRoomsFor(User $user)
+    {
+        return MultiplayerRoom::query()
+            ->public()
+            ->joinable()
+            ->whereNull('password')
+            ->whereHas('game', fn ($q) => $q->where('enabled', true))
+            ->whereDoesntHave('participants', fn ($q) => $q->where('user_id', $user->id))
+            ->orderBy('created_at');
+    }
+
+    /** A 409 pointing at the room the player is already seated in, or null. */
+    private function seatedElsewhere(User $user, ?int $exceptRoomId = null): ?JsonResponse
+    {
+        $current = MultiplayerParticipant::query()
+            ->where('user_id', $user->id)
+            ->whereNotIn('status', ['invited', 'finished'])
+            ->when($exceptRoomId, fn ($q) => $q->where('room_id', '!=', $exceptRoomId))
+            ->whereHas('room', fn ($q) => $q->whereIn('status', ['waiting', 'starting', 'in_progress']))
+            ->with('room:id,room_code,status')
+            ->first();
+
+        if (!$current?->room) {
+            return null;
+        }
+
+        return response()->json([
+            'success' => false,
+            'message' => 'You are already in a room. Finish or leave it first.',
+            'data' => ['room_code' => $current->room->room_code, 'room_status' => $current->room->status],
+        ], 409);
+    }
+
+    /**
+     * Take a seat in a "play now" room: the entry fee is paid and the player
+     * is ready at once, and the game starts by itself when the last seat
+     * fills. The caller holds the room lock.
+     *
+     * @return bool whether the game started
+     */
+    private function seatInQuickRoom(MultiplayerRoom $room, User $user, ?MultiplayerParticipant $invited = null): bool
+    {
+        return DB::transaction(function () use ($room, $user, $invited) {
+            if ($invited) {
+                $invited->update(['status' => 'joined', 'joined_at' => now()]);
+                $room->increment('current_players');
+                $participant = $invited;
+            } else {
+                $participant = $room->addParticipant($user);
+            }
+
+            $user->spendTokens((int) $room->game->token_cost, "Multiplayer {$room->game->title} - Entry Fee");
+            $participant->markReady();
+
+            $room->refresh();
+
+            return $room->current_players >= $room->max_players && $room->startGame();
+        });
+    }
+
+    /**
      * Get user's active room if they're in one
      */
     public function getMyActiveRoom(): JsonResponse
@@ -89,9 +236,11 @@ class MultiplayerController extends Controller
         
         $activeParticipant = MultiplayerParticipant::with(['room.game:id,title,slug', 'room.host:id,name'])
             ->where('user_id', $user->id)
+            ->whereNotIn('status', ['invited', 'finished'])
             ->whereHas('room', function ($query) {
                 $query->whereIn('status', ['waiting', 'starting', 'in_progress']);
             })
+            ->latest('id')
             ->first();
 
         if (!$activeParticipant) {
@@ -130,7 +279,9 @@ class MultiplayerController extends Controller
             'max_players' => 'required|integer|min:2|max:8',
             'game_duration' => 'required|in:rush,normal',
             'is_private' => 'boolean',
-            'password' => 'nullable|string|min:4|max:20'
+            'password' => 'nullable|string|min:4|max:20',
+            'options' => 'sometimes|array',
+            'options.variant' => 'sometimes|string|max:30',
         ]);
 
         if ($validator->fails()) {
@@ -203,14 +354,15 @@ class MultiplayerController extends Controller
             'game_id' => $request->game_id,
             'room_name' => $request->room_name,
             'description' => $request->description,
-            'max_players' => $request->max_players,
+            // Never more seats than the game can hold (a duel is two players).
+            'max_players' => min((int) $request->max_players, (int) $game->getConfigValue('max_players', 8)),
             'current_players' => 0,
             'status' => 'waiting',
             'game_duration' => $request->game_duration,
             'duration_minutes' => $durationMinutes,
             'is_private' => $request->is_private ?? false,
             'password' => $request->password ? Hash::make($request->password) : null,
-            'game_config' => $game->config ?? []
+            'game_config' => array_merge($game->config ?? [], ['options' => $this->roomOptions($game, (array) $request->input('options', []))]),
         ]);
 
         // Add host as first participant
@@ -223,6 +375,113 @@ class MultiplayerController extends Controller
                 'room' => $room->load(['host:id,name', 'game:id,title,slug,mechanic', 'participants.user:id,name']),
                 'share_url' => $room->getShareUrl()
             ]
+        ]);
+    }
+
+    /**
+     * "Play now": pair the player with someone already waiting for the same
+     * game (and rules), or open a room and wait for the next player. There is
+     * nothing to set up: the entry fee is paid on joining and the game starts
+     * by itself the moment the room has its players.
+     */
+    public function quickMatch(Request $request): JsonResponse
+    {
+        $data = $request->validate([
+            'game_id' => 'required|integer|exists:games,id',
+            'options' => 'sometimes|array',
+            'options.variant' => 'sometimes|string|max:30',
+        ]);
+
+        $user = Auth::user();
+        $game = Game::find($data['game_id']);
+
+        if (!$game->enabled || !GameRegistry::has($game->slug)) {
+            return response()->json(['success' => false, 'message' => 'Play now is not available for this game.'], 400);
+        }
+
+        // Already seated somewhere? Send them back there instead of double-booking.
+        $current = MultiplayerParticipant::query()
+            ->where('user_id', $user->id)
+            ->whereNotIn('status', ['invited', 'finished'])
+            ->whereHas('room', fn ($q) => $q->whereIn('status', ['waiting', 'starting', 'in_progress']))
+            ->with('room:id,room_code,status')
+            ->first();
+
+        if ($current?->room) {
+            return response()->json([
+                'success' => false,
+                'message' => 'You are already in a room. Finish or leave it first.',
+                'data' => ['room_code' => $current->room->room_code, 'room_status' => $current->room->status],
+            ], 409);
+        }
+
+        $canPlay = $this->bettingService->canUserStartNewGame($user);
+        if (!$canPlay['can_play']) {
+            return response()->json(['success' => false, 'message' => $canPlay['message'], 'reason' => $canPlay['reason']], 400);
+        }
+
+        $entryFee = (int) $game->token_cost;
+        if (!$user->canAffordWithLocked($entryFee)) {
+            return response()->json(['success' => false, 'message' => "You need {$entryFee} tokens to play this game."], 400);
+        }
+
+        $options = $this->roomOptions($game, (array) ($data['options'] ?? []));
+        $seats = max(2, (int) $game->getConfigValue('quick_match_players', 2));
+
+        try {
+            // One matchmaker per game at a time, so two players arriving together
+            // are paired with each other instead of each opening an empty room.
+            [$room, $started] = Cache::lock("quick-match:{$game->id}", 10)->block(5, function () use ($user, $game, $options, $seats, $entryFee) {
+                $open = MultiplayerRoom::query()
+                    ->where('game_id', $game->id)
+                    ->where('status', 'waiting')
+                    ->where('is_private', false)
+                    ->where('game_config->quick_match', true)
+                    ->when(isset($options['variant']), fn ($q) => $q->where('game_config->options->variant', $options['variant']))
+                    ->whereColumn('current_players', '<', 'max_players')
+                    ->whereDoesntHave('participants', fn ($q) => $q->where('user_id', $user->id))
+                    ->orderBy('created_at')
+                    ->first();
+
+                $room = $open ?? MultiplayerRoom::create([
+                    'host_user_id' => $user->id,
+                    'game_id' => $game->id,
+                    'room_name' => $game->title,
+                    'max_players' => $seats,
+                    'current_players' => 0,
+                    'status' => 'waiting',
+                    'game_duration' => 'normal',
+                    'duration_minutes' => 5,
+                    'is_private' => false,
+                    'game_config' => array_merge($game->config ?? [], ['options' => $options, 'quick_match' => true]),
+                ]);
+
+                // Seat the player under the room's own lock, like any other room action.
+                return RoomLock::block($room->room_code, function () use ($room, $user, $game, $entryFee, $open) {
+                    $room->refresh();
+
+                    return DB::transaction(function () use ($room, $user, $game, $entryFee, $open) {
+                        $participant = $room->addParticipant($user, $open === null);
+                        $user->spendTokens($entryFee, "Multiplayer {$game->title} - Entry Fee");
+                        $participant->markReady();
+
+                        $room->refresh();
+                        $started = $room->current_players >= $room->max_players && $room->startGame();
+
+                        return [$room, $started];
+                    });
+                });
+            });
+        } catch (\Illuminate\Contracts\Cache\LockTimeoutException) {
+            return response()->json(['success' => false, 'message' => 'Matchmaking is busy. Please try again.'], 409);
+        }
+
+        RoomStateChanged::send($room->room_code, $started ? 'start' : 'join', $user->id, $user->name);
+
+        return response()->json([
+            'success' => true,
+            'message' => $started ? 'Opponent found!' : 'Looking for an opponent...',
+            'data' => ['room_code' => $room->room_code, 'matched' => $started, 'status' => $room->fresh()->status],
         ]);
     }
 
@@ -248,17 +507,13 @@ class MultiplayerController extends Controller
         if ($participant) {
             return response()->json([
                 'success' => true,
-                'data' => $room,
+                'data' => array_merge($room->toArray(), ['allows_bets' => $this->allowsBets($room)]),
             ]);
         }
 
-        if ($room->is_private) {
-            return response()->json([
-                'success' => false,
-                'message' => 'You do not have access to this room',
-            ], 403);
-        }
-
+        // Anyone holding the room code may see the join preview (never the
+        // players or game state). A private room is protected by its password,
+        // which the join endpoint checks.
         $joinablePublicPreview = $room->status === 'waiting'
             && $room->current_players < $room->max_players;
 
@@ -291,7 +546,9 @@ class MultiplayerController extends Controller
             'max_players' => $room->max_players,
             'current_players' => $room->current_players,
             'is_private' => $room->is_private,
+            'requires_password' => $room->is_private && !empty($room->password),
             'game_duration' => $room->game_duration,
+            'quick_match' => (bool) ($room->game_config['quick_match'] ?? false),
             'host' => $room->host,
             'game' => $game,
             'entry_fee' => $game?->token_cost ?? 0,
@@ -356,6 +613,21 @@ class MultiplayerController extends Controller
             ], 400);
         }
 
+        // A "play now" room has nothing to set up: joining it is playing.
+        if ($room->game_config['quick_match'] ?? false) {
+            if ($seated = $this->seatedElsewhere($user, $room->id)) {
+                return $seated;
+            }
+
+            $started = $this->seatInQuickRoom($room, $user);
+
+            return response()->json([
+                'success' => true,
+                'message' => $started ? 'Opponent found!' : 'You are in. Waiting for one more player...',
+                'data' => ['room_code' => $room->room_code, 'matched' => $started, 'quick_match' => true, 'status' => $room->fresh()->status],
+            ]);
+        }
+
         // Add participant (tokens will be deducted when they mark as ready)
         $room->addParticipant($user);
 
@@ -390,16 +662,49 @@ class MultiplayerController extends Controller
             ], 400);
         }
 
-        // Handle abandonment penalties if game is in progress and there are active bets
-        if ($room->status === 'in_progress' && $room->has_active_bets) {
-            $abandonmentResult = $this->bettingService->handlePlayerAbandonment($room, $participant, 'left_room');
-            
-            $message = 'Left room';
-            if ($abandonmentResult['penalty_applied']) {
-                $message .= sprintf(' (Penalty: %.2f tokens for abandoning active bet)', $abandonmentResult['penalty_amount']);
-            }
+        // Leaving a running game is a forfeit: the game carries on (or ends)
+        // without this player, their seat stays on record for the result, and
+        // any stake they put in stays in the pot for the winner.
+        if (in_array($room->status, ['starting', 'in_progress'], true)) {
+            $controller = match ($room->game?->slug) {
+                'crazy' => app(MultiplayerCrazyController::class),
+                'codebreaker' => app(MultiplayerCodeBreakerController::class),
+                default => GameRegistry::has($room->game?->slug) ? app(GameRoomController::class) : null,
+            };
+
+            $controller?->abandon($room, $user->id);
+
+            return response()->json([
+                'success' => true,
+                'message' => 'You left the game and forfeited it.'
+            ]);
         } else {
             $message = 'Successfully left room';
+
+            if ($room->status === 'waiting') {
+                DB::transaction(function () use ($room, $participant, $user, &$message) {
+                    // Nothing has been played yet: release the stake locked for this room...
+                    $stake = (float) ($participant->locked_tokens ?? 0);
+                    if ($stake > 0) {
+                        $user->unlockTokensFromBet($stake);
+                        $participant->update(['locked_tokens' => 0, 'bet_amount' => 0]);
+                        $remainingPool = max(0, (float) $room->total_bet_pool - $stake);
+                        $room->update([
+                            'total_bet_pool' => $remainingPool,
+                            'has_active_bets' => $remainingPool > 0,
+                        ]);
+                    }
+
+                    // ...and give back the entry fee paid when readying up.
+                    $entryFee = (int) $room->game->token_cost;
+                    if ($participant->status === 'ready' && $entryFee > 0) {
+                        $user->awardTokens($entryFee, 'refund', "Multiplayer {$room->game->title} - Entry Fee refund", [
+                            'room_code' => $room->room_code,
+                        ]);
+                        $message = 'Left room. Entry fee of ' . $entryFee . ' tokens refunded.';
+                    }
+                });
+            }
         }
         
         if (!$room->removeParticipant($user)) {
@@ -447,11 +752,18 @@ class MultiplayerController extends Controller
             ]);
         }
 
-        $user = Auth::user();
+        if ($room->status !== 'waiting' || $participant->status !== 'joined') {
+            return response()->json([
+                'success' => false,
+                'message' => 'You can only ready up while the room is waiting to start'
+            ], 400);
+        }
+
+        $user = Auth::user()->fresh();
         $tokenCost = (int) $room->game->token_cost;
 
-        // Check if user has enough tokens
-        if ($user->tokens_balance < $tokenCost) {
+        // Check if user has enough tokens (tokens locked in a bet are not spendable)
+        if (!$user->canAffordWithLocked($tokenCost)) {
             return response()->json([
                 'success' => false,
                 'message' => 'Insufficient tokens to ready up. You need ' . $tokenCost . ' tokens to play.'
@@ -534,12 +846,6 @@ class MultiplayerController extends Controller
                 ->update(['created_at' => $baseTime->copy()->addSeconds($index)]);
         }
 
-        // Broadcast the shuffle to all players
-        broadcast(new LobbyUpdated($room->room_code, [
-            'type' => 'players_shuffled',
-            'user' => Auth::user()->only(['id', 'name']),
-            'room' => $room->fresh()->load(['participants.user:id,name', 'host:id,name', 'game:id,title,slug'])
-        ]));
 
         return response()->json([
             'success' => true,
@@ -662,6 +968,13 @@ class MultiplayerController extends Controller
             ], 400);
         }
 
+        if (!$this->allowsBets($room)) {
+            return response()->json([
+                'success' => false,
+                'message' => 'This game is played without bets'
+            ], 400);
+        }
+
         if ($room->status !== 'waiting') {
             return response()->json([
                 'success' => false,
@@ -691,8 +1004,8 @@ class MultiplayerController extends Controller
 
         // Check if all players have enough XP for this bet
         $insufficientPlayers = [];
-        foreach ($room->participants as $p) {
-            if ($p->user->tokens_balance < $betAmount) {
+        foreach ($room->participants()->where('status', '!=', 'invited')->with('user')->get() as $p) {
+            if (!$p->user->canAffordWithLocked((float) $betAmount)) {
                 $insufficientPlayers[] = $p->user->name;
             }
         }
@@ -734,7 +1047,7 @@ class MultiplayerController extends Controller
             'message' => "Bet proposal of {$betAmount} XP sent to all players",
             'data' => [
                 'bet_proposal' => $betProposal,
-                'total_participants' => $room->participants()->count()
+                'total_participants' => $room->participants()->where('status', '!=', 'invited')->count()
             ]
         ]);
     }
@@ -819,7 +1132,7 @@ class MultiplayerController extends Controller
             'responded_at' => now()->toISOString()
         ];
 
-        $totalParticipants = $room->participants()->count();
+        $totalParticipants = $room->participants()->where('status', '!=', 'invited')->count();
         $totalResponses = count($betProposal['responses']);
         $acceptedResponses = collect($betProposal['responses'])->where('response', 'accepted')->count();
 
@@ -852,11 +1165,7 @@ class MultiplayerController extends Controller
             // Use strict betting service to lock tokens and set up enforcement
             $this->bettingService->lockBetTokens($room, $betProposal['amount']);
             
-            // Update participant bet amounts
-            foreach ($room->participants as $p) {
-                $p->update(['bet_amount' => $betProposal['amount']]);
-            }
-
+            $room->refresh();
             $totalPot = $room->total_bet_pool;
 
             $room->update([
@@ -914,6 +1223,17 @@ class MultiplayerController extends Controller
                 'success' => false,
                 'message' => 'You cannot start this game'
             ], 403);
+        }
+
+        $notReady = $room->participants
+            ->where('status', '!=', 'invited')
+            ->where('status', '!=', 'ready');
+
+        if ($notReady->isNotEmpty()) {
+            return response()->json([
+                'success' => false,
+                'message' => 'All players must be ready before the game can start'
+            ], 400);
         }
 
         if (!$room->startGame()) {
@@ -977,6 +1297,16 @@ class MultiplayerController extends Controller
             ], 400);
         }
 
+
+        // Crazy and Code Breaker are scored on the server by their own
+        // controllers; a client may not report its own progress or score.
+        if ($this->isServerAuthoritative($room)) {
+            return response()->json([
+                'success' => false,
+                'message' => 'This game does not accept client-reported results'
+            ], 400);
+        }
+
         $participant->updateProgress($request->progress);
         
         if ($request->has('score')) {
@@ -1022,6 +1352,15 @@ class MultiplayerController extends Controller
             return response()->json([
                 'success' => false,
                 'message' => 'You are not in this room'
+            ], 400);
+        }
+
+        // Crazy and Code Breaker are scored on the server by their own
+        // controllers; a client may not report its own progress or score.
+        if ($this->isServerAuthoritative($room)) {
+            return response()->json([
+                'success' => false,
+                'message' => 'This game does not accept client-reported results'
             ], 400);
         }
 
@@ -1209,6 +1548,7 @@ class MultiplayerController extends Controller
             if ($room->final_scores && is_array($room->final_scores)) {
                 $room->leaderboard = collect($room->final_scores)->map(function ($score) {
                     return [
+                        'user_id' => $score['user_id'] ?? null,
                         'username' => $score['username'],
                         'score' => $score['score'],
                         'rank' => $score['rank'],
@@ -1221,9 +1561,20 @@ class MultiplayerController extends Controller
             }
         }
 
+        // Lifetime totals, independent of which page is being viewed.
+        $earned = (int) $user->transactions()
+            ->where('type', 'prize')
+            ->where('description', 'like', 'Multiplayer %')
+            ->sum('amount');
+
         return response()->json([
             'success' => true,
             'data' => $roomsData,
+            'stats' => [
+                'total_games' => $rooms->total(),
+                'total_wins' => MultiplayerRoom::where('status', 'completed')->where('winner_user_id', $user->id)->count(),
+                'total_tokens_won' => $earned,
+            ],
             'pagination' => [
                 'current_page' => $rooms->currentPage(),
                 'total_pages' => $rooms->lastPage(),
@@ -1242,8 +1593,8 @@ class MultiplayerController extends Controller
         
         $invitations = MultiplayerParticipant::with([
             'room' => function ($query) {
-                $query->select('id', 'room_code', 'room_name', 'description', 'host_user_id', 'game_id', 'current_players', 'max_players', 'status')
-                      ->with(['host:id,name', 'game:id,title,slug']);
+                $query->select('id', 'room_code', 'room_name', 'description', 'host_user_id', 'game_id', 'game_duration', 'current_players', 'max_players', 'status', 'final_scores')
+                      ->with(['host:id,name', 'game:id,title,slug,token_cost']);
             }
         ])
         ->where('user_id', $user->id)
@@ -1261,6 +1612,8 @@ class MultiplayerController extends Controller
                     'invitation_id' => $invitation->id,
                     'room' => $invitation->room,
                     'invited_at' => $invitation->created_at,
+                    'inviter' => $invitation->room->host,
+                    'entry_fee' => (int) ($invitation->room->game->token_cost ?? 0),
                     'share_url' => $invitation->room->getShareUrl(),
                     'is_replay' => $invitation->room->final_scores !== null // If final_scores exist, it's a replay
                 ];
@@ -1323,18 +1676,42 @@ class MultiplayerController extends Controller
                 ], 400);
             }
 
+            // Invited into a "play now" room: accepting is playing.
+            if ($invitation->room->game_config['quick_match'] ?? false) {
+                if ($seated = $this->seatedElsewhere($user, $invitation->room->id)) {
+                    return $seated;
+                }
+
+                $room = $invitation->room;
+                $started = RoomLock::block($room->room_code, function () use ($room, $user, $invitation) {
+                    $room->refresh();
+                    if ($room->status !== 'waiting' || $room->current_players >= $room->max_players) {
+                        return null;
+                    }
+
+                    return $this->seatInQuickRoom($room, $user, $invitation);
+                });
+
+                if ($started === null) {
+                    return response()->json(['success' => false, 'message' => 'Room is now full'], 400);
+                }
+
+                RoomStateChanged::send($room->room_code, $started ? 'start' : 'invitation_accepted', $user->id, $user->name);
+
+                return response()->json([
+                    'success' => true,
+                    'message' => $started ? 'Opponent found!' : 'You are in. Waiting for one more player...',
+                    'data' => ['room' => $room->fresh()->load(['host:id,name', 'game:id,title,slug', 'participants.user:id,name']), 'matched' => $started],
+                ]);
+            }
+
             // Accept invitation (tokens will be deducted when marking as ready)
             $invitation->update(['status' => 'joined']);
             
             // Now increment current_players count
             $invitation->room->increment('current_players');
             
-            // Broadcast room update to all participants
-            broadcast(new LobbyUpdated($invitation->room->room_code, [
-                'type' => 'player_joined',
-                'user' => $user->only(['id', 'name']),
-                'room' => $invitation->room->fresh()->load(['participants.user:id,name', 'host:id,name', 'game:id,title,slug'])
-            ]));
+            RoomStateChanged::send($invitation->room->room_code, 'invitation_accepted', $user->id, $user->name);
             
             return response()->json([
                 'success' => true,
@@ -1347,14 +1724,8 @@ class MultiplayerController extends Controller
             // Decline invitation
             $room = $invitation->room; // Store room before deletion
             $invitation->delete();
-            $room->decrement('current_players');
             
-            // Broadcast to host that invitation was declined
-            broadcast(new LobbyUpdated($room->room_code, [
-                'type' => 'invitation_declined',
-                'user' => $user->only(['id', 'name']),
-                'room' => $room->fresh()->load(['participants.user:id,name', 'host:id,name', 'game:id,title,slug'])
-            ]));
+            RoomStateChanged::send($room->room_code, 'invitation_declined', $user->id, $user->name);
             
             return response()->json([
                 'success' => true,
@@ -1423,6 +1794,7 @@ class MultiplayerController extends Controller
             'winner_user_id' => null,
             'final_scores' => null,
             'total_bet_pool' => 0, // Clear betting pool
+            'has_active_bets' => false,
             'current_players' => 1 // Reset to host only
         ]);
 
@@ -1550,5 +1922,37 @@ class MultiplayerController extends Controller
                 'message' => 'Replay invitation declined'
             ]);
         }
+    }
+
+    /**
+     * Games whose state and scoring live entirely on the server.
+     */
+    private function isServerAuthoritative(MultiplayerRoom $room): bool
+    {
+        return in_array($room->game?->slug, ['crazy', 'codebreaker'], true) || GameRegistry::has($room->game?->slug);
+    }
+
+    /**
+     * The host's choices for this room, limited to what the game offers.
+     * A game lists its choices in its config, for example
+     * 'variants' => ['tankegna', 'egregna']; the first one is the default.
+     */
+    private function roomOptions(Game $game, array $requested): array
+    {
+        $variants = (array) $game->getConfigValue('variants', []);
+
+        if ($variants === []) {
+            return [];
+        }
+
+        $variant = $requested['variant'] ?? null;
+
+        return ['variant' => in_array($variant, $variants, true) ? $variant : $variants[0]];
+    }
+
+    /** Token bets exist only on the two original games; newer games have no stakes. */
+    private function allowsBets(MultiplayerRoom $room): bool
+    {
+        return in_array($room->game?->slug, ['crazy', 'codebreaker'], true);
     }
 }

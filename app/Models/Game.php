@@ -97,7 +97,7 @@ class Game extends Model
         }
 
         $maxReward = max(1, (int) $this->max_score_reward);
-        $maxScore = (int) $this->getConfigValue('max_score', 1000);
+        $maxScore = (int) $this->getConfigValue('max_score', config("games.reward_max_score.{$this->slug}", 1000));
         $maxScore = max(100, $maxScore);
 
         $normalized = min(1, $score / $maxScore);
@@ -112,6 +112,6 @@ class Game extends Model
      */
     public function generateSeed(): string
     {
-        return md5($this->slug . time() . random_int(1000, 9999));
+        return \App\Support\RoundSeed::generate();
     }
 }

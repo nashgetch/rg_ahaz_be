@@ -13,9 +13,45 @@ return [
     |
     */
 
+    /*
+    | Multiplayer housekeeping (see the multiplayer:sweep command)
+    */
+    'multiplayer' => [
+        // A waiting room nobody has touched for this long is closed and refunded.
+        'idle_room_minutes' => env('MULTIPLAYER_IDLE_ROOM_MINUTES', 30),
+        // A started room that is still running this long after it began is closed.
+        'max_game_minutes' => env('MULTIPLAYER_MAX_GAME_MINUTES', 90),
+    ],
+
     'default_token_cost' => env('GAME_DEFAULT_TOKEN_COST', 10),
     'winner_token_reward' => env('GAME_WINNER_TOKEN_REWARD', 50),
     'daily_bonus_tokens' => env('GAME_DAILY_BONUS_TOKENS', 10),
+
+    /*
+    | Streaks and missions count days in the players' timezone, not the server's.
+    */
+    'daily_timezone' => env('GAME_DAILY_TIMEZONE', 'Africa/Addis_Ababa'),
+
+    /*
+    | Daily missions: one is offered from each slot per day, turning over with
+    | the calendar. `measure` is what is counted today: rounds (solo games
+    | finished), games (different solo games), versus (multiplayer games
+    | finished), wins (multiplayer wins), beat_best (beat an earlier best score).
+    */
+    'daily_missions' => [
+        [
+            ['key' => 'play_3', 'measure' => 'rounds', 'target' => 3, 'reward' => 5],
+            ['key' => 'two_games', 'measure' => 'games', 'target' => 2, 'reward' => 5],
+        ],
+        [
+            ['key' => 'finish_challenge', 'measure' => 'versus', 'target' => 1, 'reward' => 5],
+            ['key' => 'win_challenge', 'measure' => 'wins', 'target' => 1, 'reward' => 10],
+        ],
+        [
+            ['key' => 'beat_best', 'measure' => 'beat_best', 'target' => 1, 'reward' => 10],
+            ['key' => 'play_5', 'measure' => 'rounds', 'target' => 5, 'reward' => 10],
+        ],
+    ],
 
     'games' => [
         'word-grid-blitz' => [
@@ -37,6 +73,10 @@ return [
             'min_players' => 2,
             'cards_per_player' => 5,
             'decks' => 2,
+            // Seconds a player has to act before the server plays for them,
+            // and how many turns in a row they may miss before forfeiting.
+            'turn_seconds' => env('CRAZY_TURN_SECONDS', 30),
+            'max_missed_turns' => 3,
             'enabled' => true,
         ],
         'number-merge-2048' => [
@@ -125,6 +165,55 @@ return [
             'max_safe_tiles' => 22, // 25 - 3 bombs
             'enabled' => true,
         ],
+    ],
+
+    /*
+    |--------------------------------------------------------------------------
+    | Reward Scale
+    |--------------------------------------------------------------------------
+    |
+    | The score at which a round pays the game's full `max_score_reward`.
+    | Rewards scale linearly below it. Set to roughly what an excellent player
+    | reaches, so the maximum is something to aim for rather than the norm.
+    | A `max_score` in the game's own database config takes precedence.
+    |
+    */
+    'reward_max_score' => [
+        'word-grid-blitz'   => 1500,
+        'letter-leap'       => 2000,
+        'number-merge-2048' => 20000,
+        'math-sprint-duel'  => 2500,
+        'rapid-recall'      => 8000,
+        'pixel-reveal'      => 20000,
+        'geo-sprint'        => 15000,
+        'codebreaker'       => 1900,
+        'hangman'           => 1700,
+    ],
+
+    /*
+    |--------------------------------------------------------------------------
+    | Score Plausibility Limits
+    |--------------------------------------------------------------------------
+    |
+    | For games that are played on the client and report a final score. A
+    | submission is rejected and the round flagged when the score is above
+    | `max_score`, arrives sooner than `min_seconds` after the round started,
+    | or exceeds `max_per_second` measured against the SERVER's clock.
+    |
+    | Limits are deliberately loose (several times what the scoring rules
+    | allow a fast human) so honest players are never flagged. They stop
+    | arbitrary numbers, not skilled automation; tighten them from real
+    | score distributions. Games without an entry accept no client score.
+    |
+    */
+    'integrity' => [
+        'word-grid-blitz'   => ['max_score' => 6000,   'max_per_second' => 40,   'min_seconds' => 5],
+        'letter-leap'       => ['max_score' => 8000,   'max_per_second' => 75,   'min_seconds' => 5],
+        'number-merge-2048' => ['max_score' => 60000,  'max_per_second' => 220,  'min_seconds' => 5],
+        'math-sprint-duel'  => ['max_score' => 12000,  'max_per_second' => 220,  'min_seconds' => 5],
+        'rapid-recall'      => ['max_score' => 25000,  'max_per_second' => 200,  'min_seconds' => 5],
+        'pixel-reveal'      => ['max_score' => 120000, 'max_per_second' => 1300, 'min_seconds' => 3],
+        'geo-sprint'        => ['max_score' => 150000, 'max_per_second' => 520,  'min_seconds' => 3],
     ],
 
     /*

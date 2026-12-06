@@ -42,6 +42,15 @@ class Subscription extends Model
         'raw_payload' => 'array',
     ];
 
+    /**
+     * True only on a developer machine that has switched the subscription
+     * requirement off. Production always enforces subscriptions.
+     */
+    public static function gateDisabled(): bool
+    {
+        return !app()->environment('production') && (bool) config('services.subscription.disable_gate');
+    }
+
     public function user(): BelongsTo
     {
         return $this->belongsTo(User::class);

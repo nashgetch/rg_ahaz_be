@@ -17,6 +17,7 @@ use App\Http\Controllers\Api\SumChaserController;
 use App\Http\Controllers\Api\MultiplayerController;
 use App\Http\Controllers\Api\MultiplayerCodeBreakerController;
 use App\Http\Controllers\Api\MultiplayerCrazyController;
+use App\Http\Controllers\Api\GameRoomController;
 use App\Http\Controllers\Api\HangmanController;
 use App\Http\Controllers\Api\MarketplaceController;
 use App\Http\Controllers\Api\PaymentWebhookController;
@@ -62,155 +63,16 @@ Route::prefix('v1')->group(function () {
 
 // Broadcasting authentication route (must be outside the v1 prefix)
 Route::post('/broadcasting/auth', function (Request $request) {
-    // Enhanced debug logging
-    \Log::info('Broadcasting auth request:', [
-        'method' => $request->method(),
-        'url' => $request->fullUrl(),
-        'headers' => [
-            'authorization' => $request->header('Authorization'),
-            'accept' => $request->header('Accept'),
-            'content-type' => $request->header('Content-Type'),
-            'x-requested-with' => $request->header('X-Requested-With'),
-        ],
-        'body' => $request->all(),
-        'raw_input' => $request->getContent(),
-        'channel_name' => $request->input('channel_name'),
-        'socket_id' => $request->input('socket_id'),
-        'has_auth_header' => $request->hasHeader('Authorization'),
-        'bearer_token' => $request->bearerToken(),
-        'user_id' => $request->user()?->id,
-        'user_authenticated' => !!$request->user(),
-    ]);
-    
-    // Check if user is authenticated
-    if (!$request->user()) {
-        \Log::warning('Broadcasting auth failed: No authenticated user');
-        return response()->json(['message' => 'Unauthenticated'], 401);
-    }
-    
-    // Check required parameters
     if (!$request->input('channel_name') || !$request->input('socket_id')) {
-        \Log::warning('Broadcasting auth failed: Missing required parameters', [
-            'channel_name' => $request->input('channel_name'),
-            'socket_id' => $request->input('socket_id'),
-            'all_input' => $request->all(),
-            'content_type' => $request->header('Content-Type'),
-        ]);
         return response()->json(['message' => 'Missing channel_name or socket_id'], 422);
     }
-    
+
     try {
-        $result = Broadcast::auth($request);
-        \Log::info('Broadcasting auth success:', [
-            'user_id' => $request->user()->id,
-            'channel_name' => $request->input('channel_name'),
-            'result_type' => gettype($result),
-        ]);
-        return $result;
-    } catch (\Exception $e) {
-        \Log::error('Broadcasting auth failed:', [
-            'error' => $e->getMessage(),
-            'user_id' => $request->user()?->id,
-            'file' => $e->getFile(),
-            'line' => $e->getLine(),
-            'channel_name' => $request->input('channel_name'),
-            'socket_id' => $request->input('socket_id'),
-        ]);
-        return response()->json(['message' => $e->getMessage()], 403);
+        return Broadcast::auth($request);
+    } catch (\Symfony\Component\HttpKernel\Exception\HttpException $e) {
+        return response()->json(['message' => 'Forbidden'], 403);
     }
-})->middleware(['auth:sanctum', 'sanctum.access']);
-
-// Temporary test route for WebSocket without auth (for debugging)
-Route::post('/broadcasting/auth-test', function (Request $request) {
-    // Return a mock auth response for testing
-    return response()->json([
-        'auth' => 'test-auth-signature',
-        'channel_data' => '{"user_id":1,"user_info":{"name":"Test User"}}'
-    ]);
-});
-
-// Debug auth test route
-Route::post('/debug/auth-test', function (Request $request) {
-    return response()->json([
-        'authenticated' => !!$request->user(),
-        'user' => $request->user(),
-        'token_preview' => $request->bearerToken() ? substr($request->bearerToken(), 0, 20) . '...' : null,
-        'headers' => [
-            'authorization' => $request->header('Authorization'),
-            'accept' => $request->header('Accept'),
-            'x-requested-with' => $request->header('X-Requested-With'),
-        ]
-    ]);
-})->middleware('auth:sanctum');
-
-// Debug route to test WebSocket broadcasting
-Route::post('/debug/broadcast-test', function (Request $request) {
-    $roomCode = $request->input('room_code', 'TEST123');
-    
-    // Broadcast a test event
-    broadcast(new \App\Events\CrazyGameUpdated(
-        $roomCode,
-        ['test' => 'data', 'timestamp' => now()->toISOString()],
-        'test_event',
-        null,
-        [],
-        ['type' => 'test', 'message' => 'WebSocket test broadcast from backend']
-    ));
-    
-    return response()->json([
-        'success' => true,
-        'message' => 'Test broadcast sent',
-        'room_code' => $roomCode
-    ]);
-})->middleware('auth:sanctum');
-
-// Public debug route to test WebSocket server without auth
-Route::post('/debug/ping-websocket', function (Request $request) {
-    try {
-        // Create a simple event for testing public channels
-        $testEvent = new class implements \Illuminate\Contracts\Broadcasting\ShouldBroadcastNow {
-            use \Illuminate\Broadcasting\InteractsWithSockets;
-            use \Illuminate\Foundation\Events\Dispatchable;
-            use \Illuminate\Queue\SerializesModels;
-            
-            public function broadcastOn() {
-                return new \Illuminate\Broadcasting\Channel('test.public');
-            }
-            
-            public function broadcastAs() {
-                return 'ping.test';
-            }
-            
-            public function broadcastWith() {
-                return [
-                    'message' => 'WebSocket server is working!',
-                    'timestamp' => now()->toISOString(),
-                    'test' => true
-                ];
-            }
-        };
-        
-        broadcast($testEvent);
-        
-        return response()->json([
-            'success' => true,
-            'message' => 'WebSocket ping sent successfully to public channel',
-            'config' => [
-                'broadcast_driver' => config('broadcasting.default'),
-                'reverb_app_id' => env('REVERB_APP_ID'),
-                'reverb_app_key' => env('REVERB_APP_KEY'),
-                'reverb_host' => env('REVERB_HOST', 'localhost'),
-                'reverb_port' => env('REVERB_PORT', 6001),
-            ]
-        ]);
-    } catch (Exception $e) {
-        return response()->json([
-            'success' => false,
-            'message' => 'WebSocket ping failed: ' . $e->getMessage(),
-            'error' => $e->getMessage()
-        ]);
-    }
-});
+})->middleware(['auth:sanctum', 'sanctum.access', 'throttle:120,1']);
 
 // Protected routes
 Route::prefix('v1')->middleware(['auth:sanctum', 'sanctum.access'])->group(function () {
@@ -220,6 +82,8 @@ Route::prefix('v1')->middleware(['auth:sanctum', 'sanctum.access'])->group(funct
     Route::put('/user', [UserController::class, 'updateProfile']);
     Route::post('/user/claim-daily-bonus', [UserController::class, 'claimDailyBonus']);
     Route::get('/user/badge', [UserController::class, 'badge']);
+    Route::get('/user/daily', [UserController::class, 'daily']);
+    Route::post('/user/daily/missions/{key}/claim', [UserController::class, 'claimMission'])->middleware('throttle:30,1');
     Route::post('/auth/refresh', [AuthController::class, 'refresh']);
     Route::delete('/auth/logout', [AuthController::class, 'logout']);
     
@@ -233,6 +97,7 @@ Route::prefix('v1')->middleware(['auth:sanctum', 'sanctum.access'])->group(funct
     Route::post('/games/mines/start', [MinesController::class, 'start'])->middleware('active.subscription');
     Route::post('/games/mines/{round}/reveal', [MinesController::class, 'reveal']);
     Route::post('/games/mines/{round}/cashout', [MinesController::class, 'cashOut']);
+    Route::post('/games/mines/{round}/forfeit', [MinesController::class, 'forfeit']);
     Route::post('/games/mines/{round}/flag', [MinesController::class, 'useFlag']);
     Route::get('/games/mines/history', [MinesController::class, 'history']);
     
@@ -240,12 +105,16 @@ Route::prefix('v1')->middleware(['auth:sanctum', 'sanctum.access'])->group(funct
     Route::post('/games/sum-chaser/start', [SumChaserController::class, 'start'])->middleware('active.subscription');
     Route::post('/games/sum-chaser/{round}/predict', [SumChaserController::class, 'predict']);
     Route::post('/games/sum-chaser/{round}/cashout', [SumChaserController::class, 'cashOut']);
+    Route::post('/games/sum-chaser/{round}/forfeit', [SumChaserController::class, 'forfeit']);
     Route::get('/games/sum-chaser/history', [SumChaserController::class, 'history']);
 
     // Multiplayer routes
-    Route::prefix('multiplayer')->middleware('active.subscription')->group(function () {
+    Route::prefix('multiplayer')->middleware(['active.subscription', 'room.lock', 'throttle:multiplayer-actions'])->group(function () {
         Route::get('/rooms', [MultiplayerController::class, 'index']);
         Route::get('/my-active-room', [MultiplayerController::class, 'getMyActiveRoom']);
+        Route::post('/quick-match', [MultiplayerController::class, 'quickMatch']);
+        Route::get('/open', [MultiplayerController::class, 'open']);
+        Route::post('/join-any', [MultiplayerController::class, 'joinAny']);
         Route::post('/rooms', [MultiplayerController::class, 'create'])->middleware('throttle:multiplayer-room-create');
         Route::get('/rooms/{roomCode}', [MultiplayerController::class, 'show']);
         Route::post('/rooms/{roomCode}/join', [MultiplayerController::class, 'join']);
@@ -272,6 +141,13 @@ Route::prefix('v1')->middleware(['auth:sanctum', 'sanctum.access'])->group(funct
             Route::post('/rooms/{roomCode}/hint', [MultiplayerCodeBreakerController::class, 'hint']);
             Route::post('/rooms/{roomCode}/forfeit', [MultiplayerCodeBreakerController::class, 'forfeit']);
             Route::get('/rooms/{roomCode}/status', [MultiplayerCodeBreakerController::class, 'status']);
+        });
+
+        // Every game built on the shared framework (Quiz Duel, Closest Wins, ...)
+        Route::prefix('play')->group(function () {
+            Route::post('/rooms/{roomCode}/start', [GameRoomController::class, 'start']);
+            Route::post('/rooms/{roomCode}/action', [GameRoomController::class, 'action']);
+            Route::get('/rooms/{roomCode}/state', [GameRoomController::class, 'state']);
         });
 
         // Multiplayer Crazy card game specific routes
@@ -306,6 +182,13 @@ Route::prefix('v1')->middleware(['auth:sanctum', 'sanctum.access'])->group(funct
     Route::post('/hangman/hint', [HangmanController::class, 'getHint']);
     
     // GeoSprint streak tracking (requires authentication)
+    // Word Grid Blitz and Letter Leap: the server holds the letters and the score
+    Route::post('/word-rounds/word', [\App\Http\Controllers\Api\WordRoundController::class, 'word'])->middleware('throttle:180,1');
+    Route::post('/word-rounds/shuffle', [\App\Http\Controllers\Api\WordRoundController::class, 'shuffle'])->middleware('throttle:30,1');
+    Route::get('/word-rounds/state', [\App\Http\Controllers\Api\WordRoundController::class, 'state']);
+
+    Route::get('/geo-questions/round-state', [GeoQuestionController::class, 'roundState']);
+    Route::post('/geo-questions/answer', [GeoQuestionController::class, 'answer'])->middleware('throttle:120,1');
     Route::post('/geo-questions/update-streak', [GeoQuestionController::class, 'updateStreakData']);
     Route::get('/geo-questions/user-stats', [GeoQuestionController::class, 'getUserStats']);
     
@@ -325,84 +208,4 @@ Route::prefix('v1')->middleware(['auth:sanctum', 'sanctum.access'])->group(funct
     // Player stats by player ID
     Route::get('/stats/player/{playerId}', [PlayerStatsController::class, 'getPlayerStats']);
     
-    // Admin leaderboard functions (in production, add admin middleware)
-    Route::post('/leaderboards/clear-cache', [LeaderboardController::class, 'clearCache']);
 });
-
-// Debug route to test file uploads
-Route::post('/debug/upload', function (Request $request) {
-    \Log::info('Debug upload test:', [
-        'has_file_avatar' => $request->hasFile('avatar'),
-        'all_files' => $request->allFiles(),
-        'all_input' => $request->all(),
-        'content_type' => $request->header('Content-Type'),
-        'method' => $request->method(),
-        'raw_input' => $request->getContent()
-    ]);
-    
-    return response()->json([
-        'success' => true,
-        'message' => 'Debug upload test',
-        'data' => [
-            'has_file_avatar' => $request->hasFile('avatar'),
-            'all_files' => $request->allFiles(),
-            'all_input' => $request->all(),
-            'content_type' => $request->header('Content-Type'),
-            'method' => $request->method()
-        ]
-    ]);
-});
-
-// Debug route to test invitation broadcasting
-Route::post('/test/invitation/{userId}', function ($userId) {
-    $testInvitation = [
-        'invitation_id' => 999,
-        'room' => [
-            'id' => 1,
-            'room_code' => 'TEST123',
-            'room_name' => 'Test Room',
-            'description' => 'WebSocket Test Room',
-            'host_user_id' => 1,
-            'game_id' => 1,
-            'current_players' => 1,
-            'max_players' => 4,
-            'status' => 'waiting',
-            'host' => ['id' => 1, 'name' => 'Test Host'],
-            'game' => ['id' => 1, 'title' => 'Test Game', 'slug' => 'test']
-        ],
-        'invited_at' => now(),
-        'share_url' => 'http://localhost:3000/test',
-        'inviter' => ['id' => 1, 'name' => 'Test Inviter'],
-        'is_replay' => false
-    ];
-    
-    broadcast(new \App\Events\InvitationReceived($userId, $testInvitation));
-    
-    return response()->json([
-        'success' => true,
-        'message' => "Test invitation sent to user {$userId}",
-        'data' => $testInvitation
-    ]);
-})->middleware('auth:sanctum');
-
-// ✅ DEBUG: Test WebSocket broadcasting
-Route::post('/test/websocket-broadcast/{roomCode}', function (string $roomCode) {
-    \Log::info('Testing WebSocket broadcast', ['room_code' => $roomCode]);
-    
-    broadcast(new \App\Events\CodebreakerGameUpdated(
-        $roomCode,
-        'test_broadcast',
-        auth()->id(),
-        [
-            'message' => 'This is a test WebSocket broadcast',
-            'timestamp' => now()->toISOString(),
-            'user_id' => auth()->id()
-        ]
-    ));
-    
-    return response()->json([
-        'success' => true,
-        'message' => 'Test broadcast sent',
-        'room_code' => $roomCode
-    ]);
-})->middleware(['auth:sanctum']);

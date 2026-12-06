@@ -101,6 +101,42 @@ class UserController extends Controller
     }
 
     /**
+     * The player's day: play streak, daily bonus and today's missions.
+     */
+    public function daily(Request $request, \App\Services\DailyProgress $daily): JsonResponse
+    {
+        return response()->json([
+            'success' => true,
+            'data' => $daily->summary($request->user()),
+        ]);
+    }
+
+    /**
+     * Collect the reward for one of today's finished missions.
+     */
+    public function claimMission(Request $request, string $key, \App\Services\DailyProgress $daily): JsonResponse
+    {
+        $user = $request->user();
+        $mission = $daily->claim($user, $key);
+
+        if (!$mission) {
+            return response()->json([
+                'success' => false,
+                'message' => 'This mission is not ready to collect.',
+            ], 422);
+        }
+
+        return response()->json([
+            'success' => true,
+            'data' => [
+                'mission' => $mission,
+                'tokens_earned' => $mission['reward'],
+                'user_tokens' => $user->fresh()->tokens_balance,
+            ],
+        ]);
+    }
+
+    /**
      * Claim daily bonus
      */
     public function claimDailyBonus(Request $request): JsonResponse

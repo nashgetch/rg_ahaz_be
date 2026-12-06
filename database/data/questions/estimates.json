@@ -1,0 +1,285 @@
+{
+ "_about": "Number-estimation prompts for Closest Wins. 'answer' is the exact value; the nearest guess wins the round.",
+ "questions": [
+  {
+   "question": "How many months are in the Ethiopian calendar?",
+   "answer": 13,
+   "unit": "months"
+  },
+  {
+   "question": "How many rock-hewn churches are there in Lalibela?",
+   "answer": 11,
+   "unit": "churches"
+  },
+  {
+   "question": "In which year (Gregorian) was the Battle of Adwa fought?",
+   "answer": 1896
+  },
+  {
+   "question": "In which year was the Organisation of African Unity founded in Addis Ababa?",
+   "answer": 1963
+  },
+  {
+   "question": "In which year did Abebe Bikila win the Olympic marathon barefoot in Rome?",
+   "answer": 1960
+  },
+  {
+   "question": "In which year was the fossil 'Lucy' discovered?",
+   "answer": 1974
+  },
+  {
+   "question": "In which year was Ethiopian Airlines founded?",
+   "answer": 1945
+  },
+  {
+   "question": "In which year did Eritrea become independent?",
+   "answer": 1993
+  },
+  {
+   "question": "In which year was Addis Ababa founded?",
+   "answer": 1886
+  },
+  {
+   "question": "How high is Ras Dashen, Ethiopia's highest mountain, in metres?",
+   "answer": 4550,
+   "unit": "metres"
+  },
+  {
+   "question": "How high is Tullu Dimtu in the Bale Mountains, in metres?",
+   "answer": 4377,
+   "unit": "metres"
+  },
+  {
+   "question": "How many countries share a land border with Ethiopia?",
+   "answer": 6,
+   "unit": "countries"
+  },
+  {
+   "question": "How many countries are there in Africa?",
+   "answer": 54,
+   "unit": "countries"
+  },
+  {
+   "question": "How high is Mount Kilimanjaro, in metres?",
+   "answer": 5895,
+   "unit": "metres"
+  },
+  {
+   "question": "About how long is the Nile, in kilometres?",
+   "answer": 6650,
+   "unit": "km"
+  },
+  {
+   "question": "In which year did Ghana become independent?",
+   "answer": 1957
+  },
+  {
+   "question": "In which year did Nelson Mandela become president of South Africa?",
+   "answer": 1994
+  },
+  {
+   "question": "In which year did South Sudan become independent?",
+   "answer": 2011
+  },
+  {
+   "question": "In which year was the African Union launched?",
+   "answer": 2002
+  },
+  {
+   "question": "In which year did South Africa host the FIFA World Cup?",
+   "answer": 2010
+  },
+  {
+   "question": "How many times has Egypt won the Africa Cup of Nations?",
+   "answer": 7,
+   "unit": "titles"
+  },
+  {
+   "question": "How high is Mount Everest, in metres?",
+   "answer": 8849,
+   "unit": "metres"
+  },
+  {
+   "question": "How tall is the Burj Khalifa in Dubai, in metres?",
+   "answer": 828,
+   "unit": "metres"
+  },
+  {
+   "question": "How tall is the Eiffel Tower, in metres?",
+   "answer": 330,
+   "unit": "metres"
+  },
+  {
+   "question": "In which year did the Second World War end?",
+   "answer": 1945
+  },
+  {
+   "question": "In which year did the First World War begin?",
+   "answer": 1914
+  },
+  {
+   "question": "In which year did the Berlin Wall fall?",
+   "answer": 1989
+  },
+  {
+   "question": "In which year did humans first land on the Moon?",
+   "answer": 1969
+  },
+  {
+   "question": "In which year did Columbus first reach the Americas?",
+   "answer": 1492
+  },
+  {
+   "question": "In which year were the first modern Olympic Games held?",
+   "answer": 1896
+  },
+  {
+   "question": "In which year was the United Nations founded?",
+   "answer": 1945
+  },
+  {
+   "question": "How many times has Brazil won the men's FIFA World Cup?",
+   "answer": 5,
+   "unit": "titles"
+  },
+  {
+   "question": "How many bones are in the adult human body?",
+   "answer": 206,
+   "unit": "bones"
+  },
+  {
+   "question": "How many teeth does an adult human normally have?",
+   "answer": 32,
+   "unit": "teeth"
+  },
+  {
+   "question": "How many keys does a standard piano have?",
+   "answer": 88,
+   "unit": "keys"
+  },
+  {
+   "question": "How many cards are in a standard deck, without jokers?",
+   "answer": 52,
+   "unit": "cards"
+  },
+  {
+   "question": "How many squares are on a chessboard?",
+   "answer": 64,
+   "unit": "squares"
+  },
+  {
+   "question": "How many pieces does each player start with in chess?",
+   "answer": 16,
+   "unit": "pieces"
+  },
+  {
+   "question": "How many tiles are in a standard double-six domino set?",
+   "answer": 28,
+   "unit": "tiles"
+  },
+  {
+   "question": "How many minutes are there in a day?",
+   "answer": 1440,
+   "unit": "minutes"
+  },
+  {
+   "question": "How many hours are there in a week?",
+   "answer": 168,
+   "unit": "hours"
+  },
+  {
+   "question": "How many seconds are there in an hour?",
+   "answer": 3600,
+   "unit": "seconds"
+  },
+  {
+   "question": "How many days are there in a leap year?",
+   "answer": 366,
+   "unit": "days"
+  },
+  {
+   "question": "How many weeks are there in a year?",
+   "answer": 52,
+   "unit": "weeks"
+  },
+  {
+   "question": "How many degrees are there in a full circle?",
+   "answer": 360,
+   "unit": "degrees"
+  },
+  {
+   "question": "How many letters are in the English alphabet?",
+   "answer": 26,
+   "unit": "letters"
+  },
+  {
+   "question": "How many planets are in our solar system?",
+   "answer": 8,
+   "unit": "planets"
+  },
+  {
+   "question": "How many legs does a spider have?",
+   "answer": 8,
+   "unit": "legs"
+  },
+  {
+   "question": "How many players does a football team have on the pitch?",
+   "answer": 11,
+   "unit": "players"
+  },
+  {
+   "question": "How many minutes is a standard football match, without added time?",
+   "answer": 90,
+   "unit": "minutes"
+  },
+  {
+   "question": "About how long is a marathon, in kilometres?",
+   "answer": 42,
+   "unit": "km"
+  },
+  {
+   "question": "About how far is the Moon from Earth, in kilometres?",
+   "answer": 384400,
+   "unit": "km"
+  },
+  {
+   "question": "About how wide is the Earth at the equator, in kilometres?",
+   "answer": 12756,
+   "unit": "km"
+  },
+  {
+   "question": "At sea level, at what temperature does water boil, in degrees Celsius?",
+   "answer": 100,
+   "unit": "°C"
+  },
+  {
+   "question": "How many strings does a standard guitar have?",
+   "answer": 6,
+   "unit": "strings"
+  },
+  {
+   "question": "How many rings are on the Olympic flag?",
+   "answer": 5,
+   "unit": "rings"
+  },
+  {
+   "question": "How many continents are there?",
+   "answer": 7,
+   "unit": "continents"
+  },
+  {
+   "question": "How many sides does a hexagon have?",
+   "answer": 6,
+   "unit": "sides"
+  },
+  {
+   "question": "What do opposite faces of a standard die always add up to?",
+   "answer": 7
+  },
+  {
+   "question": "How many zeros are in one million?",
+   "answer": 6,
+   "unit": "zeros"
+  }
+ ]
+}

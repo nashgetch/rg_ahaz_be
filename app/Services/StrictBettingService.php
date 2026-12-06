@@ -19,13 +19,17 @@ class StrictBettingService
      */
     public function lockBetTokens(MultiplayerRoom $room, float $betAmount): void
     {
-        DB::transaction(function () use ($room, $betAmount) {
-            foreach ($room->participants as $participant) {
+        // Pending invitations are not players and must never have tokens locked.
+        $players = $room->participants()->where('status', '!=', 'invited')->with('user')->get();
+
+        DB::transaction(function () use ($room, $players, $betAmount) {
+            foreach ($players as $participant) {
                 // Lock the bet amount
                 $participant->user->lockTokensForBet($betAmount);
-                
-                // Update participant record
+
+                // Record the stake against this room
                 $participant->update([
+                    'bet_amount' => (int) $betAmount,
                     'locked_tokens' => $betAmount
                 ]);
             }
@@ -33,7 +37,7 @@ class StrictBettingService
             // Update room with bet info
             $room->update([
                 'has_active_bets' => true,
-                'total_bet_pool' => $betAmount * $room->participants->count()
+                'total_bet_pool' => $betAmount * $players->count()
             ]);
         });
 
@@ -42,6 +46,74 @@ class StrictBettingService
             'participants' => $room->participants->count(),
             'total_pool' => $betAmount * $room->participants->count()
         ]);
+    }
+
+    /**
+     * Winner-takes-all settlement for a finished room. Single source of truth
+     * for Crazy and Code Breaker; callers must hold the room lock and run it
+     * inside a transaction, exactly once per game.
+     *
+     * Each stake is the amount locked for THIS room (participant.locked_tokens).
+     * Every staked player pays their stake from their playing balance and the
+     * winner receives the whole pot as a prize. A player who no longer has the
+     * full stake pays what they have, so the pot always equals what was collected.
+     * With no winner, stakes are simply released.
+     *
+     * @param  iterable<MultiplayerParticipant>  $participants  with `user` loaded
+     * @return array{pot:int, stakes:array<int,int>}
+     */
+    public function settleWinnerTakesAll(MultiplayerRoom $room, iterable $participants, ?MultiplayerParticipant $winner, string $gameLabel): array
+    {
+        $stakes = [];
+        $pot = 0;
+
+        foreach ($participants as $participant) {
+            $stake = (int) round((float) ($participant->locked_tokens ?? 0));
+            $stakes[$participant->user_id] = 0;
+
+            if ($stake <= 0) {
+                continue;
+            }
+
+            $user = User::whereKey($participant->user_id)->lockForUpdate()->first();
+            if (!$user) {
+                continue;
+            }
+
+            if ($winner) {
+                $paid = min($stake, max(0, (int) $user->tokens_balance));
+                if ($paid > 0) {
+                    $user->spendTokens($paid, "Multiplayer {$gameLabel} stake in room {$room->room_code}", [
+                        'room_code' => $room->room_code,
+                        'bet_stake' => true,
+                        'is_winner' => $participant->user_id === $winner->user_id,
+                    ]);
+                }
+                $stakes[$participant->user_id] = $paid;
+                $pot += $paid;
+            }
+
+            $user->unlockTokensFromBet((float) $stake);
+            $participant->update(['locked_tokens' => 0]);
+        }
+
+        if ($winner && $pot > 0) {
+            $winnerUser = User::whereKey($winner->user_id)->first();
+            $winnerUser?->awardTokens($pot, 'prize', "Multiplayer {$gameLabel} winner from room {$room->room_code}", [
+                'room_code' => $room->room_code,
+                'pot' => $pot,
+            ]);
+        }
+
+        Log::info('Settled multiplayer bets', [
+            'room_code' => $room->room_code,
+            'game' => $gameLabel,
+            'winner_id' => $winner?->user_id,
+            'pot' => $pot,
+            'stakes' => $stakes,
+        ]);
+
+        return ['pot' => $pot, 'stakes' => $stakes];
     }
 
     /**
@@ -201,9 +273,9 @@ class StrictBettingService
                 $result = $this->awardWinnerTakesAll($room, $winner, $abandonedParticipants);
             } else {
                 // Multiple completions - determine winner by score and time
+                // Highest score wins; the earlier finisher breaks a tie.
                 $winner = $completedParticipants
-                    ->sortByDesc('score')
-                    ->sortBy('finished_at')
+                    ->sortBy([['score', 'desc'], ['finished_at', 'asc']])
                     ->first();
                 
                 Log::info("Competitive winner in room {$room->room_code}", [
@@ -421,28 +493,22 @@ class StrictBettingService
     private function validateGameCompletion(MultiplayerParticipant $participant): void
     {
         $room = $participant->room;
-        $gameStartTime = $room->updated_at; // When game status changed to 'in_progress'
-        $completionTime = now();
-        $timeTaken = $gameStartTime->diffInSeconds($completionTime);
+        $startedAt = $room->started_at;
 
-        // Check minimum time to prevent instant completion cheating
+        if (!$startedAt) {
+            return;
+        }
+
+        $timeTaken = $startedAt->diffInSeconds(now());
+
+        // Flag for review only. Scores are computed on the server, and a fast
+        // legitimate win must never cost a player penalty points or a suspension.
         if ($timeTaken < self::MINIMUM_COMPLETION_TIME) {
-            $participant->user->applyPenalty(
-                PenaltyLog::VIOLATION_CHEATING,
-                "Suspiciously fast game completion in room {$room->room_code}",
-                [
-                    'room_code' => $room->room_code,
-                    'completion_time_seconds' => $timeTaken,
-                    'minimum_required' => self::MINIMUM_COMPLETION_TIME,
-                    'score' => $participant->score
-                ]
-            );
-
-            Log::warning("Suspicious fast completion detected", [
+            Log::warning('Fast multiplayer completion', [
                 'user_id' => $participant->user_id,
                 'room_code' => $room->room_code,
                 'time_taken' => $timeTaken,
-                'score' => $participant->score
+                'score' => $participant->score,
             ]);
         }
     }

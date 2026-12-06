@@ -3,28 +3,13 @@
 namespace App\Http\Controllers\Api;
 
 use App\Http\Controllers\Controller;
+use App\Services\Games\WordBank;
 use Illuminate\Http\Request;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Support\Facades\Cache;
 
 class WordValidationController extends Controller
 {
-    /**
-     * Get the list of valid words from the dictionary file
-     * 
-     * @return array
-     */
-    private static function getValidWords(): array
-    {
-        static $words = null;
-        
-        if ($words === null) {
-            $words = require(resource_path('dictionaries/words.php'));
-        }
-        
-        return $words;
-    }
-
     /**
      * Validate if a word is a real English word
      */
@@ -36,11 +21,8 @@ class WordValidationController extends Controller
 
         $word = strtolower(trim($request->input('word')));
         
-        // Check cache first for performance
-        $cacheKey = "word_validation_{$word}";
-        $isValid = Cache::remember($cacheKey, now()->addHours(24), function() use ($word) {
-            return $this->isValidWord($word);
-        });
+        // A lookup is a binary search of a small file: quicker than a cache.
+        $isValid = $this->isValidWord($word);
 
         return response()->json([
             'success' => true,
@@ -67,10 +49,8 @@ class WordValidationController extends Controller
 
         $results = [];
         foreach ($words as $word) {
-            $cacheKey = "word_validation_{$word}";
-            $isValid = Cache::remember($cacheKey, now()->addHours(24), function() use ($word) {
-                return $this->isValidWord($word);
-            });
+            // A lookup is a binary search of a small file: quicker than a cache.
+            $isValid = $this->isValidWord($word);
 
             $results[] = [
                 'word' => $word,
@@ -89,36 +69,27 @@ class WordValidationController extends Controller
      */
     private function isValidWord(string $word): bool
     {
-        // Convert to lowercase for comparison
-        $word = strtolower($word);
-        
-        // Check against our word list
-        return in_array($word, self::getValidWords());
+        return WordBank::isWord($word);
     }
 
     /**
-     * Get word statistics (optional endpoint for debugging)
+     * How many words the games accept, by length.
      */
     public function getWordStats(): JsonResponse
     {
-        $validWords = self::getValidWords();
         $wordsByLength = [];
-        foreach ($validWords as $word) {
-            $length = strlen($word);
-            if (!isset($wordsByLength[$length])) {
-                $wordsByLength[$length] = 0;
-            }
-            $wordsByLength[$length]++;
+        foreach (range(WordBank::MIN_LENGTH, WordBank::MAX_LENGTH) as $length) {
+            $wordsByLength[$length] = intdiv((int) @filesize(resource_path("dictionaries/valid/{$length}.txt")), $length + 1);
         }
 
         return response()->json([
             'success' => true,
             'data' => [
-                'total_words' => count($validWords),
+                'total_words' => array_sum($wordsByLength),
                 'words_by_length' => $wordsByLength,
-                'min_length' => min(array_map('strlen', $validWords)),
-                'max_length' => max(array_map('strlen', $validWords))
+                'min_length' => WordBank::MIN_LENGTH,
+                'max_length' => WordBank::MAX_LENGTH,
             ]
         ]);
     }
-} 
+}

@@ -10,12 +10,19 @@ use Illuminate\Http\Request;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Support\Facades\Validator;
 use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Facades\Cache;
 use Illuminate\Support\Facades\Log;
 
 class SumChaserController extends Controller
 {
     private const TOTAL_DIGITS = 3;
-    private const INITIAL_THRESHOLD = 13.5;
+    /**
+     * The line the running sum is called against at each digit: half of what
+     * one, two and three digits can add up to, so every call is a real choice.
+     * Always on a half, so the sum can never land on it.
+     */
+    private const STEP_THRESHOLDS = [4.5, 9.5, 13.5];
+    private const INITIAL_THRESHOLD = self::STEP_THRESHOLDS[0];
     private const BASE_MULTIPLIER = 1.0;
     private const MULTIPLIER_GROWTH = 0.3;
 
@@ -110,7 +117,8 @@ class SumChaserController extends Controller
                 'data' => [
                     'round_id' => $round->id,
                     'game_hash' => $gameHash,
-                    'seed' => $seed,
+                    // Only a commitment while the round is live; the seed is revealed when it ends.
+                    'seed' => \App\Support\RoundSeed::commitment($seed),
                     'current_step' => 0,
                     'current_sum' => 0,
                     'current_threshold' => self::INITIAL_THRESHOLD,
@@ -138,6 +146,11 @@ class SumChaserController extends Controller
      * Make a prediction (Over or Under)
      */
     public function predict(Request $request, Round $round): JsonResponse
+    {
+        return $this->locked($round, fn () => $this->doPredict($request, $round));
+    }
+
+    private function doPredict(Request $request, Round $round): JsonResponse
     {
         $validator = Validator::make($request->all(), [
             'prediction' => 'required|in:over,under'
@@ -210,11 +223,10 @@ class SumChaserController extends Controller
             $gameData['correct_predictions']++;
             $gameData['current_multiplier'] += self::MULTIPLIER_GROWTH;
             
-            // Adjust threshold towards current sum (makes it more challenging)
-            $adjustment = ($gameData['current_sum'] - $threshold) * 0.1;
-            $gameData['current_threshold'] += $adjustment;
-            
             $gameData['current_step']++;
+
+            // Move the line up for the next digit.
+            $gameData['current_threshold'] = self::STEP_THRESHOLDS[$gameData['current_step']] ?? $threshold;
             
             // Mark as complete if all digits revealed, but don't return early
             if ($gameData['current_step'] >= self::TOTAL_DIGITS) {
@@ -251,6 +263,7 @@ class SumChaserController extends Controller
             // Complete the round
             $round->update([
                 'completed_at' => now(),
+                'status' => 'completed',
                 'score' => $score,
                 'duration_ms' => $round->created_at->diffInMilliseconds(now()),
                 'reward_tokens' => $tokensEarned,
@@ -283,6 +296,18 @@ class SumChaserController extends Controller
                 'correct_predictions' => $gameData['correct_predictions'],
                 'multiplier' => $gameData['current_multiplier']
             ]);
+
+            // What the server settled, so the screen never has to work it out.
+            $response['data'] = array_merge($response['data'], [
+                'game_result' => $isWin ? 'win' : 'loss',
+                'score' => $score,
+                'tokens_earned' => $tokensEarned,
+                'experience_gained' => $experienceGained,
+                'correct_predictions' => $gameData['correct_predictions'],
+                'all_digits' => $gameData['digits'],
+                'seed' => $round->seed,
+                'user_tokens' => $user->fresh()->tokens_balance,
+            ]);
         }
 
         return response()->json($response);
@@ -292,6 +317,42 @@ class SumChaserController extends Controller
      * Cash out current winnings
      */
     public function cashOut(Request $request, Round $round): JsonResponse
+    {
+        return $this->locked($round, fn () => $this->doCashOut($request, $round));
+    }
+
+    /**
+     * Give up. Correct predictions already made are banked exactly as a cash
+     * out would; with none the round closes at 0.
+     */
+    public function forfeit(Request $request, Round $round): JsonResponse
+    {
+        return $this->locked($round, function () use ($request, $round) {
+            if ($round->user_id !== $request->user()->id || $round->completed_at) {
+                return response()->json(['success' => false, 'message' => 'Invalid round'], 422);
+            }
+
+            $gameData = $round->game_data;
+
+            if (!$gameData) {
+                return response()->json(['success' => false, 'message' => 'Invalid game state. Please start a new game.'], 422);
+            }
+
+            return $this->completeGame($round, $gameData, ($gameData['correct_predictions'] ?? 0) > 0);
+        });
+    }
+
+    /** One request at a time per round, so a round cannot be settled twice. */
+    private function locked(Round $round, \Closure $work): JsonResponse
+    {
+        return Cache::lock("round:{$round->id}", 10)->block(5, function () use ($round, $work) {
+            $round->refresh();
+
+            return $work();
+        });
+    }
+
+    private function doCashOut(Request $request, Round $round): JsonResponse
     {
         $user = $request->user();
 
@@ -334,6 +395,7 @@ class SumChaserController extends Controller
             // Complete the round
             $round->update([
                 'completed_at' => now(),
+                'status' => 'completed',
                 'score' => $score,
                 'duration_ms' => $round->created_at->diffInMilliseconds(now()),
                 'reward_tokens' => $tokensEarned,
@@ -479,7 +541,7 @@ class SumChaserController extends Controller
      */
     private function generateSeed(): string
     {
-        return hash('sha256', microtime() . random_int(100000, 999999) . auth()->id());
+        return \App\Support\RoundSeed::generate();
     }
 
     /**
@@ -512,8 +574,7 @@ class SumChaserController extends Controller
      */
     private function calculateTokenReward(int $score): int
     {
-        $game = Game::where('slug', 'sum-chaser')->first();
-        return min($score / 100, 5); // Cap at 5 tokens
+        return (int) min(floor($score / 100), 5); // Cap at 5 tokens
     }
 
     /**

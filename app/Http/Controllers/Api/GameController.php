@@ -6,6 +6,9 @@ use App\Http\Controllers\Controller;
 use App\Models\Game;
 use App\Models\Round;
 use App\Models\User;
+use App\Services\Games\Replay\ReplayRegistry;
+use App\Services\Games\Replay\ReplayRejected;
+use App\Services\Games\WordRoundRules;
 use Illuminate\Http\Request;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Support\Facades\Validator;
@@ -124,7 +127,7 @@ class GameController extends Controller
                     // Return the active round data
                     $responseData = [
                         'round_id' => $activeRound->id,
-                        'seed' => $activeRound->seed,
+                        'seed' => \App\Support\RoundSeed::commitment($activeRound->seed),
                         'time_limit' => $timeLimit,
                         'started_at' => $activeRound->started_at,
                         'time_remaining' => $timeLimit - $activeRound->created_at->diffInSeconds(now()),
@@ -138,6 +141,13 @@ class GameController extends Controller
                             'max_attempts' => $gameData['max_attempts'] ?? 15,
                             'hints_available' => $gameData['hints_available'] ?? 2
                         ];
+                    }
+
+                    if (isset($activeRound->game_data['deal'])) {
+                        $responseData['deal'] = $activeRound->game_data['deal'];
+                    }
+                    if (isset($activeRound->game_data['words'])) {
+                        $responseData['words'] = WordRoundRules::view($activeRound->game_data['words']);
                     }
 
                     return response()->json([
@@ -176,7 +186,7 @@ class GameController extends Controller
                 // Return the active round data
                 $responseData = [
                     'round_id' => $activeRound->id,
-                    'seed' => $activeRound->seed,
+                    'seed' => \App\Support\RoundSeed::commitment($activeRound->seed),
                     'time_limit' => $timeLimit,
                     'started_at' => $activeRound->started_at,
                     'time_remaining' => $timeLimit - $activeRound->created_at->diffInSeconds(now()),
@@ -190,6 +200,13 @@ class GameController extends Controller
                         'max_attempts' => $gameData['max_attempts'] ?? 15,
                         'hints_available' => $gameData['hints_available'] ?? 2
                     ];
+                }
+
+                if (isset($activeRound->game_data['deal'])) {
+                    $responseData['deal'] = $activeRound->game_data['deal'];
+                }
+                if (isset($activeRound->game_data['words'])) {
+                    $responseData['words'] = WordRoundRules::view($activeRound->game_data['words']);
                 }
 
                 return response()->json([
@@ -244,6 +261,16 @@ class GameController extends Controller
                 ];
             }
 
+            // Word games: the server deals the letters and keeps the score.
+            if (WordRoundRules::kindFor($game->slug)) {
+                $gameData = ['words' => WordRoundRules::fresh($game->slug)];
+            }
+
+            // Games scored by replay: the server deals what the round is played with.
+            if ($replayed = ReplayRegistry::for($game->slug)) {
+                $gameData = ['deal' => $replayed->deal($seed, (array) $game->config)];
+            }
+
             // Create new round
             $round = Round::create([
                 'user_id' => $user->id,
@@ -261,7 +288,7 @@ class GameController extends Controller
 
             $responseData = [
                 'round_id' => $round->id,
-                'seed' => $seed,
+                'seed' => \App\Support\RoundSeed::commitment($seed),
                 'time_limit' => $timeLimit,
                 'started_at' => $round->started_at,
                 'user_tokens' => $user->fresh()->tokens_balance
@@ -273,6 +300,13 @@ class GameController extends Controller
                     'max_attempts' => $gameData['max_attempts'],
                     'hints_available' => $gameData['hints_available']
                 ];
+            }
+
+            if (isset($gameData['words'])) {
+                $responseData['words'] = WordRoundRules::view($gameData['words']);
+            }
+            if (isset($gameData['deal'])) {
+                $responseData['deal'] = $gameData['deal'];
             }
 
             return response()->json([
@@ -304,7 +338,7 @@ class GameController extends Controller
         $validator = Validator::make($request->all(), [
             'round_id' => 'required|exists:rounds,id',
             'score' => 'required|integer|min:0',
-            'moves' => 'sometimes|array',
+            'moves' => 'sometimes|array|max:6000',
             'completion_time' => 'required|integer|min:1'
         ]);
 
@@ -344,6 +378,63 @@ class GameController extends Controller
                     'already_completed' => true
                 ]
             ]);
+        }
+
+        // Geo Sprint answers are checked on the server, which keeps the score.
+        // Whatever the client reports is replaced by that record.
+        if ($game->slug === 'geo-sprint' && isset($round->game_data['geo'])) {
+            $request->merge(['score' => (int) ($round->game_data['geo']['score'] ?? 0)]);
+        }
+
+        // The word games too: every word was checked and scored as it was played.
+        if (WordRoundRules::kindFor($game->slug)) {
+            $request->merge(['score' => (int) ($round->game_data['words']['score'] ?? 0)]);
+        }
+
+        // Games scored by replay: the server plays the app's log back against
+        // its own deal and clock. A round dealt before this existed has no
+        // deal and keeps the old plausibility check only.
+        $replayed = ReplayRegistry::for($game->slug);
+        if ($replayed && isset($round->game_data['deal'])) {
+            try {
+                $request->merge(['score' => max(0, $replayed->score(
+                    $round->game_data['deal'],
+                    (array) $request->input('moves', []),
+                    (int) $round->created_at->diffInSeconds(now()),
+                    (array) $game->config
+                ))]);
+            } catch (ReplayRejected $e) {
+                Log::warning('Replay rejected', ['user_id' => $user->id, 'round_id' => $round->id, 'game' => $game->slug, 'reason' => $e->getMessage()]);
+
+                $round->update(['completed_at' => now(), 'score' => 0, 'is_flagged' => true, 'flag_reason' => 'Replay: ' . mb_substr($e->getMessage(), 0, 180)]);
+
+                return response()->json(['success' => false, 'message' => 'Invalid game data detected'], 422);
+            }
+        }
+
+        // Plausibility check, measured against the server's clock. It runs before
+        // the time-limit branch so a late submission cannot skip it.
+        $antiCheatResult = $this->validateScore($game, $round, (int) $request->score);
+        if (!$antiCheatResult['valid']) {
+            Log::warning('Implausible score rejected', [
+                'user_id' => $user->id,
+                'game_id' => $game->id,
+                'round_id' => $round->id,
+                'score' => $request->score,
+                'reason' => $antiCheatResult['reason']
+            ]);
+
+            $round->update([
+                'completed_at' => now(),
+                'score' => 0,
+                'is_flagged' => true,
+                'flag_reason' => $antiCheatResult['reason']
+            ]);
+
+            return response()->json([
+                'success' => false,
+                'message' => 'Invalid game data detected'
+            ], 422);
         }
 
         // Check time limit
@@ -427,30 +518,6 @@ class GameController extends Controller
                     'timed_out' => true,
                 ]
             ]);
-        }
-
-        // Anti-cheat validation
-        $antiCheatResult = $this->validateScore($game, $request->score, $request->completion_time, $request->moves);
-        if (!$antiCheatResult['valid']) {
-            Log::warning('Potential cheating detected', [
-                'user_id' => $user->id,
-                'game_id' => $game->id,
-                'round_id' => $round->id,
-                'score' => $request->score,
-                'reason' => $antiCheatResult['reason']
-            ]);
-
-            $round->update([
-                'completed_at' => now(),
-                'score' => 0,
-                'is_flagged' => true,
-                'flag_reason' => $antiCheatResult['reason']
-            ]);
-
-            return response()->json([
-                'success' => false,
-                'message' => 'Invalid game data detected'
-            ], 422);
         }
 
         // Additional validation for Code Breaker
@@ -578,28 +645,43 @@ class GameController extends Controller
     }
 
     /**
-     * Validate score for anti-cheat
+     * Games that are scored on the server through their own endpoints. The
+     * generic submit route must not accept a client-reported score for them.
      */
-    private function validateScore(Game $game, int $score, int $completionTime, ?array $moves): array
-    {
-        $settings = $game->settings;
+    private const SERVER_SCORED_GAMES = ['mines', 'sum-chaser', 'hangman', 'crazy'];
 
-        // Check maximum possible score
-        if (isset($settings['max_score']) && $score > $settings['max_score']) {
+    /**
+     * Reject scores a human could not have produced in the time the round has
+     * been open. Limits live in config/games.php under `integrity`.
+     */
+    private function validateScore(Game $game, Round $round, int $score): array
+    {
+        if (in_array($game->slug, self::SERVER_SCORED_GAMES, true)) {
+            return ['valid' => false, 'reason' => 'Game is scored on the server'];
+        }
+
+        $limits = config("games.integrity.{$game->slug}");
+
+        // Code Breaker is validated against its recorded guesses instead.
+        if (!$limits || $score === 0) {
+            return ['valid' => true];
+        }
+
+        if ($score > $limits['max_score']) {
             return ['valid' => false, 'reason' => 'Score exceeds maximum possible'];
         }
 
-        // Check minimum completion time
-        if (isset($settings['min_completion_time']) && $completionTime < $settings['min_completion_time']) {
+        $elapsed = (int) $round->created_at->diffInSeconds(now());
+
+        if ($elapsed < $limits['min_seconds']) {
             return ['valid' => false, 'reason' => 'Completion time too fast'];
         }
 
-        // Check score vs time ratio
-        if (isset($settings['max_score_per_second'])) {
-            $scorePerSecond = $score / max($completionTime, 1);
-            if ($scorePerSecond > $settings['max_score_per_second']) {
-                return ['valid' => false, 'reason' => 'Score per second too high'];
-            }
+        // Time past the limit earns nothing: waiting cannot raise the allowance.
+        $playable = min($elapsed, (int) $game->getConfigValue('time_limit', 300));
+
+        if ($score > $limits['max_per_second'] * max(1, $playable)) {
+            return ['valid' => false, 'reason' => 'Score per second too high'];
         }
 
         return ['valid' => true];

@@ -1,0 +1,970 @@
+{
+ "_about": "More number-estimation prompts for Closest Wins (same shape as estimates.json). 'answer' is the exact value; the nearest guess wins the round.",
+ "questions": [
+  {
+   "question": "How many days does Pagume have in an Ethiopian leap year?",
+   "answer": 6,
+   "unit": "days"
+  },
+  {
+   "question": "How many days does each of the first 12 Ethiopian months have?",
+   "answer": 30,
+   "unit": "days"
+  },
+  {
+   "question": "How many days are in the first 12 Ethiopian months combined?",
+   "answer": 360,
+   "unit": "days"
+  },
+  {
+   "question": "In December, how many years is the Ethiopian calendar behind the Gregorian one?",
+   "answer": 7,
+   "unit": "years"
+  },
+  {
+   "question": "On which day of September does Enkutatash fall in a normal year?",
+   "answer": 11
+  },
+  {
+   "question": "On which day of January is Genna (Ethiopian Christmas) celebrated?",
+   "answer": 7
+  },
+  {
+   "question": "On which day of January is Timkat celebrated in a normal year?",
+   "answer": 19
+  },
+  {
+   "question": "On which day of September is Meskel celebrated in a normal year?",
+   "answer": 27
+  },
+  {
+   "question": "On which day of Yekatit is the Adwa victory celebrated?",
+   "answer": 23
+  },
+  {
+   "question": "In which Gregorian year did Ethiopia celebrate its new millennium?",
+   "answer": 2007
+  },
+  {
+   "question": "What hour does the Ethiopian clock show at international midday (12:00)?",
+   "answer": 6
+  },
+  {
+   "question": "How many hours ahead of UTC is Ethiopian time?",
+   "answer": 3,
+   "unit": "hours"
+  },
+  {
+   "question": "How many forms (orders) does each basic Amharic fidel letter have?",
+   "answer": 7,
+   "unit": "forms"
+  },
+  {
+   "question": "How many basic letters does the Ge'ez alphabet have?",
+   "answer": 26,
+   "unit": "letters"
+  },
+  {
+   "question": "How many rounds of coffee are served in a traditional Ethiopian coffee ceremony?",
+   "answer": 3,
+   "unit": "rounds"
+  },
+  {
+   "question": "How many books are in the Ethiopian Orthodox Bible?",
+   "answer": 81,
+   "unit": "books"
+  },
+  {
+   "question": "How many days does Hudade (Abiy Tsom), the Great Lent, last?",
+   "answer": 55,
+   "unit": "days"
+  },
+  {
+   "question": "What is Ethiopia's international telephone country code?",
+   "answer": 251
+  },
+  {
+   "question": "How many santim make one birr?",
+   "answer": 100,
+   "unit": "santim"
+  },
+  {
+   "question": "How many points does the star on the Ethiopian flag have?",
+   "answer": 5,
+   "unit": "points"
+  },
+  {
+   "question": "About how many million years old is the fossil 'Lucy'?",
+   "answer": 3.2,
+   "unit": "million years"
+  },
+  {
+   "question": "What number did Abebe Bikila wear when he won the Rome Olympic marathon?",
+   "answer": 11
+  },
+  {
+   "question": "In which year did Abebe Bikila win his second Olympic marathon, in Tokyo?",
+   "answer": 1964
+  },
+  {
+   "question": "In which year did Mamo Wolde win the Olympic marathon?",
+   "answer": 1968
+  },
+  {
+   "question": "In which year did Miruts Yifter win two Olympic gold medals in Moscow?",
+   "answer": 1980
+  },
+  {
+   "question": "In which year did Derartu Tulu win her first Olympic gold medal?",
+   "answer": 1992
+  },
+  {
+   "question": "In which year did Fatuma Roba win the Olympic marathon?",
+   "answer": 1996
+  },
+  {
+   "question": "In which year did Haile Gebrselassie win his second Olympic 10,000 m gold?",
+   "answer": 2000
+  },
+  {
+   "question": "In which year did Kenenisa Bekele win both the Olympic 5,000 m and 10,000 m?",
+   "answer": 2008
+  },
+  {
+   "question": "In which year did Ethiopia first take part in the Olympic Games?",
+   "answer": 1956
+  },
+  {
+   "question": "In which year did Ethiopia win the Africa Cup of Nations?",
+   "answer": 1962
+  },
+  {
+   "question": "In which year was the first Great Ethiopian Run held?",
+   "answer": 2001
+  },
+  {
+   "question": "In which year was Ahmed Gragn defeated at the Battle of Wayna Daga?",
+   "answer": 1543
+  },
+  {
+   "question": "In which year was Tewodros II crowned emperor?",
+   "answer": 1855
+  },
+  {
+   "question": "In which year did Emperor Tewodros II die at Maqdala?",
+   "answer": 1868
+  },
+  {
+   "question": "In which year was the Battle of Dogali fought?",
+   "answer": 1887
+  },
+  {
+   "question": "In which year did Emperor Yohannes IV fall at the Battle of Metemma?",
+   "answer": 1889
+  },
+  {
+   "question": "In which year did Emperor Menelik II die?",
+   "answer": 1913
+  },
+  {
+   "question": "In which year was the Battle of Segale fought?",
+   "answer": 1916
+  },
+  {
+   "question": "In which year did the first railway from Djibouti reach Addis Ababa?",
+   "answer": 1917
+  },
+  {
+   "question": "In which year did Ethiopia join the League of Nations?",
+   "answer": 1923
+  },
+  {
+   "question": "In which year was Haile Selassie crowned emperor?",
+   "answer": 1930
+  },
+  {
+   "question": "In which year did Fascist Italy invade Ethiopia?",
+   "answer": 1935
+  },
+  {
+   "question": "In which year did Haile Selassie address the League of Nations in Geneva?",
+   "answer": 1936
+  },
+  {
+   "question": "In which year was Ethiopia liberated from Italian occupation?",
+   "answer": 1941
+  },
+  {
+   "question": "How many years did the Italian occupation of Ethiopia last?",
+   "answer": 5,
+   "unit": "years"
+  },
+  {
+   "question": "In which year was the University College of Addis Ababa (now AAU) founded?",
+   "answer": 1950
+  },
+  {
+   "question": "For how many years did Haile Selassie reign as emperor?",
+   "answer": 44,
+   "unit": "years"
+  },
+  {
+   "question": "In which year did Haile Selassie die?",
+   "answer": 1975
+  },
+  {
+   "question": "For how many years did the Derg rule Ethiopia?",
+   "answer": 17,
+   "unit": "years"
+  },
+  {
+   "question": "In which year did the Derg fall?",
+   "answer": 1991
+  },
+  {
+   "question": "How many years did Eritrea's war of independence last?",
+   "answer": 30,
+   "unit": "years"
+  },
+  {
+   "question": "In which year did Ethiopia's current constitution come into force?",
+   "answer": 1995
+  },
+  {
+   "question": "In which year did the Ethiopia-Eritrea border war begin?",
+   "answer": 1998
+  },
+  {
+   "question": "In which year was the Aksum obelisk flown back from Rome?",
+   "answer": 2005
+  },
+  {
+   "question": "In which year did construction of the Grand Ethiopian Renaissance Dam begin?",
+   "answer": 2011
+  },
+  {
+   "question": "In which year did Prime Minister Meles Zenawi die?",
+   "answer": 2012
+  },
+  {
+   "question": "In which year did the Addis Ababa light rail open?",
+   "answer": 2015
+  },
+  {
+   "question": "In which year did an Ethiopian prime minister win the Nobel Peace Prize?",
+   "answer": 2019
+  },
+  {
+   "question": "In which year did Lalibela's churches join the UNESCO World Heritage list?",
+   "answer": 1978
+  },
+  {
+   "question": "How many African countries are landlocked?",
+   "answer": 16,
+   "unit": "countries"
+  },
+  {
+   "question": "How many countries border the Democratic Republic of the Congo?",
+   "answer": 9,
+   "unit": "countries"
+  },
+  {
+   "question": "How many African countries became independent in 1960, the 'Year of Africa'?",
+   "answer": 17,
+   "unit": "countries"
+  },
+  {
+   "question": "How many capital cities does South Africa have?",
+   "answer": 3,
+   "unit": "capitals"
+  },
+  {
+   "question": "How many colours are on the South African flag?",
+   "answer": 6,
+   "unit": "colours"
+  },
+  {
+   "question": "How many states does Nigeria have?",
+   "answer": 36,
+   "unit": "states"
+  },
+  {
+   "question": "How many counties does Kenya have?",
+   "answer": 47,
+   "unit": "counties"
+  },
+  {
+   "question": "How many years did Nelson Mandela spend in prison?",
+   "answer": 27,
+   "unit": "years"
+  },
+  {
+   "question": "How many teams played in the first Africa Cup of Nations?",
+   "answer": 3,
+   "unit": "teams"
+  },
+  {
+   "question": "How high is Mount Kenya, in metres?",
+   "answer": 5199,
+   "unit": "metres"
+  },
+  {
+   "question": "How high is Victoria Falls, in metres?",
+   "answer": 108,
+   "unit": "metres"
+  },
+  {
+   "question": "About how deep is Lake Tanganyika at its deepest point, in metres?",
+   "answer": 1470,
+   "unit": "metres"
+  },
+  {
+   "question": "How many main pyramids stand at Giza?",
+   "answer": 3,
+   "unit": "pyramids"
+  },
+  {
+   "question": "In which year did Mansa Musa of Mali make his famous pilgrimage to Mecca?",
+   "answer": 1324
+  },
+  {
+   "question": "In which year did Vasco da Gama reach India by sailing around Africa?",
+   "answer": 1498
+  },
+  {
+   "question": "In which year did Liberia declare independence?",
+   "answer": 1847
+  },
+  {
+   "question": "In which year did the Suez Canal open?",
+   "answer": 1869
+  },
+  {
+   "question": "In which year did the Berlin Conference on dividing Africa begin?",
+   "answer": 1884
+  },
+  {
+   "question": "In which year was Tutankhamun's tomb discovered?",
+   "answer": 1922
+  },
+  {
+   "question": "In which year did apartheid officially begin in South Africa?",
+   "answer": 1948
+  },
+  {
+   "question": "In which year did Sudan become independent?",
+   "answer": 1956
+  },
+  {
+   "question": "In which year was the first Africa Cup of Nations played?",
+   "answer": 1957
+  },
+  {
+   "question": "In which year did Nigeria become independent?",
+   "answer": 1960
+  },
+  {
+   "question": "In which year did Algeria become independent?",
+   "answer": 1962
+  },
+  {
+   "question": "In which year did Kenya become independent?",
+   "answer": 1963
+  },
+  {
+   "question": "In which year did Angola become independent?",
+   "answer": 1975
+  },
+  {
+   "question": "In which year did Djibouti become independent?",
+   "answer": 1977
+  },
+  {
+   "question": "In which year did Zimbabwe become independent?",
+   "answer": 1980
+  },
+  {
+   "question": "In which year did Namibia become independent?",
+   "answer": 1990
+  },
+  {
+   "question": "In which year did Kofi Annan become UN Secretary-General?",
+   "answer": 1997
+  },
+  {
+   "question": "In which year did Wangari Maathai win the Nobel Peace Prize?",
+   "answer": 2004
+  },
+  {
+   "question": "In which year did Nelson Mandela die?",
+   "answer": 2013
+  },
+  {
+   "question": "In which year did Morocco become the first African World Cup semi-finalist?",
+   "answer": 2022
+  },
+  {
+   "question": "How many bones are in a giraffe's neck?",
+   "answer": 7,
+   "unit": "bones"
+  },
+  {
+   "question": "About how many months does an African elephant's pregnancy last?",
+   "answer": 22,
+   "unit": "months"
+  },
+  {
+   "question": "How many toes does an ostrich have on each foot?",
+   "answer": 2,
+   "unit": "toes"
+  },
+  {
+   "question": "What is the speed of light, in kilometres per second?",
+   "answer": 299792,
+   "unit": "km/s"
+  },
+  {
+   "question": "About how fast does sound travel in air at 20 °C, in metres per second?",
+   "answer": 343,
+   "unit": "m/s"
+  },
+  {
+   "question": "At sea level, at what temperature does water boil, in degrees Fahrenheit?",
+   "answer": 212,
+   "unit": "°F"
+  },
+  {
+   "question": "About how far is the Sun from Earth, in kilometres?",
+   "answer": 149600000,
+   "unit": "km"
+  },
+  {
+   "question": "About how many minutes does sunlight take to reach Earth?",
+   "answer": 8.3,
+   "unit": "minutes"
+  },
+  {
+   "question": "About how long is the equator, in kilometres?",
+   "answer": 40075,
+   "unit": "km"
+  },
+  {
+   "question": "By about how many degrees is the Earth's axis tilted?",
+   "answer": 23.5,
+   "unit": "degrees"
+  },
+  {
+   "question": "How many Earth days does Mercury take to orbit the Sun?",
+   "answer": 88,
+   "unit": "days"
+  },
+  {
+   "question": "How many Earth days does Mars take to orbit the Sun?",
+   "answer": 687,
+   "unit": "days"
+  },
+  {
+   "question": "How many moons does Mars have?",
+   "answer": 2,
+   "unit": "moons"
+  },
+  {
+   "question": "How high above sea level is the Karman line, the edge of space, in km?",
+   "answer": 100,
+   "unit": "km"
+  },
+  {
+   "question": "About how old is the Earth, in billions of years?",
+   "answer": 4.5,
+   "unit": "billion years"
+  },
+  {
+   "question": "About how many million years ago did the dinosaurs die out?",
+   "answer": 66,
+   "unit": "million years"
+  },
+  {
+   "question": "About what percentage of the Earth's surface is covered by water?",
+   "answer": 71,
+   "unit": "%"
+  },
+  {
+   "question": "About what percentage of the air is nitrogen?",
+   "answer": 78,
+   "unit": "%"
+  },
+  {
+   "question": "About what percentage of the air is oxygen?",
+   "answer": 21,
+   "unit": "%"
+  },
+  {
+   "question": "What is the acceleration of gravity at the Earth's surface, in m/s²?",
+   "answer": 9.8,
+   "unit": "m/s²"
+  },
+  {
+   "question": "What is the atomic number of gold?",
+   "answer": 79
+  },
+  {
+   "question": "What is the atomic number of iron?",
+   "answer": 26
+  },
+  {
+   "question": "What is the atomic number of uranium?",
+   "answer": 92
+  },
+  {
+   "question": "What is the atomic number of oxygen?",
+   "answer": 8
+  },
+  {
+   "question": "What is the pH of pure water?",
+   "answer": 7
+  },
+  {
+   "question": "How many chromosomes are in a normal human cell?",
+   "answer": 46,
+   "unit": "chromosomes"
+  },
+  {
+   "question": "How many ribs does a human normally have?",
+   "answer": 24,
+   "unit": "ribs"
+  },
+  {
+   "question": "How many bones are in one human hand, including the wrist?",
+   "answer": 27,
+   "unit": "bones"
+  },
+  {
+   "question": "How many milk teeth does a child have?",
+   "answer": 20,
+   "unit": "teeth"
+  },
+  {
+   "question": "How many weeks does a full-term human pregnancy last?",
+   "answer": 40,
+   "unit": "weeks"
+  },
+  {
+   "question": "How many main blood types are there (ABO with positive and negative)?",
+   "answer": 8,
+   "unit": "types"
+  },
+  {
+   "question": "How many hearts does an octopus have?",
+   "answer": 3,
+   "unit": "hearts"
+  },
+  {
+   "question": "How many eyes does a honeybee have?",
+   "answer": 5,
+   "unit": "eyes"
+  },
+  {
+   "question": "How many compartments does a cow's stomach have?",
+   "answer": 4,
+   "unit": "compartments"
+  },
+  {
+   "question": "How many days does a chicken egg take to hatch?",
+   "answer": 21,
+   "unit": "days"
+  },
+  {
+   "question": "How many teeth does an adult dog have?",
+   "answer": 42,
+   "unit": "teeth"
+  },
+  {
+   "question": "How high is K2, the world's second-highest mountain, in metres?",
+   "answer": 8611,
+   "unit": "metres"
+  },
+  {
+   "question": "How high is Mount Fuji, in metres?",
+   "answer": 3776,
+   "unit": "metres"
+  },
+  {
+   "question": "How many seconds are there in a day?",
+   "answer": 86400,
+   "unit": "seconds"
+  },
+  {
+   "question": "How many minutes are there in a week?",
+   "answer": 10080,
+   "unit": "minutes"
+  },
+  {
+   "question": "How many hours are there in a 365-day year?",
+   "answer": 8760,
+   "unit": "hours"
+  },
+  {
+   "question": "How many seconds are there in a 365-day year?",
+   "answer": 31536000,
+   "unit": "seconds"
+  },
+  {
+   "question": "What do all the numbers from 1 to 100 add up to?",
+   "answer": 5050
+  },
+  {
+   "question": "How many prime numbers are there below 100?",
+   "answer": 25,
+   "unit": "primes"
+  },
+  {
+   "question": "What is 2 multiplied by itself 10 times (2 to the power 10)?",
+   "answer": 1024
+  },
+  {
+   "question": "How many items are in a gross (a dozen dozens)?",
+   "answer": 144,
+   "unit": "items"
+  },
+  {
+   "question": "How many zeros are in a googol?",
+   "answer": 100,
+   "unit": "zeros"
+  },
+  {
+   "question": "What number is the Roman numeral D?",
+   "answer": 500
+  },
+  {
+   "question": "How many bits are in a byte?",
+   "answer": 8,
+   "unit": "bits"
+  },
+  {
+   "question": "How many edges does a cube have?",
+   "answer": 12,
+   "unit": "edges"
+  },
+  {
+   "question": "How many faces does an icosahedron have?",
+   "answer": 20,
+   "unit": "faces"
+  },
+  {
+   "question": "How many dots are on a standard die in total?",
+   "answer": 21,
+   "unit": "dots"
+  },
+  {
+   "question": "How many dots are on a full double-six domino set in total?",
+   "answer": 168,
+   "unit": "dots"
+  },
+  {
+   "question": "How many coloured squares are on a standard 3x3 Rubik's Cube?",
+   "answer": 54,
+   "unit": "squares"
+  },
+  {
+   "question": "How many cells are in a standard Sudoku grid?",
+   "answer": 81,
+   "unit": "cells"
+  },
+  {
+   "question": "How many different first moves can White make in chess?",
+   "answer": 20,
+   "unit": "moves"
+  },
+  {
+   "question": "How many black keys does a standard piano have?",
+   "answer": 36,
+   "unit": "keys"
+  },
+  {
+   "question": "How many dots are in one Braille cell?",
+   "answer": 6,
+   "unit": "dots"
+  },
+  {
+   "question": "How many times do a clock's hands overlap in 12 hours?",
+   "answer": 11,
+   "unit": "times"
+  },
+  {
+   "question": "How many degrees does a clock's hour hand move in one hour?",
+   "answer": 30,
+   "unit": "degrees"
+  },
+  {
+   "question": "How long is a sheet of A4 paper, in millimetres?",
+   "answer": 297,
+   "unit": "mm"
+  },
+  {
+   "question": "How many centimetres are in one inch?",
+   "answer": 2.54,
+   "unit": "cm"
+  },
+  {
+   "question": "How many feet are in one mile?",
+   "answer": 5280,
+   "unit": "feet"
+  },
+  {
+   "question": "About how many metres are in one mile?",
+   "answer": 1609,
+   "unit": "metres"
+  },
+  {
+   "question": "How many metres are in one nautical mile?",
+   "answer": 1852,
+   "unit": "metres"
+  },
+  {
+   "question": "How many square metres are in one hectare?",
+   "answer": 10000,
+   "unit": "square metres"
+  },
+  {
+   "question": "How many litres are in one cubic metre?",
+   "answer": 1000,
+   "unit": "litres"
+  },
+  {
+   "question": "How many ounces are in one pound?",
+   "answer": 16,
+   "unit": "ounces"
+  },
+  {
+   "question": "How many carats is pure gold?",
+   "answer": 24,
+   "unit": "carats"
+  },
+  {
+   "question": "How many letters are in the Greek alphabet?",
+   "answer": 24,
+   "unit": "letters"
+  },
+  {
+   "question": "How many letters are in the Arabic alphabet?",
+   "answer": 28,
+   "unit": "letters"
+  },
+  {
+   "question": "How many letters are in the Russian alphabet?",
+   "answer": 33,
+   "unit": "letters"
+  },
+  {
+   "question": "How many stars are on the flag of the European Union?",
+   "answer": 12,
+   "unit": "stars"
+  },
+  {
+   "question": "How many members sit on the UN Security Council?",
+   "answer": 15,
+   "unit": "members"
+  },
+  {
+   "question": "How many official languages does the United Nations have?",
+   "answer": 6,
+   "unit": "languages"
+  },
+  {
+   "question": "How many surahs are in the Quran?",
+   "answer": 114,
+   "unit": "surahs"
+  },
+  {
+   "question": "How many books are in the Protestant Bible?",
+   "answer": 66,
+   "unit": "books"
+  },
+  {
+   "question": "How many sonnets did Shakespeare write?",
+   "answer": 154,
+   "unit": "sonnets"
+  },
+  {
+   "question": "In which year did the Hijra, the start of the Islamic calendar, take place?",
+   "answer": 622
+  },
+  {
+   "question": "In which year was Magna Carta sealed?",
+   "answer": 1215
+  },
+  {
+   "question": "In which year did Constantinople fall to the Ottomans?",
+   "answer": 1453
+  },
+  {
+   "question": "In which year did the United States declare independence?",
+   "answer": 1776
+  },
+  {
+   "question": "In which year did the French Revolution begin?",
+   "answer": 1789
+  },
+  {
+   "question": "In which year did Alexander Graham Bell patent the telephone?",
+   "answer": 1876
+  },
+  {
+   "question": "In which year did the Wright brothers make their first powered flight?",
+   "answer": 1903
+  },
+  {
+   "question": "In which year did the Titanic sink?",
+   "answer": 1912
+  },
+  {
+   "question": "In which year did the Russian Revolution take place?",
+   "answer": 1917
+  },
+  {
+   "question": "In which year did the First World War end?",
+   "answer": 1918
+  },
+  {
+   "question": "In which year did the Second World War begin?",
+   "answer": 1939
+  },
+  {
+   "question": "In which year did India become independent?",
+   "answer": 1947
+  },
+  {
+   "question": "In which year did Yuri Gagarin become the first human in space?",
+   "answer": 1961
+  },
+  {
+   "question": "In which year was the first iPhone released?",
+   "answer": 2007
+  },
+  {
+   "question": "In which year was Telegram launched?",
+   "answer": 2013
+  },
+  {
+   "question": "In which year did the WHO declare COVID-19 a pandemic?",
+   "answer": 2020
+  },
+  {
+   "question": "In which year was the first FIFA World Cup played?",
+   "answer": 1930
+  },
+  {
+   "question": "In which year did Maradona score his 'Hand of God' goal?",
+   "answer": 1986
+  },
+  {
+   "question": "In which year did the first English Premier League season kick off?",
+   "answer": 1992
+  },
+  {
+   "question": "In which year did Manchester United win the treble?",
+   "answer": 1999
+  },
+  {
+   "question": "In which year did Liverpool win the Champions League final in Istanbul?",
+   "answer": 2005
+  },
+  {
+   "question": "In which year did Germany beat Brazil 7-1 at the World Cup?",
+   "answer": 2014
+  },
+  {
+   "question": "In which year did Leicester City win the Premier League?",
+   "answer": 2016
+  },
+  {
+   "question": "In which year were the 'Tokyo 2020' Olympic Games actually held?",
+   "answer": 2021
+  },
+  {
+   "question": "How many teams played at the 2022 FIFA World Cup?",
+   "answer": 32,
+   "unit": "teams"
+  },
+  {
+   "question": "How many matches are played in a full Premier League season?",
+   "answer": 380,
+   "unit": "matches"
+  },
+  {
+   "question": "How many league games did Arsenal's 'Invincibles' go unbeaten in 2003-04?",
+   "answer": 38,
+   "unit": "games"
+  },
+  {
+   "question": "How wide is a football goal, in metres?",
+   "answer": 7.32,
+   "unit": "metres"
+  },
+  {
+   "question": "How far is the penalty spot from the goal line, in metres?",
+   "answer": 11,
+   "unit": "metres"
+  },
+  {
+   "question": "How many minutes of extra time are played in a football knockout match?",
+   "answer": 30,
+   "unit": "minutes"
+  },
+  {
+   "question": "How many laps of the track make a 10,000 m race?",
+   "answer": 25,
+   "unit": "laps"
+  },
+  {
+   "question": "How many hurdles are in a 110 m hurdles race?",
+   "answer": 10,
+   "unit": "hurdles"
+  },
+  {
+   "question": "How long is an Olympic swimming pool, in metres?",
+   "answer": 50,
+   "unit": "metres"
+  },
+  {
+   "question": "How high is a basketball hoop from the floor, in metres?",
+   "answer": 3.05,
+   "unit": "metres"
+  },
+  {
+   "question": "How many players does a volleyball team have on court?",
+   "answer": 6,
+   "unit": "players"
+  },
+  {
+   "question": "How many players does a rugby union team have on the field?",
+   "answer": 15,
+   "unit": "players"
+  },
+  {
+   "question": "How many holes are in a full round of golf?",
+   "answer": 18,
+   "unit": "holes"
+  },
+  {
+   "question": "What is the maximum break in snooker?",
+   "answer": 147,
+   "unit": "points"
+  },
+  {
+   "question": "What is the highest score with three darts?",
+   "answer": 180,
+   "unit": "points"
+  },
+  {
+   "question": "What is a perfect score in ten-pin bowling?",
+   "answer": 300,
+   "unit": "points"
+  },
+  {
+   "question": "How many points win a game of table tennis?",
+   "answer": 11,
+   "unit": "points"
+  }
+ ]
+}

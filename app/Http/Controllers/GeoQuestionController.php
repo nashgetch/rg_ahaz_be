@@ -3,6 +3,10 @@
 namespace App\Http\Controllers;
 
 use App\Models\GeoQuestion;
+use App\Models\Round;
+use App\Services\Questions\GeoSprintRules;
+use App\Services\Questions\QuestionPicker;
+use Illuminate\Support\Facades\DB;
 use Illuminate\Http\Request;
 use Illuminate\Http\JsonResponse;
 
@@ -14,65 +18,36 @@ class GeoQuestionController extends Controller
     public function getGameQuestions(Request $request): JsonResponse
     {
         try {
-            $count = $request->get('count', 10);
-            $variety = $request->get('variety', true);
-            $excludeIds = $request->get('exclude_ids', '');
-            
-            // ULTRA-RANDOMIZATION parameters
-            $sessionSeed = $request->get('session_seed', time());
-            $randomOffset = $request->get('random_offset', 0);
-            $varietyBoost = $request->get('variety_boost', 'normal');
-            $ultraRandom = $request->get('ultra_random', 0);
-            
-            // Validate count
+            $count = (int) $request->get('count', 10);
+
             if ($count < 1 || $count > 50) {
                 return response()->json([
                     'success' => false,
                     'message' => 'Question count must be between 1 and 50'
                 ], 400);
             }
-            
-            // Apply session-specific randomization seed
-            srand(intval($sessionSeed) + intval($randomOffset));
-            
-            // Parse exclude IDs
-            $excludeArray = [];
-            if (!empty($excludeIds)) {
-                $excludeArray = array_filter(explode(',', $excludeIds));
+
+            $excludeArray = array_values(array_filter(explode(',', (string) $request->get('exclude_ids', ''))));
+
+            // This route is public, but a signed-in player gets questions they
+            // have not seen before.
+            $user = $request->user('sanctum');
+            $questions = app(QuestionPicker::class)->pick($user, $count, $excludeArray);
+
+            // Playing a round: answers stay on the server and are checked by
+            // POST /geo-questions/answer.
+            if ($request->filled('round_id')) {
+                $locale = $request->get('locale', 'en') === 'am' ? 'am' : 'en';
+
+                return response()->json([
+                    'success' => true,
+                    'questions' => $questions->map(fn ($question) => $question->forPlayer($locale))->values(),
+                    'count' => $questions->count(),
+                ]);
             }
-            
-            // Apply ultra-randomization if requested
-            if ($ultraRandom) {
-                // Increase count for better randomization pool
-                $poolCount = $count * (rand(15, 25)); // 15-25x more questions in pool
-                $questions = GeoQuestion::getUltraRandomQuestions($poolCount, $excludeArray);
-                
-                // Apply multiple randomization layers
-                for ($i = 0; $i < rand(5, 10); $i++) {
-                    $questions = $questions->shuffle();
-                }
-                
-                // Take final selection
-                $questions = $questions->take($count);
-            } else {
-                // Enhanced variety with exclusions
-                if ($variety) {
-                    $questions = GeoQuestion::getEnhancedVariedQuestions($count, $excludeArray);
-                } else {
-                    $questions = GeoQuestion::getRandomQuestionsExcluding($count, $excludeArray);
-                }
-            }
-            
-            // Apply variety boost if specified
-            if ($varietyBoost === 'ultra' || $varietyBoost === 'max') {
-                $questions = $questions->shuffle();
-                
-                // Re-randomize with different seed
-                srand(time() + rand(1, 10000));
-                $questions = $questions->shuffle();
-            }
-            
-            // Transform questions for frontend
+
+            // Older app versions that do not send a round still receive the
+            // answers. Remove this branch once every client is updated.
             $formattedQuestions = $questions->map(function ($question) {
                 return [
                     'id' => $question->question_id,
@@ -91,16 +66,13 @@ class GeoQuestionController extends Controller
                 'questions' => $formattedQuestions,
                 'count' => $formattedQuestions->count(),
                 'excluded_count' => count($excludeArray),
-                'randomization_level' => $ultraRandom ? 'ultra' : 'enhanced',
-                'variety_boost' => $varietyBoost,
-                'session_seed' => $sessionSeed
             ]);
             
         } catch (\Exception $e) {
             return response()->json([
                 'success' => false,
                 'message' => 'Failed to fetch questions',
-                'error' => $e->getMessage()
+                'error' => config('app.debug') ? $e->getMessage() : null
             ], 500);
         }
     }
@@ -151,7 +123,7 @@ class GeoQuestionController extends Controller
             return response()->json([
                 'success' => false,
                 'message' => 'Failed to fetch questions',
-                'error' => $e->getMessage()
+                'error' => config('app.debug') ? $e->getMessage() : null
             ], 500);
         }
     }
@@ -185,9 +157,92 @@ class GeoQuestionController extends Controller
             return response()->json([
                 'success' => false,
                 'message' => 'Failed to fetch statistics',
-                'error' => $e->getMessage()
+                'error' => config('app.debug') ? $e->getMessage() : null
             ], 500);
         }
+    }
+
+    /**
+     * Check one answer for a round in play. The server keeps the score, the
+     * streak and the strikes, so the result of a round cannot be invented.
+     */
+    public function answer(Request $request): JsonResponse
+    {
+        $data = $request->validate([
+            'round_id' => 'required|integer',
+            'question_id' => 'required|string|max:60',
+            'answer' => 'nullable|integer|min:0|max:3', // null = ran out of time
+            'seconds_left' => 'nullable|numeric|min:0',
+        ]);
+
+        $user = $request->user();
+
+        return DB::transaction(function () use ($data, $user) {
+            $round = Round::whereKey($data['round_id'])->lockForUpdate()->first();
+            $game = $round?->game;
+
+            if (!$round || $round->user_id !== $user->id || $game?->slug !== 'geo-sprint') {
+                return response()->json(['success' => false, 'message' => 'Invalid round'], 422);
+            }
+
+            $state = array_merge(GeoSprintRules::freshState(), $round->game_data['geo'] ?? []);
+
+            if ($round->completed_at || $state['over']) {
+                return response()->json(['success' => false, 'message' => 'This round is over', 'data' => ['state' => $state]], 409);
+            }
+
+            if (in_array($data['question_id'], $state['answered'], true)) {
+                return response()->json(['success' => false, 'message' => 'Question already answered', 'data' => ['state' => $state]], 409);
+            }
+
+            $question = GeoQuestion::where('question_id', $data['question_id'])->first();
+            if (!$question) {
+                return response()->json(['success' => false, 'message' => 'Unknown question'], 404);
+            }
+
+            $correct = $data['answer'] !== null && (int) $data['answer'] === $question->correct_answer;
+            $points = GeoSprintRules::apply($state, $question, $correct, (float) ($data['seconds_left'] ?? 0));
+
+            $round->update(['game_data' => array_merge($round->game_data ?? [], ['geo' => $state])]);
+
+            $amharic = ($user->locale ?? 'en') === 'am';
+
+            return response()->json([
+                'success' => true,
+                'data' => [
+                    'correct' => $correct,
+                    'correct_answer' => $question->correct_answer,
+                    'explanation' => ($amharic ? $question->explanation_am : null) ?: $question->explanation,
+                    'points' => $points,
+                    'state' => $state,
+                ],
+            ]);
+        });
+    }
+
+    /**
+     * Where a round stands, so a player who closed the game mid-round picks
+     * up exactly where they left off.
+     */
+    public function roundState(Request $request): JsonResponse
+    {
+        $data = $request->validate(['round_id' => 'required|integer']);
+        $round = Round::find($data['round_id']);
+
+        if (!$round || $round->user_id !== $request->user()->id || $round->game?->slug !== 'geo-sprint') {
+            return response()->json(['success' => false, 'message' => 'Invalid round'], 422);
+        }
+
+        $state = array_merge(GeoSprintRules::freshState(), $round->game_data['geo'] ?? []);
+        $state['over'] = $state['over'] || (bool) $round->completed_at;
+
+        return response()->json([
+            'success' => true,
+            'data' => [
+                'state' => $state,
+                'elapsed_seconds' => (int) $round->created_at->diffInSeconds($round->completed_at ?? now()),
+            ],
+        ]);
     }
 
     /**
@@ -238,7 +293,7 @@ class GeoQuestionController extends Controller
             return response()->json([
                 'success' => false,
                 'message' => 'Failed to update streak data',
-                'error' => $e->getMessage()
+                'error' => config('app.debug') ? $e->getMessage() : null
             ], 500);
         }
     }
@@ -273,7 +328,7 @@ class GeoQuestionController extends Controller
             return response()->json([
                 'success' => false,
                 'message' => 'Failed to fetch user stats',
-                'error' => $e->getMessage()
+                'error' => config('app.debug') ? $e->getMessage() : null
             ], 500);
         }
     }
