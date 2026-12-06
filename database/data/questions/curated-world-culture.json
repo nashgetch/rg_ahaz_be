@@ -1,0 +1,2943 @@
+{
+ "_about": "Hand-written world (non-African) quiz questions on geography, history, culture and sport.",
+ "questions": [
+  {
+   "region": "world",
+   "topic": "geography",
+   "difficulty": "easy",
+   "question": "Which ocean lies between Europe and North America?",
+   "answer": "Atlantic Ocean",
+   "wrong": [
+    "Indian Ocean",
+    "Pacific Ocean",
+    "Arctic Ocean"
+   ],
+   "explanation": "The Atlantic separates Europe and Africa from the Americas."
+  },
+  {
+   "region": "world",
+   "topic": "geography",
+   "difficulty": "easy",
+   "question": "Which ocean lies between India and Australia?",
+   "answer": "Indian Ocean",
+   "wrong": [
+    "Atlantic Ocean",
+    "Pacific Ocean",
+    "Arctic Ocean"
+   ],
+   "explanation": "The Indian Ocean is the third-largest ocean and washes the shores of India and western Australia."
+  },
+  {
+   "region": "world",
+   "topic": "geography",
+   "difficulty": "medium",
+   "question": "The North Pole lies in the middle of which ocean?",
+   "answer": "Arctic Ocean",
+   "wrong": [
+    "Atlantic Ocean",
+    "Pacific Ocean",
+    "Indian Ocean"
+   ],
+   "explanation": "There is no land at the North Pole, only floating sea ice on the Arctic Ocean."
+  },
+  {
+   "region": "world",
+   "topic": "geography",
+   "difficulty": "easy",
+   "question": "Which river flows through London?",
+   "answer": "Thames",
+   "wrong": [
+    "Seine",
+    "Danube",
+    "Rhine"
+   ],
+   "explanation": "The River Thames runs through the heart of London to the North Sea."
+  },
+  {
+   "region": "world",
+   "topic": "geography",
+   "difficulty": "easy",
+   "question": "The River Seine flows through which capital city?",
+   "answer": "Paris",
+   "wrong": [
+    "London",
+    "Rome",
+    "Berlin"
+   ],
+   "explanation": "The Seine divides Paris into its Left Bank and Right Bank."
+  },
+  {
+   "region": "world",
+   "topic": "geography",
+   "difficulty": "medium",
+   "question": "Which river flows through Vienna, Budapest and Belgrade?",
+   "answer": "Danube",
+   "wrong": [
+    "Rhine",
+    "Seine",
+    "Volga"
+   ],
+   "explanation": "The Danube passes through more countries than any other river in the world."
+  },
+  {
+   "region": "world",
+   "topic": "geography",
+   "difficulty": "medium",
+   "question": "What is the longest river in Europe?",
+   "answer": "Volga",
+   "wrong": [
+    "Danube",
+    "Rhine",
+    "Thames"
+   ],
+   "explanation": "The Volga flows about 3,500 km through Russia to the Caspian Sea."
+  },
+  {
+   "region": "world",
+   "topic": "geography",
+   "difficulty": "easy",
+   "question": "Which river carries more water than any other in the world?",
+   "answer": "Amazon",
+   "wrong": [
+    "Mississippi",
+    "Yangtze",
+    "Danube"
+   ],
+   "explanation": "The Amazon carries about a fifth of all the river water that reaches the oceans."
+  },
+  {
+   "region": "world",
+   "topic": "geography",
+   "difficulty": "hard",
+   "question": "Which river flows through the city of Rome?",
+   "answer": "Tiber",
+   "wrong": [
+    "Po",
+    "Arno",
+    "Danube"
+   ],
+   "explanation": "Ancient Rome was founded on hills beside the Tiber."
+  },
+  {
+   "region": "world",
+   "topic": "geography",
+   "difficulty": "hard",
+   "question": "Into which sea does the River Rhine flow?",
+   "answer": "North Sea",
+   "wrong": [
+    "Baltic Sea",
+    "Black Sea",
+    "Adriatic Sea"
+   ],
+   "explanation": "The Rhine rises in the Swiss Alps and reaches the North Sea in the Netherlands."
+  },
+  {
+   "region": "world",
+   "topic": "geography",
+   "difficulty": "hard",
+   "question": "Which river forms much of the border between the USA and Mexico?",
+   "answer": "Rio Grande",
+   "wrong": [
+    "Colorado River",
+    "Mississippi River",
+    "Missouri River"
+   ],
+   "explanation": "Rio Grande simply means 'Big River' in Spanish."
+  },
+  {
+   "region": "world",
+   "topic": "geography",
+   "difficulty": "hard",
+   "question": "Into which bay does the River Ganges flow?",
+   "answer": "Bay of Bengal",
+   "wrong": [
+    "Arabian Sea",
+    "South China Sea",
+    "Gulf of Thailand"
+   ],
+   "explanation": "The Ganges and Brahmaputra form a huge delta on the Bay of Bengal."
+  },
+  {
+   "region": "world",
+   "topic": "geography",
+   "difficulty": "medium",
+   "question": "Which mountain range is the traditional boundary between Europe and Asia?",
+   "answer": "Ural Mountains",
+   "wrong": [
+    "Alps",
+    "Pyrenees",
+    "Carpathians"
+   ],
+   "explanation": "The Urals run north to south through western Russia."
+  },
+  {
+   "region": "world",
+   "topic": "geography",
+   "difficulty": "medium",
+   "question": "Which mountain range lies between France and Spain?",
+   "answer": "Pyrenees",
+   "wrong": [
+    "Alps",
+    "Urals",
+    "Apennines"
+   ],
+   "explanation": "The Pyrenees stretch from the Atlantic to the Mediterranean."
+  },
+  {
+   "region": "world",
+   "topic": "geography",
+   "difficulty": "medium",
+   "question": "What is the highest mountain in the Alps?",
+   "answer": "Mont Blanc",
+   "wrong": [
+    "Matterhorn",
+    "Mount Olympus",
+    "Mount Etna"
+   ],
+   "explanation": "Mont Blanc means 'White Mountain' and stands on the French-Italian border."
+  },
+  {
+   "region": "world",
+   "topic": "geography",
+   "difficulty": "hard",
+   "question": "What is the highest mountain in South America?",
+   "answer": "Aconcagua",
+   "wrong": [
+    "Chimborazo",
+    "Cotopaxi",
+    "Huascarán"
+   ],
+   "explanation": "Aconcagua in Argentina is the highest peak outside Asia."
+  },
+  {
+   "region": "world",
+   "topic": "geography",
+   "difficulty": "hard",
+   "question": "What is the highest mountain in North America?",
+   "answer": "Denali",
+   "wrong": [
+    "Mount Logan",
+    "Mount Rainier",
+    "Pikes Peak"
+   ],
+   "explanation": "Denali, in Alaska, is also known as Mount McKinley."
+  },
+  {
+   "region": "world",
+   "topic": "geography",
+   "difficulty": "hard",
+   "question": "K2, the world's second-highest mountain, is in which range?",
+   "answer": "Karakoram",
+   "wrong": [
+    "Andes",
+    "Alps",
+    "Rocky Mountains"
+   ],
+   "explanation": "K2 stands in the Karakoram on the border of Pakistan and China."
+  },
+  {
+   "region": "world",
+   "topic": "geography",
+   "difficulty": "medium",
+   "question": "The Gobi Desert lies in China and which other country?",
+   "answer": "Mongolia",
+   "wrong": [
+    "India",
+    "Japan",
+    "Iran"
+   ],
+   "explanation": "The Gobi is a cold desert where winter temperatures fall far below freezing."
+  },
+  {
+   "region": "world",
+   "topic": "geography",
+   "difficulty": "hard",
+   "question": "The Atacama, one of the driest deserts on Earth, is mainly in which country?",
+   "answer": "Chile",
+   "wrong": [
+    "Mexico",
+    "Brazil",
+    "Colombia"
+   ],
+   "explanation": "Some weather stations in the Atacama have gone years without rain."
+  },
+  {
+   "region": "world",
+   "topic": "geography",
+   "difficulty": "hard",
+   "question": "The Bosphorus strait links the Black Sea with which sea?",
+   "answer": "Sea of Marmara",
+   "wrong": [
+    "Caspian Sea",
+    "Red Sea",
+    "Baltic Sea"
+   ],
+   "explanation": "Ships pass from the Black Sea through the Bosphorus, the Sea of Marmara and the Dardanelles."
+  },
+  {
+   "region": "world",
+   "topic": "geography",
+   "difficulty": "easy",
+   "question": "The English Channel separates England from which country?",
+   "answer": "France",
+   "wrong": [
+    "Spain",
+    "Norway",
+    "Germany"
+   ],
+   "explanation": "A rail tunnel under the Channel has linked the two countries since 1994."
+  },
+  {
+   "region": "world",
+   "topic": "geography",
+   "difficulty": "hard",
+   "question": "The Strait of Malacca lies between Malaysia and which island?",
+   "answer": "Sumatra",
+   "wrong": [
+    "Borneo",
+    "Java",
+    "Sri Lanka"
+   ],
+   "explanation": "The Strait of Malacca is one of the busiest shipping lanes in the world."
+  },
+  {
+   "region": "world",
+   "topic": "geography",
+   "difficulty": "hard",
+   "question": "Tokyo and Osaka are both on which Japanese island?",
+   "answer": "Honshu",
+   "wrong": [
+    "Hokkaido",
+    "Kyushu",
+    "Shikoku"
+   ],
+   "explanation": "Honshu is the largest of Japan's four main islands."
+  },
+  {
+   "region": "world",
+   "topic": "geography",
+   "difficulty": "medium",
+   "question": "The Galápagos Islands belong to which country?",
+   "answer": "Ecuador",
+   "wrong": [
+    "Peru",
+    "Chile",
+    "Mexico"
+   ],
+   "explanation": "Charles Darwin's visit to the Galápagos helped shape his theory of evolution."
+  },
+  {
+   "region": "world",
+   "topic": "geography",
+   "difficulty": "hard",
+   "question": "Easter Island, famous for its giant stone heads, belongs to which country?",
+   "answer": "Chile",
+   "wrong": [
+    "Peru",
+    "New Zealand",
+    "Japan"
+   ],
+   "explanation": "The island's statues are called moai."
+  },
+  {
+   "region": "world",
+   "topic": "geography",
+   "difficulty": "easy",
+   "question": "Hawaii is a group of islands in which ocean?",
+   "answer": "Pacific Ocean",
+   "wrong": [
+    "Atlantic Ocean",
+    "Indian Ocean",
+    "Arctic Ocean"
+   ],
+   "explanation": "Hawaii is the only US state made up entirely of islands."
+  },
+  {
+   "region": "world",
+   "topic": "geography",
+   "difficulty": "hard",
+   "question": "Borneo is shared by Indonesia, Brunei and which other country?",
+   "answer": "Malaysia",
+   "wrong": [
+    "Philippines",
+    "Thailand",
+    "Vietnam"
+   ],
+   "explanation": "Borneo is the third-largest island in the world."
+  },
+  {
+   "region": "world",
+   "topic": "geography",
+   "difficulty": "easy",
+   "question": "Big Ben is a famous clock tower in which city?",
+   "answer": "London",
+   "wrong": [
+    "Paris",
+    "New York",
+    "Sydney"
+   ],
+   "explanation": "Big Ben is really the nickname of the great bell inside the tower."
+  },
+  {
+   "region": "world",
+   "topic": "geography",
+   "difficulty": "easy",
+   "question": "In which city does the Statue of Liberty stand?",
+   "answer": "New York",
+   "wrong": [
+    "Washington",
+    "Los Angeles",
+    "Chicago"
+   ],
+   "explanation": "The statue has welcomed ships into New York Harbor since 1886."
+  },
+  {
+   "region": "world",
+   "topic": "geography",
+   "difficulty": "easy",
+   "question": "A famous Opera House with sail-shaped roofs stands in which city?",
+   "answer": "Sydney",
+   "wrong": [
+    "Melbourne",
+    "Auckland",
+    "Vancouver"
+   ],
+   "explanation": "The Sydney Opera House opened in 1973 and is a World Heritage Site."
+  },
+  {
+   "region": "world",
+   "topic": "geography",
+   "difficulty": "easy",
+   "question": "A famous leaning tower stands in which Italian city?",
+   "answer": "Pisa",
+   "wrong": [
+    "Rome",
+    "Venice",
+    "Milan"
+   ],
+   "explanation": "The tower began to lean during building because of soft ground."
+  },
+  {
+   "region": "world",
+   "topic": "geography",
+   "difficulty": "easy",
+   "question": "The statue of Christ the Redeemer overlooks which city?",
+   "answer": "Rio de Janeiro",
+   "wrong": [
+    "São Paulo",
+    "Buenos Aires",
+    "Lima"
+   ],
+   "explanation": "The statue stands on Corcovado mountain, about 700 metres above the city."
+  },
+  {
+   "region": "world",
+   "topic": "geography",
+   "difficulty": "easy",
+   "question": "The Acropolis and the Parthenon are in which city?",
+   "answer": "Athens",
+   "wrong": [
+    "Rome",
+    "Istanbul",
+    "Naples"
+   ],
+   "explanation": "The Parthenon was a temple to the goddess Athena, built about 2,400 years ago."
+  },
+  {
+   "region": "world",
+   "topic": "geography",
+   "difficulty": "easy",
+   "question": "Red Square and the Kremlin are in which city?",
+   "answer": "Moscow",
+   "wrong": [
+    "Saint Petersburg",
+    "Prague",
+    "Warsaw"
+   ],
+   "explanation": "The colourful St Basil's Cathedral also stands on Red Square."
+  },
+  {
+   "region": "world",
+   "topic": "geography",
+   "difficulty": "medium",
+   "question": "Stonehenge, a prehistoric circle of standing stones, is in which country?",
+   "answer": "England",
+   "wrong": [
+    "France",
+    "Greece",
+    "Norway"
+   ],
+   "explanation": "Stonehenge was built in stages beginning about 5,000 years ago."
+  },
+  {
+   "region": "world",
+   "topic": "geography",
+   "difficulty": "hard",
+   "question": "The Alhambra palace is in which Spanish city?",
+   "answer": "Granada",
+   "wrong": [
+    "Madrid",
+    "Barcelona",
+    "Seville"
+   ],
+   "explanation": "The Alhambra was built by the Moorish rulers of southern Spain."
+  },
+  {
+   "region": "world",
+   "topic": "geography",
+   "difficulty": "medium",
+   "question": "The Sagrada Família church is in which city?",
+   "answer": "Barcelona",
+   "wrong": [
+    "Madrid",
+    "Lisbon",
+    "Rome"
+   ],
+   "explanation": "Architect Antoni Gaudí began work on the church in the 1880s."
+  },
+  {
+   "region": "world",
+   "topic": "geography",
+   "difficulty": "medium",
+   "question": "The Forbidden City is a palace complex in which city?",
+   "answer": "Beijing",
+   "wrong": [
+    "Shanghai",
+    "Tokyo",
+    "Seoul"
+   ],
+   "explanation": "Chinese emperors lived in the Forbidden City for almost 500 years."
+  },
+  {
+   "region": "world",
+   "topic": "geography",
+   "difficulty": "easy",
+   "question": "Hollywood, the home of American cinema, is part of which city?",
+   "answer": "Los Angeles",
+   "wrong": [
+    "New York",
+    "Las Vegas",
+    "Miami"
+   ],
+   "explanation": "Film studios moved to Hollywood in the 1910s for its sunshine."
+  },
+  {
+   "region": "world",
+   "topic": "geography",
+   "difficulty": "easy",
+   "question": "The Italian city of Venice is famous for having what instead of roads?",
+   "answer": "Canals",
+   "wrong": [
+    "Tunnels",
+    "Railways",
+    "Cable cars"
+   ],
+   "explanation": "Venice is built on more than 100 small islands in a lagoon."
+  },
+  {
+   "region": "world",
+   "topic": "geography",
+   "difficulty": "medium",
+   "question": "The Indian city of Mumbai was formerly known by what name?",
+   "answer": "Bombay",
+   "wrong": [
+    "Madras",
+    "Calcutta",
+    "Delhi"
+   ],
+   "explanation": "The city's name was officially changed to Mumbai in 1995."
+  },
+  {
+   "region": "world",
+   "topic": "geography",
+   "difficulty": "easy",
+   "question": "Niagara Falls lies on the border of Canada and which country?",
+   "answer": "United States",
+   "wrong": [
+    "Mexico",
+    "Brazil",
+    "Cuba"
+   ],
+   "explanation": "Niagara Falls is made up of three waterfalls on the Niagara River."
+  },
+  {
+   "region": "world",
+   "topic": "geography",
+   "difficulty": "hard",
+   "question": "Lake Titicaca lies on the border of Peru and which country?",
+   "answer": "Bolivia",
+   "wrong": [
+    "Chile",
+    "Ecuador",
+    "Colombia"
+   ],
+   "explanation": "Titicaca lies high in the Andes, about 3,800 metres above sea level."
+  },
+  {
+   "region": "world",
+   "topic": "geography",
+   "difficulty": "medium",
+   "question": "Which is the largest of the Great Lakes of North America?",
+   "answer": "Lake Superior",
+   "wrong": [
+    "Lake Michigan",
+    "Lake Erie",
+    "Lake Ontario"
+   ],
+   "explanation": "Lake Superior is the largest freshwater lake in the world by surface area."
+  },
+  {
+   "region": "world",
+   "topic": "geography",
+   "difficulty": "easy",
+   "question": "Which of these is a Scandinavian country?",
+   "answer": "Norway",
+   "wrong": [
+    "Poland",
+    "Austria",
+    "Portugal"
+   ],
+   "explanation": "Scandinavia is usually taken to mean Norway, Sweden and Denmark."
+  },
+  {
+   "region": "world",
+   "topic": "geography",
+   "difficulty": "easy",
+   "question": "Which European country is shaped like a boot?",
+   "answer": "Italy",
+   "wrong": [
+    "Greece",
+    "Spain",
+    "Portugal"
+   ],
+   "explanation": "The 'toe' of Italy's boot points towards the island of Sicily."
+  },
+  {
+   "region": "world",
+   "topic": "geography",
+   "difficulty": "easy",
+   "question": "Siberia is a vast, cold region of which country?",
+   "answer": "Russia",
+   "wrong": [
+    "Canada",
+    "China",
+    "Mongolia"
+   ],
+   "explanation": "Siberia covers most of the Asian part of Russia."
+  },
+  {
+   "region": "world",
+   "topic": "geography",
+   "difficulty": "medium",
+   "question": "Which is the largest US state by area?",
+   "answer": "Alaska",
+   "wrong": [
+    "Texas",
+    "California",
+    "Florida"
+   ],
+   "explanation": "Alaska is more than twice the size of Texas."
+  },
+  {
+   "region": "world",
+   "topic": "geography",
+   "difficulty": "hard",
+   "question": "Death Valley, the hottest place in North America, is mainly in which US state?",
+   "answer": "California",
+   "wrong": [
+    "Texas",
+    "Florida",
+    "Alaska"
+   ],
+   "explanation": "Death Valley also contains the lowest point in North America."
+  },
+  {
+   "region": "world",
+   "topic": "geography",
+   "difficulty": "medium",
+   "question": "Persia is the former name of which country?",
+   "answer": "Iran",
+   "wrong": [
+    "Iraq",
+    "Turkey",
+    "Syria"
+   ],
+   "explanation": "The country asked the world to use the name Iran in 1935."
+  },
+  {
+   "region": "world",
+   "topic": "geography",
+   "difficulty": "hard",
+   "question": "Siam is the former name of which country?",
+   "answer": "Thailand",
+   "wrong": [
+    "Vietnam",
+    "Cambodia",
+    "Nepal"
+   ],
+   "explanation": "Siam was renamed Thailand in 1939."
+  },
+  {
+   "region": "world",
+   "topic": "geography",
+   "difficulty": "hard",
+   "question": "The Black Forest is a wooded mountain region in which country?",
+   "answer": "Germany",
+   "wrong": [
+    "Sweden",
+    "Poland",
+    "Russia"
+   ],
+   "explanation": "The Black Forest is known for cuckoo clocks and the source of the Danube."
+  },
+  {
+   "region": "world",
+   "topic": "geography",
+   "difficulty": "hard",
+   "question": "Transylvania is a region of which country?",
+   "answer": "Romania",
+   "wrong": [
+    "Bulgaria",
+    "Poland",
+    "Austria"
+   ],
+   "explanation": "Transylvania is the setting of the Dracula legend."
+  },
+  {
+   "region": "world",
+   "topic": "geography",
+   "difficulty": "easy",
+   "question": "New York City's most famous park is called what?",
+   "answer": "Central Park",
+   "wrong": [
+    "Hyde Park",
+    "Golden Gate Park",
+    "Yellowstone"
+   ],
+   "explanation": "Central Park opened in the 1850s in the middle of Manhattan."
+  },
+  {
+   "region": "world",
+   "topic": "history",
+   "difficulty": "medium",
+   "question": "Which ancient civilisation built Machu Picchu?",
+   "answer": "Inca",
+   "wrong": [
+    "Maya",
+    "Aztec",
+    "Roman"
+   ],
+   "explanation": "The Inca built Machu Picchu high in the Andes in the 15th century."
+  },
+  {
+   "region": "world",
+   "topic": "history",
+   "difficulty": "hard",
+   "question": "The Aztec capital Tenochtitlan stood where which modern city is today?",
+   "answer": "Mexico City",
+   "wrong": [
+    "Lima",
+    "Bogotá",
+    "Havana"
+   ],
+   "explanation": "Tenochtitlan was built on an island in a lake that has since been drained."
+  },
+  {
+   "region": "world",
+   "topic": "history",
+   "difficulty": "hard",
+   "question": "Who was the first Roman emperor?",
+   "answer": "Augustus",
+   "wrong": [
+    "Nero",
+    "Constantine",
+    "Hadrian"
+   ],
+   "explanation": "Augustus, the adopted heir of Julius Caesar, ruled from 27 BC."
+  },
+  {
+   "region": "world",
+   "topic": "history",
+   "difficulty": "easy",
+   "question": "Julius Caesar was a famous leader of which ancient state?",
+   "answer": "Rome",
+   "wrong": [
+    "Athens",
+    "Persia",
+    "Babylon"
+   ],
+   "explanation": "Caesar was killed by Roman senators in 44 BC."
+  },
+  {
+   "region": "world",
+   "topic": "history",
+   "difficulty": "medium",
+   "question": "Alexander the Great was king of which ancient kingdom?",
+   "answer": "Macedon",
+   "wrong": [
+    "Persia",
+    "Sparta",
+    "Rome"
+   ],
+   "explanation": "Alexander built an empire stretching from Greece to India before he was 33."
+  },
+  {
+   "region": "world",
+   "topic": "history",
+   "difficulty": "medium",
+   "question": "Which ancient Greek city-state was most famous for its warriors?",
+   "answer": "Sparta",
+   "wrong": [
+    "Athens",
+    "Corinth",
+    "Troy"
+   ],
+   "explanation": "Spartan boys began military training at the age of seven."
+  },
+  {
+   "region": "world",
+   "topic": "history",
+   "difficulty": "medium",
+   "question": "Ancient Mesopotamia lay mostly in which modern country?",
+   "answer": "Iraq",
+   "wrong": [
+    "India",
+    "Greece",
+    "Italy"
+   ],
+   "explanation": "Mesopotamia means 'the land between the rivers', the Tigris and Euphrates."
+  },
+  {
+   "region": "world",
+   "topic": "history",
+   "difficulty": "medium",
+   "question": "The legendary Hanging Gardens were said to be in which ancient city?",
+   "answer": "Babylon",
+   "wrong": [
+    "Athens",
+    "Rome",
+    "Sparta"
+   ],
+   "explanation": "The Hanging Gardens were one of the Seven Wonders of the Ancient World."
+  },
+  {
+   "region": "world",
+   "topic": "history",
+   "difficulty": "hard",
+   "question": "What was the wedge-shaped writing of the ancient Sumerians called?",
+   "answer": "Cuneiform",
+   "wrong": [
+    "Hieroglyphs",
+    "Runes",
+    "Braille"
+   ],
+   "explanation": "Cuneiform was pressed into wet clay tablets with a reed."
+  },
+  {
+   "region": "world",
+   "topic": "history",
+   "difficulty": "hard",
+   "question": "Cyrus the Great founded which ancient empire?",
+   "answer": "Persian Empire",
+   "wrong": [
+    "Roman Empire",
+    "Mongol Empire",
+    "Ottoman Empire"
+   ],
+   "explanation": "Cyrus created the Persian Empire in the 6th century BC."
+  },
+  {
+   "region": "world",
+   "topic": "history",
+   "difficulty": "medium",
+   "question": "According to legend, the Greeks used a wooden horse to enter which city?",
+   "answer": "Troy",
+   "wrong": [
+    "Sparta",
+    "Rome",
+    "Babylon"
+   ],
+   "explanation": "Greek soldiers hid inside the horse and opened the gates at night."
+  },
+  {
+   "region": "world",
+   "topic": "history",
+   "difficulty": "easy",
+   "question": "Who founded the Mongol Empire in the 13th century?",
+   "answer": "Genghis Khan",
+   "wrong": [
+    "Kublai Khan",
+    "Attila the Hun",
+    "Tamerlane"
+   ],
+   "explanation": "Genghis Khan united the Mongol tribes in 1206."
+  },
+  {
+   "region": "world",
+   "topic": "history",
+   "difficulty": "medium",
+   "question": "Who led the first expedition to sail around the world, dying on the way?",
+   "answer": "Ferdinand Magellan",
+   "wrong": [
+    "Christopher Columbus",
+    "Vasco da Gama",
+    "James Cook"
+   ],
+   "explanation": "Magellan was killed in the Philippines in 1521; one of his ships completed the voyage."
+  },
+  {
+   "region": "world",
+   "topic": "history",
+   "difficulty": "medium",
+   "question": "Who was the first European to reach India by sea, in 1498?",
+   "answer": "Vasco da Gama",
+   "wrong": [
+    "Ferdinand Magellan",
+    "Christopher Columbus",
+    "Marco Polo"
+   ],
+   "explanation": "Da Gama sailed from Portugal around the southern tip of Africa."
+  },
+  {
+   "region": "world",
+   "topic": "history",
+   "difficulty": "hard",
+   "question": "Marco Polo, who travelled to China in the 13th century, came from which city?",
+   "answer": "Venice",
+   "wrong": [
+    "Lisbon",
+    "Madrid",
+    "Athens"
+   ],
+   "explanation": "Marco Polo's book about his travels amazed readers in Europe."
+  },
+  {
+   "region": "world",
+   "topic": "history",
+   "difficulty": "hard",
+   "question": "The Americas are named after which Italian explorer?",
+   "answer": "Amerigo Vespucci",
+   "wrong": [
+    "Christopher Columbus",
+    "Ferdinand Magellan",
+    "Marco Polo"
+   ],
+   "explanation": "Vespucci argued that the lands Columbus reached were a 'New World', not Asia."
+  },
+  {
+   "region": "world",
+   "topic": "history",
+   "difficulty": "hard",
+   "question": "What was the name of Columbus's flagship on his 1492 voyage?",
+   "answer": "Santa María",
+   "wrong": [
+    "Mayflower",
+    "Beagle",
+    "Endeavour"
+   ],
+   "explanation": "Columbus sailed with three ships: the Niña, the Pinta and the Santa María."
+  },
+  {
+   "region": "world",
+   "topic": "history",
+   "difficulty": "hard",
+   "question": "Who led the first expedition to reach the South Pole, in 1911?",
+   "answer": "Roald Amundsen",
+   "wrong": [
+    "Robert Scott",
+    "Ernest Shackleton",
+    "Edmund Hillary"
+   ],
+   "explanation": "The Norwegian Amundsen beat Robert Scott's British team by about a month."
+  },
+  {
+   "region": "world",
+   "topic": "history",
+   "difficulty": "easy",
+   "question": "Edmund Hillary and Tenzing Norgay were the first to climb which mountain, in 1953?",
+   "answer": "Mount Everest",
+   "wrong": [
+    "K2",
+    "Mont Blanc",
+    "Mount Fuji"
+   ],
+   "explanation": "They reached the summit on 29 May 1953."
+  },
+  {
+   "region": "world",
+   "topic": "history",
+   "difficulty": "easy",
+   "question": "Who is famous for developing the first practical electric light bulb?",
+   "answer": "Thomas Edison",
+   "wrong": [
+    "Isaac Newton",
+    "Galileo Galilei",
+    "Charles Darwin"
+   ],
+   "explanation": "Edison's long-lasting bulb was demonstrated in 1879."
+  },
+  {
+   "region": "world",
+   "topic": "history",
+   "difficulty": "easy",
+   "question": "Which brothers made the first powered aeroplane flight, in 1903?",
+   "answer": "Wright brothers",
+   "wrong": [
+    "Grimm brothers",
+    "Lumière brothers",
+    "Marx brothers"
+   ],
+   "explanation": "Orville and Wilbur Wright's first flight lasted just 12 seconds."
+  },
+  {
+   "region": "world",
+   "topic": "history",
+   "difficulty": "medium",
+   "question": "Who invented the World Wide Web in 1989?",
+   "answer": "Tim Berners-Lee",
+   "wrong": [
+    "Bill Gates",
+    "Steve Jobs",
+    "Alan Turing"
+   ],
+   "explanation": "Berners-Lee created the Web while working at the CERN laboratory in Switzerland."
+  },
+  {
+   "region": "world",
+   "topic": "history",
+   "difficulty": "medium",
+   "question": "Who discovered penicillin in 1928?",
+   "answer": "Alexander Fleming",
+   "wrong": [
+    "Louis Pasteur",
+    "Marie Curie",
+    "Edward Jenner"
+   ],
+   "explanation": "Fleming noticed that a mould had killed the bacteria in one of his dishes."
+  },
+  {
+   "region": "world",
+   "topic": "history",
+   "difficulty": "medium",
+   "question": "James Watt is famous for improving which machine?",
+   "answer": "Steam engine",
+   "wrong": [
+    "Printing press",
+    "Telescope",
+    "Telephone"
+   ],
+   "explanation": "The unit of power, the watt, is named after him."
+  },
+  {
+   "region": "world",
+   "topic": "history",
+   "difficulty": "medium",
+   "question": "Which inventor of dynamite left his fortune to fund famous prizes?",
+   "answer": "Alfred Nobel",
+   "wrong": [
+    "Thomas Edison",
+    "James Watt",
+    "Henry Ford"
+   ],
+   "explanation": "The first Nobel Prizes were awarded in 1901."
+  },
+  {
+   "region": "world",
+   "topic": "history",
+   "difficulty": "medium",
+   "question": "Who was the first woman to win a Nobel Prize?",
+   "answer": "Marie Curie",
+   "wrong": [
+    "Mother Teresa",
+    "Florence Nightingale",
+    "Rosalind Franklin"
+   ],
+   "explanation": "Marie Curie won Nobel Prizes in both physics and chemistry."
+  },
+  {
+   "region": "world",
+   "topic": "history",
+   "difficulty": "medium",
+   "question": "Paper and gunpowder were both invented in which country?",
+   "answer": "China",
+   "wrong": [
+    "India",
+    "Greece",
+    "Italy"
+   ],
+   "explanation": "Printing and the compass are also counted among China's great inventions."
+  },
+  {
+   "region": "world",
+   "topic": "history",
+   "difficulty": "easy",
+   "question": "In which year did the Second World War begin?",
+   "answer": "1939",
+   "wrong": [
+    "1914",
+    "1929",
+    "1945"
+   ],
+   "explanation": "The war began in September 1939 and lasted six years."
+  },
+  {
+   "region": "world",
+   "topic": "history",
+   "difficulty": "easy",
+   "question": "In which year did the First World War end?",
+   "answer": "1918",
+   "wrong": [
+    "1914",
+    "1920",
+    "1939"
+   ],
+   "explanation": "The fighting stopped on 11 November 1918."
+  },
+  {
+   "region": "world",
+   "topic": "history",
+   "difficulty": "hard",
+   "question": "Which 1919 treaty formally ended the First World War with Germany?",
+   "answer": "Treaty of Versailles",
+   "wrong": [
+    "Treaty of Paris",
+    "Treaty of Rome",
+    "Treaty of Vienna"
+   ],
+   "explanation": "It was signed in the Hall of Mirrors at the Palace of Versailles."
+  },
+  {
+   "region": "world",
+   "topic": "history",
+   "difficulty": "hard",
+   "question": "Pearl Harbor, attacked in 1941, is in which US state?",
+   "answer": "Hawaii",
+   "wrong": [
+    "California",
+    "Florida",
+    "Alaska"
+   ],
+   "explanation": "The attack brought the United States into the Second World War."
+  },
+  {
+   "region": "world",
+   "topic": "history",
+   "difficulty": "medium",
+   "question": "In which year did the Titanic sink?",
+   "answer": "1912",
+   "wrong": [
+    "1905",
+    "1918",
+    "1923"
+   ],
+   "explanation": "The Titanic sank on its very first voyage across the Atlantic."
+  },
+  {
+   "region": "world",
+   "topic": "history",
+   "difficulty": "easy",
+   "question": "The Titanic sank in the Atlantic after hitting what?",
+   "answer": "An iceberg",
+   "wrong": [
+    "A rock",
+    "Another ship",
+    "A whale"
+   ],
+   "explanation": "The ship struck the iceberg late at night and sank in under three hours."
+  },
+  {
+   "region": "world",
+   "topic": "history",
+   "difficulty": "hard",
+   "question": "In which year did the French Revolution begin?",
+   "answer": "1789",
+   "wrong": [
+    "1689",
+    "1815",
+    "1848"
+   ],
+   "explanation": "It began with the storming of the Bastille prison on 14 July."
+  },
+  {
+   "region": "world",
+   "topic": "history",
+   "difficulty": "medium",
+   "question": "In which year did the United States declare independence?",
+   "answer": "1776",
+   "wrong": [
+    "1492",
+    "1789",
+    "1865"
+   ],
+   "explanation": "The Declaration of Independence was adopted on 4 July."
+  },
+  {
+   "region": "world",
+   "topic": "history",
+   "difficulty": "easy",
+   "question": "From which country did the United States win its independence?",
+   "answer": "Great Britain",
+   "wrong": [
+    "France",
+    "Spain",
+    "Netherlands"
+   ],
+   "explanation": "Thirteen British colonies joined together to form the new country."
+  },
+  {
+   "region": "world",
+   "topic": "history",
+   "difficulty": "easy",
+   "question": "Who was the first president of the United States?",
+   "answer": "George Washington",
+   "wrong": [
+    "Abraham Lincoln",
+    "Thomas Jefferson",
+    "Benjamin Franklin"
+   ],
+   "explanation": "Washington served as president from 1789 to 1797."
+  },
+  {
+   "region": "world",
+   "topic": "history",
+   "difficulty": "medium",
+   "question": "Which US president issued the Emancipation Proclamation in 1863?",
+   "answer": "Abraham Lincoln",
+   "wrong": [
+    "George Washington",
+    "Thomas Jefferson",
+    "Theodore Roosevelt"
+   ],
+   "explanation": "The proclamation declared enslaved people in the rebel states to be free."
+  },
+  {
+   "region": "world",
+   "topic": "history",
+   "difficulty": "easy",
+   "question": "Who gave the famous 'I Have a Dream' speech in 1963?",
+   "answer": "Martin Luther King Jr.",
+   "wrong": [
+    "Malcolm X",
+    "Abraham Lincoln",
+    "John F. Kennedy"
+   ],
+   "explanation": "King gave the speech to a huge crowd in Washington, D.C."
+  },
+  {
+   "region": "world",
+   "topic": "history",
+   "difficulty": "medium",
+   "question": "Which French leader was defeated at the Battle of Waterloo in 1815?",
+   "answer": "Napoleon Bonaparte",
+   "wrong": [
+    "Louis XIV",
+    "Charlemagne",
+    "Charles de Gaulle"
+   ],
+   "explanation": "After Waterloo, Napoleon was sent to the remote island of Saint Helena."
+  },
+  {
+   "region": "world",
+   "topic": "history",
+   "difficulty": "medium",
+   "question": "Joan of Arc is a national heroine of which country?",
+   "answer": "France",
+   "wrong": [
+    "England",
+    "Spain",
+    "Italy"
+   ],
+   "explanation": "As a teenager she led French soldiers against the English in the 15th century."
+  },
+  {
+   "region": "world",
+   "topic": "history",
+   "difficulty": "medium",
+   "question": "The Vikings came from which region of Europe?",
+   "answer": "Scandinavia",
+   "wrong": [
+    "The Balkans",
+    "Iberia",
+    "The Alps"
+   ],
+   "explanation": "Viking sailors from Scandinavia reached as far as North America."
+  },
+  {
+   "region": "world",
+   "topic": "history",
+   "difficulty": "medium",
+   "question": "In which year did the Soviet Union break up?",
+   "answer": "1991",
+   "wrong": [
+    "1985",
+    "1989",
+    "1995"
+   ],
+   "explanation": "The Soviet Union split into 15 independent countries."
+  },
+  {
+   "region": "world",
+   "topic": "history",
+   "difficulty": "hard",
+   "question": "Who was the first woman to travel into space, in 1963?",
+   "answer": "Valentina Tereshkova",
+   "wrong": [
+    "Sally Ride",
+    "Mae Jemison",
+    "Svetlana Savitskaya"
+   ],
+   "explanation": "The Soviet cosmonaut orbited the Earth 48 times."
+  },
+  {
+   "region": "world",
+   "topic": "history",
+   "difficulty": "medium",
+   "question": "What was the first artificial satellite, launched in 1957?",
+   "answer": "Sputnik 1",
+   "wrong": [
+    "Apollo 11",
+    "Voyager 1",
+    "Explorer 1"
+   ],
+   "explanation": "The Soviet Union's Sputnik 1 started the Space Race."
+  },
+  {
+   "region": "world",
+   "topic": "history",
+   "difficulty": "medium",
+   "question": "Which mission first landed humans on the Moon?",
+   "answer": "Apollo 11",
+   "wrong": [
+    "Apollo 13",
+    "Sputnik 1",
+    "Voyager 1"
+   ],
+   "explanation": "Apollo 11's lunar module was called the Eagle."
+  },
+  {
+   "region": "world",
+   "topic": "history",
+   "difficulty": "easy",
+   "question": "Mahatma Gandhi led the independence movement of which country?",
+   "answer": "India",
+   "wrong": [
+    "Indonesia",
+    "Vietnam",
+    "Philippines"
+   ],
+   "explanation": "Gandhi is famous for his peaceful, non-violent protests."
+  },
+  {
+   "region": "world",
+   "topic": "history",
+   "difficulty": "medium",
+   "question": "In which year did India become independent from British rule?",
+   "answer": "1947",
+   "wrong": [
+    "1919",
+    "1957",
+    "1965"
+   ],
+   "explanation": "India became independent on 15 August 1947."
+  },
+  {
+   "region": "world",
+   "topic": "history",
+   "difficulty": "easy",
+   "question": "Samurai were the warriors of which country?",
+   "answer": "Japan",
+   "wrong": [
+    "China",
+    "Korea",
+    "Mongolia"
+   ],
+   "explanation": "Samurai followed a code of honour called bushido."
+  },
+  {
+   "region": "world",
+   "topic": "history",
+   "difficulty": "medium",
+   "question": "Constantinople is the former name of which city?",
+   "answer": "Istanbul",
+   "wrong": [
+    "Athens",
+    "Rome",
+    "Ankara"
+   ],
+   "explanation": "The city was the capital of the Byzantine and then the Ottoman Empire."
+  },
+  {
+   "region": "world",
+   "topic": "history",
+   "difficulty": "medium",
+   "question": "Mount Vesuvius buried which Roman city in AD 79?",
+   "answer": "Pompeii",
+   "wrong": [
+    "Athens",
+    "Carthage",
+    "Troy"
+   ],
+   "explanation": "Volcanic ash preserved Pompeii's streets and houses for centuries."
+  },
+  {
+   "region": "world",
+   "topic": "culture",
+   "difficulty": "easy",
+   "question": "What is the main language of Mexico and Argentina?",
+   "answer": "Spanish",
+   "wrong": [
+    "Portuguese",
+    "English",
+    "French"
+   ],
+   "explanation": "Spanish is the official language of most countries in Latin America."
+  },
+  {
+   "region": "world",
+   "topic": "culture",
+   "difficulty": "easy",
+   "question": "'Bonjour' is a greeting in which language?",
+   "answer": "French",
+   "wrong": [
+    "Spanish",
+    "Italian",
+    "German"
+   ],
+   "explanation": "Bonjour literally means 'good day'."
+  },
+  {
+   "region": "world",
+   "topic": "culture",
+   "difficulty": "easy",
+   "question": "'Ciao' is a greeting in which language?",
+   "answer": "Italian",
+   "wrong": [
+    "French",
+    "German",
+    "Russian"
+   ],
+   "explanation": "Ciao can mean both hello and goodbye."
+  },
+  {
+   "region": "world",
+   "topic": "culture",
+   "difficulty": "easy",
+   "question": "'Arigato' means 'thank you' in which language?",
+   "answer": "Japanese",
+   "wrong": [
+    "Chinese",
+    "Korean",
+    "Thai"
+   ],
+   "explanation": "A more polite form is 'arigato gozaimasu'."
+  },
+  {
+   "region": "world",
+   "topic": "culture",
+   "difficulty": "easy",
+   "question": "Which of these languages is written from right to left?",
+   "answer": "Arabic",
+   "wrong": [
+    "Hindi",
+    "Russian",
+    "Greek"
+   ],
+   "explanation": "Arabic script is also used to write Persian and Urdu."
+  },
+  {
+   "region": "world",
+   "topic": "culture",
+   "difficulty": "easy",
+   "question": "Which language was spoken by the ancient Romans?",
+   "answer": "Latin",
+   "wrong": [
+    "Greek",
+    "Aramaic",
+    "Sanskrit"
+   ],
+   "explanation": "French, Spanish, Italian and Portuguese all grew out of Latin."
+  },
+  {
+   "region": "world",
+   "topic": "culture",
+   "difficulty": "easy",
+   "question": "How many letters are in the English alphabet?",
+   "answer": "26",
+   "wrong": [
+    "24",
+    "25",
+    "28"
+   ],
+   "explanation": "The alphabet has 5 vowels and 21 consonants."
+  },
+  {
+   "region": "world",
+   "topic": "culture",
+   "difficulty": "medium",
+   "question": "Who painted the ceiling of the Sistine Chapel?",
+   "answer": "Michelangelo",
+   "wrong": [
+    "Leonardo da Vinci",
+    "Raphael",
+    "Donatello"
+   ],
+   "explanation": "Michelangelo spent about four years painting the ceiling."
+  },
+  {
+   "region": "world",
+   "topic": "culture",
+   "difficulty": "medium",
+   "question": "Who painted 'The Starry Night'?",
+   "answer": "Vincent van Gogh",
+   "wrong": [
+    "Pablo Picasso",
+    "Claude Monet",
+    "Rembrandt"
+   ],
+   "explanation": "Van Gogh painted it in 1889 and sold very few paintings in his lifetime."
+  },
+  {
+   "region": "world",
+   "topic": "culture",
+   "difficulty": "hard",
+   "question": "Who painted 'Guernica'?",
+   "answer": "Pablo Picasso",
+   "wrong": [
+    "Salvador Dalí",
+    "Joan Miró",
+    "Francisco Goya"
+   ],
+   "explanation": "Picasso painted it in 1937 in response to the bombing of a Spanish town."
+  },
+  {
+   "region": "world",
+   "topic": "culture",
+   "difficulty": "hard",
+   "question": "'The Scream' is a famous painting by which Norwegian artist?",
+   "answer": "Edvard Munch",
+   "wrong": [
+    "Gustav Klimt",
+    "Claude Monet",
+    "Paul Cézanne"
+   ],
+   "explanation": "Munch made several versions of The Scream from 1893 onwards."
+  },
+  {
+   "region": "world",
+   "topic": "culture",
+   "difficulty": "medium",
+   "question": "In which Paris museum does the Mona Lisa hang?",
+   "answer": "The Louvre",
+   "wrong": [
+    "The British Museum",
+    "The Prado",
+    "The Uffizi"
+   ],
+   "explanation": "The Louvre was a royal palace before it became a museum."
+  },
+  {
+   "region": "world",
+   "topic": "culture",
+   "difficulty": "easy",
+   "question": "Who wrote the play 'Romeo and Juliet'?",
+   "answer": "William Shakespeare",
+   "wrong": [
+    "Charles Dickens",
+    "Mark Twain",
+    "Homer"
+   ],
+   "explanation": "Shakespeare wrote about 37 plays, including Hamlet and Macbeth."
+  },
+  {
+   "region": "world",
+   "topic": "culture",
+   "difficulty": "medium",
+   "question": "Who wrote 'Oliver Twist'?",
+   "answer": "Charles Dickens",
+   "wrong": [
+    "William Shakespeare",
+    "Jane Austen",
+    "Mark Twain"
+   ],
+   "explanation": "Dickens also wrote A Christmas Carol and Great Expectations."
+  },
+  {
+   "region": "world",
+   "topic": "culture",
+   "difficulty": "easy",
+   "question": "Who wrote the Harry Potter books?",
+   "answer": "J.K. Rowling",
+   "wrong": [
+    "J.R.R. Tolkien",
+    "Roald Dahl",
+    "C.S. Lewis"
+   ],
+   "explanation": "The first Harry Potter book was published in 1997."
+  },
+  {
+   "region": "world",
+   "topic": "culture",
+   "difficulty": "hard",
+   "question": "Who wrote 'Don Quixote'?",
+   "answer": "Miguel de Cervantes",
+   "wrong": [
+    "Dante Alighieri",
+    "Victor Hugo",
+    "Leo Tolstoy"
+   ],
+   "explanation": "Don Quixote, published in 1605, is often called the first modern novel."
+  },
+  {
+   "region": "world",
+   "topic": "culture",
+   "difficulty": "hard",
+   "question": "Who wrote 'War and Peace'?",
+   "answer": "Leo Tolstoy",
+   "wrong": [
+    "Fyodor Dostoevsky",
+    "Anton Chekhov",
+    "Alexander Pushkin"
+   ],
+   "explanation": "Tolstoy also wrote Anna Karenina."
+  },
+  {
+   "region": "world",
+   "topic": "culture",
+   "difficulty": "medium",
+   "question": "Which ancient Greek poet is credited with the 'Iliad' and the 'Odyssey'?",
+   "answer": "Homer",
+   "wrong": [
+    "Plato",
+    "Sophocles",
+    "Aristotle"
+   ],
+   "explanation": "The Iliad tells of the Trojan War; the Odyssey of the long journey home."
+  },
+  {
+   "region": "world",
+   "topic": "culture",
+   "difficulty": "hard",
+   "question": "Who wrote 'Les Misérables'?",
+   "answer": "Victor Hugo",
+   "wrong": [
+    "Alexandre Dumas",
+    "Voltaire",
+    "Jules Verne"
+   ],
+   "explanation": "Hugo also wrote The Hunchback of Notre-Dame."
+  },
+  {
+   "region": "world",
+   "topic": "culture",
+   "difficulty": "hard",
+   "question": "Who wrote 'Around the World in Eighty Days'?",
+   "answer": "Jules Verne",
+   "wrong": [
+    "H.G. Wells",
+    "Alexandre Dumas",
+    "Mark Twain"
+   ],
+   "explanation": "Verne also wrote Twenty Thousand Leagues Under the Sea."
+  },
+  {
+   "region": "world",
+   "topic": "culture",
+   "difficulty": "medium",
+   "question": "Who created the detective Sherlock Holmes?",
+   "answer": "Arthur Conan Doyle",
+   "wrong": [
+    "Agatha Christie",
+    "Charles Dickens",
+    "Edgar Allan Poe"
+   ],
+   "explanation": "Holmes first appeared in 1887 with his friend Dr Watson."
+  },
+  {
+   "region": "world",
+   "topic": "culture",
+   "difficulty": "medium",
+   "question": "Who wrote '1984' and 'Animal Farm'?",
+   "answer": "George Orwell",
+   "wrong": [
+    "Aldous Huxley",
+    "Ernest Hemingway",
+    "H.G. Wells"
+   ],
+   "explanation": "George Orwell was the pen name of Eric Blair."
+  },
+  {
+   "region": "world",
+   "topic": "culture",
+   "difficulty": "hard",
+   "question": "Which Italian poet wrote 'The Divine Comedy'?",
+   "answer": "Dante Alighieri",
+   "wrong": [
+    "Petrarch",
+    "Boccaccio",
+    "Virgil"
+   ],
+   "explanation": "The poem describes a journey through Hell, Purgatory and Paradise."
+  },
+  {
+   "region": "world",
+   "topic": "culture",
+   "difficulty": "hard",
+   "question": "In Shakespeare's play, Hamlet is the prince of which country?",
+   "answer": "Denmark",
+   "wrong": [
+    "England",
+    "Scotland",
+    "Italy"
+   ],
+   "explanation": "The play is set in the castle of Elsinore."
+  },
+  {
+   "region": "world",
+   "topic": "culture",
+   "difficulty": "hard",
+   "question": "Who is the storyteller in 'One Thousand and One Nights'?",
+   "answer": "Scheherazade",
+   "wrong": [
+    "Aladdin",
+    "Sinbad",
+    "Ali Baba"
+   ],
+   "explanation": "She tells the king a new story each night to save her life."
+  },
+  {
+   "region": "world",
+   "topic": "culture",
+   "difficulty": "easy",
+   "question": "In the story, Pinocchio's nose grows when he does what?",
+   "answer": "Tells a lie",
+   "wrong": [
+    "Sneezes",
+    "Laughs",
+    "Falls asleep"
+   ],
+   "explanation": "Pinocchio is a wooden puppet who wants to become a real boy."
+  },
+  {
+   "region": "world",
+   "topic": "culture",
+   "difficulty": "easy",
+   "question": "Which fairy-tale character loses a glass slipper at a ball?",
+   "answer": "Cinderella",
+   "wrong": [
+    "Snow White",
+    "Rapunzel",
+    "Sleeping Beauty"
+   ],
+   "explanation": "The prince uses the slipper to find her again."
+  },
+  {
+   "region": "world",
+   "topic": "culture",
+   "difficulty": "easy",
+   "question": "In Greek mythology, who is the king of the gods?",
+   "answer": "Zeus",
+   "wrong": [
+    "Poseidon",
+    "Hades",
+    "Apollo"
+   ],
+   "explanation": "Zeus ruled from Mount Olympus and threw thunderbolts."
+  },
+  {
+   "region": "world",
+   "topic": "culture",
+   "difficulty": "medium",
+   "question": "Thor, the god of thunder, comes from which mythology?",
+   "answer": "Norse",
+   "wrong": [
+    "Greek",
+    "Roman",
+    "Egyptian"
+   ],
+   "explanation": "Thor carries a hammer called Mjölnir, and Thursday is named after him."
+  },
+  {
+   "region": "world",
+   "topic": "culture",
+   "difficulty": "medium",
+   "question": "Which composer wrote 'Für Elise' and kept composing after going deaf?",
+   "answer": "Ludwig van Beethoven",
+   "wrong": [
+    "Wolfgang Amadeus Mozart",
+    "Johann Sebastian Bach",
+    "Frédéric Chopin"
+   ],
+   "explanation": "Beethoven wrote nine symphonies."
+  },
+  {
+   "region": "world",
+   "topic": "culture",
+   "difficulty": "hard",
+   "question": "Who composed 'The Four Seasons'?",
+   "answer": "Antonio Vivaldi",
+   "wrong": [
+    "Giuseppe Verdi",
+    "Giacomo Puccini",
+    "Gioachino Rossini"
+   ],
+   "explanation": "The Four Seasons is a set of four violin concertos from the 1720s."
+  },
+  {
+   "region": "world",
+   "topic": "culture",
+   "difficulty": "hard",
+   "question": "Who composed the ballets 'Swan Lake' and 'The Nutcracker'?",
+   "answer": "Pyotr Tchaikovsky",
+   "wrong": [
+    "Igor Stravinsky",
+    "Sergei Rachmaninoff",
+    "Frédéric Chopin"
+   ],
+   "explanation": "Tchaikovsky also composed the ballet The Sleeping Beauty."
+  },
+  {
+   "region": "world",
+   "topic": "culture",
+   "difficulty": "easy",
+   "question": "How many strings does a standard guitar have?",
+   "answer": "Six",
+   "wrong": [
+    "Four",
+    "Five",
+    "Eight"
+   ],
+   "explanation": "A bass guitar usually has four."
+  },
+  {
+   "region": "world",
+   "topic": "culture",
+   "difficulty": "medium",
+   "question": "How many keys does a standard piano have?",
+   "answer": "88",
+   "wrong": [
+    "66",
+    "76",
+    "100"
+   ],
+   "explanation": "There are 52 white keys and 36 black keys."
+  },
+  {
+   "region": "world",
+   "topic": "culture",
+   "difficulty": "easy",
+   "question": "Which of these is a percussion instrument?",
+   "answer": "Drum",
+   "wrong": [
+    "Violin",
+    "Flute",
+    "Trumpet"
+   ],
+   "explanation": "Percussion instruments are played by being struck or shaken."
+  },
+  {
+   "region": "world",
+   "topic": "culture",
+   "difficulty": "medium",
+   "question": "The bagpipes are most closely associated with which country?",
+   "answer": "Scotland",
+   "wrong": [
+    "Portugal",
+    "Poland",
+    "Greece"
+   ],
+   "explanation": "The Great Highland bagpipe is played at Scottish ceremonies and parades."
+  },
+  {
+   "region": "world",
+   "topic": "culture",
+   "difficulty": "medium",
+   "question": "The tango is a dance that began in which country?",
+   "answer": "Argentina",
+   "wrong": [
+    "Spain",
+    "Italy",
+    "Portugal"
+   ],
+   "explanation": "Tango grew up in the port districts of Buenos Aires in the late 1800s."
+  },
+  {
+   "region": "world",
+   "topic": "culture",
+   "difficulty": "medium",
+   "question": "Flamenco music and dance come from which country?",
+   "answer": "Spain",
+   "wrong": [
+    "Mexico",
+    "Italy",
+    "Brazil"
+   ],
+   "explanation": "Flamenco comes from Andalusia in southern Spain."
+  },
+  {
+   "region": "world",
+   "topic": "culture",
+   "difficulty": "easy",
+   "question": "Who was known as the 'King of Pop'?",
+   "answer": "Michael Jackson",
+   "wrong": [
+    "Elvis Presley",
+    "Prince",
+    "Stevie Wonder"
+   ],
+   "explanation": "His 1982 album Thriller is one of the best-selling albums ever."
+  },
+  {
+   "region": "world",
+   "topic": "culture",
+   "difficulty": "easy",
+   "question": "Which singer is known for reggae hits like 'One Love' and 'No Woman, No Cry'?",
+   "answer": "Bob Marley",
+   "wrong": [
+    "Elvis Presley",
+    "Stevie Wonder",
+    "James Brown"
+   ],
+   "explanation": "Bob Marley brought Jamaican reggae music to the whole world."
+  },
+  {
+   "region": "world",
+   "topic": "culture",
+   "difficulty": "medium",
+   "question": "The Beatles came from which English city?",
+   "answer": "Liverpool",
+   "wrong": [
+    "London",
+    "Manchester",
+    "Birmingham"
+   ],
+   "explanation": "The four Beatles were John, Paul, George and Ringo."
+  },
+  {
+   "region": "world",
+   "topic": "culture",
+   "difficulty": "easy",
+   "question": "Sushi is a traditional food of which country?",
+   "answer": "Japan",
+   "wrong": [
+    "China",
+    "Thailand",
+    "Vietnam"
+   ],
+   "explanation": "Sushi is made with vinegared rice, often topped with raw fish."
+  },
+  {
+   "region": "world",
+   "topic": "culture",
+   "difficulty": "medium",
+   "question": "Pizza as we know it comes from which Italian city?",
+   "answer": "Naples",
+   "wrong": [
+    "Rome",
+    "Milan",
+    "Venice"
+   ],
+   "explanation": "The Margherita pizza is said to be named after an Italian queen."
+  },
+  {
+   "region": "world",
+   "topic": "culture",
+   "difficulty": "easy",
+   "question": "Tacos and tortillas come from which country?",
+   "answer": "Mexico",
+   "wrong": [
+    "Spain",
+    "Brazil",
+    "Italy"
+   ],
+   "explanation": "Tortillas are flat breads traditionally made from maize."
+  },
+  {
+   "region": "world",
+   "topic": "culture",
+   "difficulty": "easy",
+   "question": "The croissant and the baguette are breads linked with which country?",
+   "answer": "France",
+   "wrong": [
+    "Italy",
+    "Germany",
+    "Spain"
+   ],
+   "explanation": "A baguette is a long, thin loaf with a crisp crust."
+  },
+  {
+   "region": "world",
+   "topic": "culture",
+   "difficulty": "easy",
+   "question": "Spaghetti and lasagne are types of what?",
+   "answer": "Pasta",
+   "wrong": [
+    "Cheese",
+    "Bread",
+    "Rice"
+   ],
+   "explanation": "Pasta is made from wheat flour and water, sometimes with egg."
+  },
+  {
+   "region": "world",
+   "topic": "culture",
+   "difficulty": "easy",
+   "question": "Chocolate is made from the beans of which plant?",
+   "answer": "Cocoa",
+   "wrong": [
+    "Coffee",
+    "Vanilla",
+    "Sugar cane"
+   ],
+   "explanation": "Cocoa beans grow inside large pods on the cacao tree."
+  },
+  {
+   "region": "world",
+   "topic": "culture",
+   "difficulty": "medium",
+   "question": "Diwali is known as the festival of what?",
+   "answer": "Lights",
+   "wrong": [
+    "Colours",
+    "Water",
+    "Kites"
+   ],
+   "explanation": "Families light oil lamps and candles during Diwali."
+  },
+  {
+   "region": "world",
+   "topic": "culture",
+   "difficulty": "hard",
+   "question": "The beer festival Oktoberfest is held in which German city?",
+   "answer": "Munich",
+   "wrong": [
+    "Berlin",
+    "Hamburg",
+    "Cologne"
+   ],
+   "explanation": "Oktoberfest has been held in Munich since 1810."
+  },
+  {
+   "region": "world",
+   "topic": "culture",
+   "difficulty": "medium",
+   "question": "In the Chinese calendar, each year is named after one of twelve what?",
+   "answer": "Animals",
+   "wrong": [
+    "Flowers",
+    "Planets",
+    "Colours"
+   ],
+   "explanation": "The twelve animals include the rat, the tiger and the dragon."
+  },
+  {
+   "region": "world",
+   "topic": "culture",
+   "difficulty": "easy",
+   "question": "On which date is Halloween celebrated?",
+   "answer": "31 October",
+   "wrong": [
+    "1 April",
+    "14 February",
+    "31 December"
+   ],
+   "explanation": "Children dress up in costumes and carve pumpkins for Halloween."
+  },
+  {
+   "region": "world",
+   "topic": "culture",
+   "difficulty": "easy",
+   "question": "During Ramadan, Muslims fast from dawn until when?",
+   "answer": "Sunset",
+   "wrong": [
+    "Midnight",
+    "Noon",
+    "Mid-afternoon"
+   ],
+   "explanation": "The evening meal that breaks the fast is called iftar."
+  },
+  {
+   "region": "world",
+   "topic": "culture",
+   "difficulty": "easy",
+   "question": "Eid al-Fitr marks the end of which month?",
+   "answer": "Ramadan",
+   "wrong": [
+    "Muharram",
+    "Rajab",
+    "Safar"
+   ],
+   "explanation": "Eid al-Fitr means 'the festival of breaking the fast'."
+  },
+  {
+   "region": "world",
+   "topic": "culture",
+   "difficulty": "easy",
+   "question": "What is the holy book of Islam?",
+   "answer": "The Quran",
+   "wrong": [
+    "The Torah",
+    "The Vedas",
+    "The Tripitaka"
+   ],
+   "explanation": "The Quran is written in Arabic and has 114 chapters."
+  },
+  {
+   "region": "world",
+   "topic": "culture",
+   "difficulty": "easy",
+   "question": "The Kaaba, the holiest site in Islam, is in which city?",
+   "answer": "Mecca",
+   "wrong": [
+    "Medina",
+    "Baghdad",
+    "Damascus"
+   ],
+   "explanation": "Muslims around the world face the Kaaba when they pray."
+  },
+  {
+   "region": "world",
+   "topic": "culture",
+   "difficulty": "medium",
+   "question": "Who was the founder of Buddhism?",
+   "answer": "Siddhartha Gautama",
+   "wrong": [
+    "Confucius",
+    "Laozi",
+    "Mahavira"
+   ],
+   "explanation": "Siddhartha Gautama became known as the Buddha, 'the awakened one'."
+  },
+  {
+   "region": "world",
+   "topic": "culture",
+   "difficulty": "easy",
+   "question": "The Pope is the head of which church?",
+   "answer": "Catholic Church",
+   "wrong": [
+    "Anglican Church",
+    "Lutheran Church",
+    "Methodist Church"
+   ],
+   "explanation": "The Pope lives in Vatican City, inside Rome."
+  },
+  {
+   "region": "world",
+   "topic": "culture",
+   "difficulty": "easy",
+   "question": "Yoga began as a practice in which country?",
+   "answer": "India",
+   "wrong": [
+    "China",
+    "Japan",
+    "Thailand"
+   ],
+   "explanation": "The word yoga comes from the ancient Sanskrit language."
+  },
+  {
+   "region": "world",
+   "topic": "culture",
+   "difficulty": "easy",
+   "question": "The Netherlands is famous for fields of which flower?",
+   "answer": "Tulips",
+   "wrong": [
+    "Roses",
+    "Sunflowers",
+    "Orchids"
+   ],
+   "explanation": "Dutch tulip fields bloom in bright stripes every spring."
+  },
+  {
+   "region": "world",
+   "topic": "culture",
+   "difficulty": "easy",
+   "question": "In 'The Lion King', what is the name of Simba's father?",
+   "answer": "Mufasa",
+   "wrong": [
+    "Scar",
+    "Timon",
+    "Rafiki"
+   ],
+   "explanation": "The Lion King was released by Disney in 1994."
+  },
+  {
+   "region": "world",
+   "topic": "culture",
+   "difficulty": "easy",
+   "question": "In 'Star Wars', who turns out to be Luke Skywalker's father?",
+   "answer": "Darth Vader",
+   "wrong": [
+    "Obi-Wan Kenobi",
+    "Yoda",
+    "Han Solo"
+   ],
+   "explanation": "The secret is revealed in The Empire Strikes Back (1980)."
+  },
+  {
+   "region": "world",
+   "topic": "culture",
+   "difficulty": "easy",
+   "question": "Which superhero's everyday identity is Clark Kent?",
+   "answer": "Superman",
+   "wrong": [
+    "Batman",
+    "Spider-Man",
+    "Iron Man"
+   ],
+   "explanation": "Superman first appeared in comics in 1938."
+  },
+  {
+   "region": "world",
+   "topic": "culture",
+   "difficulty": "easy",
+   "question": "What is the code number of the film spy James Bond?",
+   "answer": "007",
+   "wrong": [
+    "001",
+    "008",
+    "700"
+   ],
+   "explanation": "The first James Bond film, Dr. No, came out in 1962."
+  },
+  {
+   "region": "world",
+   "topic": "culture",
+   "difficulty": "easy",
+   "question": "Who created Mickey Mouse?",
+   "answer": "Walt Disney",
+   "wrong": [
+    "Charlie Chaplin",
+    "Stan Lee",
+    "Steven Spielberg"
+   ],
+   "explanation": "Mickey Mouse became famous in the cartoon Steamboat Willie in 1928."
+  },
+  {
+   "region": "world",
+   "topic": "culture",
+   "difficulty": "easy",
+   "question": "In the cartoon 'Tom and Jerry', what kind of animal is Jerry?",
+   "answer": "A mouse",
+   "wrong": [
+    "A cat",
+    "A dog",
+    "A rabbit"
+   ],
+   "explanation": "Tom the cat has been chasing Jerry since 1940."
+  },
+  {
+   "region": "world",
+   "topic": "culture",
+   "difficulty": "easy",
+   "question": "Which martial arts star played the lead in 'Enter the Dragon'?",
+   "answer": "Bruce Lee",
+   "wrong": [
+    "Jackie Chan",
+    "Jet Li",
+    "Chuck Norris"
+   ],
+   "explanation": "Enter the Dragon was released in 1973, the year Bruce Lee died."
+  },
+  {
+   "region": "world",
+   "topic": "culture",
+   "difficulty": "medium",
+   "question": "Bollywood, the Hindi film industry, is based in which city?",
+   "answer": "Mumbai",
+   "wrong": [
+    "Delhi",
+    "Kolkata",
+    "Chennai"
+   ],
+   "explanation": "The name mixes 'Bombay', the city's old name, with 'Hollywood'."
+  },
+  {
+   "region": "world",
+   "topic": "culture",
+   "difficulty": "easy",
+   "question": "How many squares are there on a chessboard?",
+   "answer": "64",
+   "wrong": [
+    "32",
+    "48",
+    "100"
+   ],
+   "explanation": "A chessboard has eight rows of eight squares."
+  },
+  {
+   "region": "world",
+   "topic": "culture",
+   "difficulty": "easy",
+   "question": "Which chess piece moves in an L-shape?",
+   "answer": "Knight",
+   "wrong": [
+    "Bishop",
+    "Rook",
+    "Pawn"
+   ],
+   "explanation": "The knight is the only chess piece that can jump over others."
+  },
+  {
+   "region": "world",
+   "topic": "culture",
+   "difficulty": "medium",
+   "question": "How many pieces does each player have at the start of a chess game?",
+   "answer": "16",
+   "wrong": [
+    "8",
+    "12",
+    "32"
+   ],
+   "explanation": "Each side starts with eight pawns and eight other pieces."
+  },
+  {
+   "region": "world",
+   "topic": "culture",
+   "difficulty": "medium",
+   "question": "On a standard die, the numbers on opposite faces always add up to what?",
+   "answer": "7",
+   "wrong": [
+    "6",
+    "8",
+    "10"
+   ],
+   "explanation": "So 1 is opposite 6, 2 is opposite 5 and 3 is opposite 4."
+  },
+  {
+   "region": "world",
+   "topic": "culture",
+   "difficulty": "medium",
+   "question": "How many cards are in a standard deck, not counting jokers?",
+   "answer": "52",
+   "wrong": [
+    "48",
+    "54",
+    "60"
+   ],
+   "explanation": "A deck has four suits of 13 cards each."
+  },
+  {
+   "region": "world",
+   "topic": "culture",
+   "difficulty": "hard",
+   "question": "How many colours does a classic Rubik's Cube have?",
+   "answer": "Six",
+   "wrong": [
+    "Four",
+    "Five",
+    "Eight"
+   ],
+   "explanation": "Each of the cube's six faces has its own colour."
+  },
+  {
+   "region": "world",
+   "topic": "culture",
+   "difficulty": "easy",
+   "question": "Origami is the Japanese art of folding what?",
+   "answer": "Paper",
+   "wrong": [
+    "Cloth",
+    "Leaves",
+    "Metal"
+   ],
+   "explanation": "The paper crane is the best-known origami figure."
+  },
+  {
+   "region": "world",
+   "topic": "sport",
+   "difficulty": "easy",
+   "question": "How long is a standard football match, not counting added or extra time?",
+   "answer": "90 minutes",
+   "wrong": [
+    "60 minutes",
+    "80 minutes",
+    "120 minutes"
+   ],
+   "explanation": "A match is played in two halves of 45 minutes."
+  },
+  {
+   "region": "world",
+   "topic": "sport",
+   "difficulty": "easy",
+   "question": "What colour card does a football referee show to send a player off?",
+   "answer": "Red",
+   "wrong": [
+    "Yellow",
+    "Green",
+    "Blue"
+   ],
+   "explanation": "Two yellow cards in one match also lead to a red."
+  },
+  {
+   "region": "world",
+   "topic": "sport",
+   "difficulty": "medium",
+   "question": "In football, how far from the goal line is the penalty spot?",
+   "answer": "11 metres",
+   "wrong": [
+    "9 metres",
+    "16 metres",
+    "18 metres"
+   ],
+   "explanation": "The distance is 12 yards, which is about 11 metres."
+  },
+  {
+   "region": "world",
+   "topic": "sport",
+   "difficulty": "easy",
+   "question": "In football, a 'hat-trick' means one player scoring how many goals in a match?",
+   "answer": "Three",
+   "wrong": [
+    "Two",
+    "Four",
+    "Five"
+   ],
+   "explanation": "The term was first used in cricket in the 19th century."
+  },
+  {
+   "region": "world",
+   "topic": "sport",
+   "difficulty": "easy",
+   "question": "How often is the FIFA World Cup held?",
+   "answer": "Every four years",
+   "wrong": [
+    "Every year",
+    "Every two years",
+    "Every five years"
+   ],
+   "explanation": "The World Cup was not held in 1942 or 1946 because of the Second World War."
+  },
+  {
+   "region": "world",
+   "topic": "sport",
+   "difficulty": "medium",
+   "question": "Which country hosted and won the first FIFA World Cup in 1930?",
+   "answer": "Uruguay",
+   "wrong": [
+    "Brazil",
+    "Argentina",
+    "Italy"
+   ],
+   "explanation": "Uruguay beat Argentina 4-2 in the final in Montevideo."
+  },
+  {
+   "region": "world",
+   "topic": "sport",
+   "difficulty": "medium",
+   "question": "Which country hosted and won the 1966 FIFA World Cup?",
+   "answer": "England",
+   "wrong": [
+    "West Germany",
+    "Italy",
+    "Brazil"
+   ],
+   "explanation": "England beat West Germany 4-2 in the final at Wembley."
+  },
+  {
+   "region": "world",
+   "topic": "sport",
+   "difficulty": "easy",
+   "question": "Pelé, one of the greatest footballers of all time, played for which country?",
+   "answer": "Brazil",
+   "wrong": [
+    "Argentina",
+    "Portugal",
+    "Spain"
+   ],
+   "explanation": "Pelé won the World Cup three times with Brazil."
+  },
+  {
+   "region": "world",
+   "topic": "sport",
+   "difficulty": "medium",
+   "question": "How many times did Pelé win the World Cup as a player?",
+   "answer": "Three times",
+   "wrong": [
+    "Once",
+    "Twice",
+    "Four times"
+   ],
+   "explanation": "Pelé won in 1958, 1962 and 1970."
+  },
+  {
+   "region": "world",
+   "topic": "sport",
+   "difficulty": "easy",
+   "question": "Who scored the famous 'Hand of God' goal at the 1986 World Cup?",
+   "answer": "Diego Maradona",
+   "wrong": [
+    "Pelé",
+    "Zinedine Zidane",
+    "Michel Platini"
+   ],
+   "explanation": "Maradona scored it against England and Argentina went on to win the cup."
+  },
+  {
+   "region": "world",
+   "topic": "sport",
+   "difficulty": "medium",
+   "question": "Which Brazilian striker was top scorer at the 2002 World Cup?",
+   "answer": "Ronaldo",
+   "wrong": [
+    "Rivaldo",
+    "Ronaldinho",
+    "Romário"
+   ],
+   "explanation": "Ronaldo scored eight goals, including both in the final."
+  },
+  {
+   "region": "world",
+   "topic": "sport",
+   "difficulty": "medium",
+   "question": "The 2002 World Cup was hosted by Japan and which other country?",
+   "answer": "South Korea",
+   "wrong": [
+    "China",
+    "Thailand",
+    "Australia"
+   ],
+   "explanation": "It was the first World Cup held in Asia."
+  },
+  {
+   "region": "world",
+   "topic": "sport",
+   "difficulty": "medium",
+   "question": "Which country won its first World Cup in 2010?",
+   "answer": "Spain",
+   "wrong": [
+    "Netherlands",
+    "Germany",
+    "Portugal"
+   ],
+   "explanation": "Spain beat the Netherlands 1-0 in the final in Johannesburg."
+  },
+  {
+   "region": "world",
+   "topic": "sport",
+   "difficulty": "hard",
+   "question": "Johan Cruyff, the master of 'Total Football', played for which country?",
+   "answer": "Netherlands",
+   "wrong": [
+    "Germany",
+    "Belgium",
+    "Sweden"
+   ],
+   "explanation": "Cruyff led the Dutch team to the 1974 World Cup final."
+  },
+  {
+   "region": "world",
+   "topic": "sport",
+   "difficulty": "hard",
+   "question": "Lev Yashin, known as the 'Black Spider', played in which position?",
+   "answer": "Goalkeeper",
+   "wrong": [
+    "Striker",
+    "Midfielder",
+    "Defender"
+   ],
+   "explanation": "Yashin of the Soviet Union won the Ballon d'Or in 1963."
+  },
+  {
+   "region": "world",
+   "topic": "sport",
+   "difficulty": "hard",
+   "question": "Ferenc Puskás was the star of which country's 'Mighty Magyars' of the 1950s?",
+   "answer": "Hungary",
+   "wrong": [
+    "Austria",
+    "Poland",
+    "Romania"
+   ],
+   "explanation": "Hungary reached the 1954 World Cup final with Puskás as captain."
+  },
+  {
+   "region": "world",
+   "topic": "sport",
+   "difficulty": "hard",
+   "question": "Which Portuguese football legend of the 1960s was called the 'Black Panther'?",
+   "answer": "Eusébio",
+   "wrong": [
+    "Luís Figo",
+    "Pelé",
+    "Garrincha"
+   ],
+   "explanation": "Eusébio was top scorer at the 1966 World Cup."
+  },
+  {
+   "region": "world",
+   "topic": "sport",
+   "difficulty": "hard",
+   "question": "George Best was a star of the 1960s for which English club?",
+   "answer": "Manchester United",
+   "wrong": [
+    "Liverpool",
+    "Arsenal",
+    "Chelsea"
+   ],
+   "explanation": "Best, from Northern Ireland, won the European Cup with United in 1968."
+  },
+  {
+   "region": "world",
+   "topic": "sport",
+   "difficulty": "easy",
+   "question": "How many players does a basketball team have on the court?",
+   "answer": "Five",
+   "wrong": [
+    "Six",
+    "Seven",
+    "Eleven"
+   ],
+   "explanation": "A game starts with a jump ball at the centre of the court."
+  },
+  {
+   "region": "world",
+   "topic": "sport",
+   "difficulty": "hard",
+   "question": "Who invented basketball in 1891?",
+   "answer": "James Naismith",
+   "wrong": [
+    "Pierre de Coubertin",
+    "William Morgan",
+    "Abner Doubleday"
+   ],
+   "explanation": "Naismith, a sports teacher, first used peach baskets as the goals."
+  },
+  {
+   "region": "world",
+   "topic": "sport",
+   "difficulty": "medium",
+   "question": "Michael Jordan won six NBA titles in the 1990s with which team?",
+   "answer": "Chicago Bulls",
+   "wrong": [
+    "Los Angeles Lakers",
+    "Boston Celtics",
+    "Miami Heat"
+   ],
+   "explanation": "Jordan wore the number 23 shirt for the Bulls."
+  },
+  {
+   "region": "world",
+   "topic": "sport",
+   "difficulty": "easy",
+   "question": "In which sport can a player score with a 'slam dunk'?",
+   "answer": "Basketball",
+   "wrong": [
+    "Volleyball",
+    "Tennis",
+    "Handball"
+   ],
+   "explanation": "A slam dunk is when a player jumps and pushes the ball down through the hoop."
+  },
+  {
+   "region": "world",
+   "topic": "sport",
+   "difficulty": "hard",
+   "question": "How many players does a rugby union team have on the field?",
+   "answer": "15",
+   "wrong": [
+    "11",
+    "12",
+    "18"
+   ],
+   "explanation": "A rugby union team has eight forwards and seven backs."
+  },
+  {
+   "region": "world",
+   "topic": "sport",
+   "difficulty": "medium",
+   "question": "How many holes are there in a full round of golf?",
+   "answer": "18",
+   "wrong": [
+    "9",
+    "12",
+    "24"
+   ],
+   "explanation": "The player who takes the fewest strokes wins."
+  },
+  {
+   "region": "world",
+   "topic": "sport",
+   "difficulty": "medium",
+   "question": "In tennis, what word is used for a score of zero?",
+   "answer": "Love",
+   "wrong": [
+    "Nil",
+    "Duck",
+    "Blank"
+   ],
+   "explanation": "So a score of 15-0 is called 'fifteen-love'."
+  },
+  {
+   "region": "world",
+   "topic": "sport",
+   "difficulty": "medium",
+   "question": "Which Grand Slam tennis tournament is played on grass?",
+   "answer": "Wimbledon",
+   "wrong": [
+    "US Open",
+    "French Open",
+    "Australian Open"
+   ],
+   "explanation": "Wimbledon, in London, is the oldest tennis tournament in the world."
+  },
+  {
+   "region": "world",
+   "topic": "sport",
+   "difficulty": "easy",
+   "question": "In which sport do players hit a shuttlecock over a net?",
+   "answer": "Badminton",
+   "wrong": [
+    "Tennis",
+    "Squash",
+    "Volleyball"
+   ],
+   "explanation": "A shuttlecock is traditionally made with feathers."
+  },
+  {
+   "region": "world",
+   "topic": "sport",
+   "difficulty": "medium",
+   "question": "Which sport uses the terms 'strike' and 'home run'?",
+   "answer": "Baseball",
+   "wrong": [
+    "Cricket",
+    "Golf",
+    "Rugby"
+   ],
+   "explanation": "A home run lets the batter run round all four bases."
+  },
+  {
+   "region": "world",
+   "topic": "sport",
+   "difficulty": "easy",
+   "question": "Table tennis is also known by what name?",
+   "answer": "Ping-pong",
+   "wrong": [
+    "Squash",
+    "Paddle",
+    "Pickleball"
+   ],
+   "explanation": "The name copies the sound of the ball hitting the table and bat."
+  },
+  {
+   "region": "world",
+   "topic": "sport",
+   "difficulty": "easy",
+   "question": "Which medal is given for third place at the Olympic Games?",
+   "answer": "Bronze",
+   "wrong": [
+    "Silver",
+    "Gold",
+    "Copper"
+   ],
+   "explanation": "Gold is for first place and silver for second."
+  },
+  {
+   "region": "world",
+   "topic": "sport",
+   "difficulty": "medium",
+   "question": "Which of these is NOT a colour of the Olympic rings?",
+   "answer": "Purple",
+   "wrong": [
+    "Black",
+    "Green",
+    "Yellow"
+   ],
+   "explanation": "The rings are blue, yellow, black, green and red."
+  },
+  {
+   "region": "world",
+   "topic": "sport",
+   "difficulty": "hard",
+   "question": "The Olympic flame is lit in which Greek town before each Games?",
+   "answer": "Olympia",
+   "wrong": [
+    "Sparta",
+    "Corinth",
+    "Delphi"
+   ],
+   "explanation": "Olympia was the site of the ancient Olympic Games."
+  },
+  {
+   "region": "world",
+   "topic": "sport",
+   "difficulty": "hard",
+   "question": "Who founded the modern Olympic Games?",
+   "answer": "Pierre de Coubertin",
+   "wrong": [
+    "James Naismith",
+    "Jules Rimet",
+    "Alfred Nobel"
+   ],
+   "explanation": "The French baron also designed the five-ring Olympic symbol."
+  },
+  {
+   "region": "world",
+   "topic": "sport",
+   "difficulty": "hard",
+   "question": "The first Winter Olympics, in 1924, were held in which country?",
+   "answer": "France",
+   "wrong": [
+    "Switzerland",
+    "Norway",
+    "Austria"
+   ],
+   "explanation": "They took place in the Alpine town of Chamonix."
+  },
+  {
+   "region": "world",
+   "topic": "sport",
+   "difficulty": "medium",
+   "question": "Which city hosted the Summer Olympics in 1908, 1948 and 2012?",
+   "answer": "London",
+   "wrong": [
+    "Rome",
+    "Berlin",
+    "Moscow"
+   ],
+   "explanation": "London was the first city to host the Summer Games three times."
+  },
+  {
+   "region": "world",
+   "topic": "sport",
+   "difficulty": "medium",
+   "question": "The marathon race is named after a place in which country?",
+   "answer": "Greece",
+   "wrong": [
+    "Italy",
+    "Turkey",
+    "France"
+   ],
+   "explanation": "Legend says a messenger ran from Marathon to Athens with news of a victory."
+  },
+  {
+   "region": "world",
+   "topic": "sport",
+   "difficulty": "easy",
+   "question": "How long is one lap of a standard outdoor running track?",
+   "answer": "400 metres",
+   "wrong": [
+    "200 metres",
+    "500 metres",
+    "1,000 metres"
+   ],
+   "explanation": "So a 10,000 metres race is 25 laps."
+  },
+  {
+   "region": "world",
+   "topic": "sport",
+   "difficulty": "easy",
+   "question": "What is the shortest sprint race at the Summer Olympics?",
+   "answer": "100 metres",
+   "wrong": [
+    "50 metres",
+    "200 metres",
+    "400 metres"
+   ],
+   "explanation": "The 100 metres winner is often called the fastest person in the world."
+  },
+  {
+   "region": "world",
+   "topic": "sport",
+   "difficulty": "medium",
+   "question": "How many events make up a decathlon?",
+   "answer": "10",
+   "wrong": [
+    "5",
+    "7",
+    "12"
+   ],
+   "explanation": "The ten running, jumping and throwing events are held over two days."
+  },
+  {
+   "region": "world",
+   "topic": "sport",
+   "difficulty": "easy",
+   "question": "Usain Bolt, the famous sprinter, is from which country?",
+   "answer": "Jamaica",
+   "wrong": [
+    "United States",
+    "Kenya",
+    "Cuba"
+   ],
+   "explanation": "Bolt won eight Olympic gold medals before retiring in 2017."
+  },
+  {
+   "region": "world",
+   "topic": "sport",
+   "difficulty": "easy",
+   "question": "Muhammad Ali was a world champion in which sport?",
+   "answer": "Boxing",
+   "wrong": [
+    "Wrestling",
+    "Athletics",
+    "Judo"
+   ],
+   "explanation": "Ali called himself 'The Greatest' and won an Olympic gold medal in 1960."
+  },
+  {
+   "region": "world",
+   "topic": "sport",
+   "difficulty": "easy",
+   "question": "The Tour de France is a famous race in which sport?",
+   "answer": "Cycling",
+   "wrong": [
+    "Motor racing",
+    "Running",
+    "Sailing"
+   ],
+   "explanation": "The race lasts about three weeks and finishes in Paris."
+  },
+  {
+   "region": "world",
+   "topic": "sport",
+   "difficulty": "medium",
+   "question": "What colour jersey does the overall leader of the Tour de France wear?",
+   "answer": "Yellow",
+   "wrong": [
+    "Green",
+    "Red",
+    "White"
+   ],
+   "explanation": "In French it is called the 'maillot jaune'."
+  },
+  {
+   "region": "world",
+   "topic": "sport",
+   "difficulty": "medium",
+   "question": "Golf as we know it began in which country?",
+   "answer": "Scotland",
+   "wrong": [
+    "United States",
+    "Australia",
+    "Japan"
+   ],
+   "explanation": "The Old Course at St Andrews is known as the 'home of golf'."
+  },
+  {
+   "region": "world",
+   "topic": "sport",
+   "difficulty": "medium",
+   "question": "Taekwondo is a martial art from which country?",
+   "answer": "Korea",
+   "wrong": [
+    "Japan",
+    "China",
+    "Thailand"
+   ],
+   "explanation": "Taekwondo is known for its fast, high kicks."
+  },
+  {
+   "region": "world",
+   "topic": "sport",
+   "difficulty": "hard",
+   "question": "Which Japanese martial art has a name meaning 'empty hand'?",
+   "answer": "Karate",
+   "wrong": [
+    "Judo",
+    "Sumo",
+    "Kendo"
+   ],
+   "explanation": "Karate developed on the island of Okinawa."
+  }
+ ]
+}

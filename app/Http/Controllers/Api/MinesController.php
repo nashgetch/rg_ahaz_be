@@ -122,7 +122,8 @@ class MinesController extends Controller
                 'data' => [
                     'round_id' => $round->id,
                     'board_hash' => $boardHash,
-                    'seed' => $seed, // Will be revealed after game ends
+                    // Only a commitment while the round is live; the seed is revealed when it ends.
+                    'seed' => \App\Support\RoundSeed::commitment($seed),
                     'grid_size' => self::GRID_SIZE,
                     'bomb_count' => self::BOMB_COUNT,
                     'flag_available' => true,
@@ -149,6 +150,11 @@ class MinesController extends Controller
      * Reveal a tile
      */
     public function reveal(Request $request, Round $round): JsonResponse
+    {
+        return $this->locked($round, fn () => $this->doReveal($request, $round));
+    }
+
+    private function doReveal(Request $request, Round $round): JsonResponse
     {
         $validator = Validator::make($request->all(), [
             'row' => 'required|integer|min:0|max:4',
@@ -223,6 +229,7 @@ class MinesController extends Controller
             // Game over - hit bomb
             $round->update([
                 'completed_at' => now(),
+                'status' => 'completed',
                 'score' => 0,
                 'duration_ms' => $round->created_at->diffInMilliseconds(now()),
                 'game_data' => array_merge($gameData, [
@@ -290,6 +297,68 @@ class MinesController extends Controller
      */
     public function cashOut(Request $request, Round $round): JsonResponse
     {
+        return $this->locked($round, fn () => $this->doCashOut($request, $round));
+    }
+
+    /**
+     * Give up, or run out of time. Whatever the player has already opened is
+     * banked exactly as a cash out would; with nothing opened the round closes at 0.
+     */
+    public function forfeit(Request $request, Round $round): JsonResponse
+    {
+        return $this->locked($round, function () use ($request, $round) {
+            $user = $request->user();
+
+            if ($round->user_id !== $user->id || $round->completed_at) {
+                return response()->json(['success' => false, 'message' => 'Invalid round'], 422);
+            }
+
+            $gameData = $round->game_data ?? [];
+
+            if (($gameData['safe_tiles_count'] ?? 0) > 0) {
+                return $this->doCashOut($request, $round);
+            }
+
+            $round->update([
+                'completed_at' => now(),
+                'status' => 'completed',
+                'score' => 0,
+                'duration_ms' => $round->created_at->diffInMilliseconds(now()),
+                'game_data' => array_merge($gameData, [
+                    'game_result' => 'forfeit',
+                    'final_multiplier' => 0,
+                ]),
+            ]);
+
+            return response()->json([
+                'success' => true,
+                'message' => 'Round ended',
+                'data' => [
+                    'score' => 0,
+                    'tokens_earned' => 0,
+                    'experience_gained' => 0,
+                    'tiles_revealed' => 0,
+                    'multiplier' => 0,
+                    'user_tokens' => $user->fresh()->tokens_balance,
+                    'seed' => $round->seed,
+                    'bomb_positions' => $gameData['bomb_positions'] ?? [],
+                ],
+            ]);
+        });
+    }
+
+    /** One request at a time per round, so a round cannot be settled twice. */
+    private function locked(Round $round, \Closure $work): JsonResponse
+    {
+        return Cache::lock("round:{$round->id}", 10)->block(5, function () use ($round, $work) {
+            $round->refresh();
+
+            return $work();
+        });
+    }
+
+    private function doCashOut(Request $request, Round $round): JsonResponse
+    {
         $user = $request->user();
 
         // Verify round ownership and status
@@ -328,6 +397,7 @@ class MinesController extends Controller
             // Complete the round
             $round->update([
                 'completed_at' => now(),
+                'status' => 'completed',
                 'score' => $score,
                 'duration_ms' => $round->created_at->diffInMilliseconds(now()),
                 'reward_tokens' => $tokensEarned,
@@ -399,6 +469,11 @@ class MinesController extends Controller
      * Use flag power-up to reveal a safe tile
      */
     public function useFlag(Request $request, Round $round): JsonResponse
+    {
+        return $this->locked($round, fn () => $this->doUseFlag($request, $round));
+    }
+
+    private function doUseFlag(Request $request, Round $round): JsonResponse
     {
         $user = $request->user();
 
@@ -588,7 +663,7 @@ class MinesController extends Controller
      */
     private function generateSeed(): string
     {
-        return hash('sha256', microtime() . random_int(100000, 999999) . auth()->id());
+        return \App\Support\RoundSeed::generate();
     }
 
     /**
@@ -652,8 +727,7 @@ class MinesController extends Controller
      */
     private function calculateTokenReward(int $score): int
     {
-        $game = Game::where('slug', 'mines')->first();
-        return min($score / 100, 5); // Cap at 5 tokens
+        return (int) min(floor($score / 100), 5); // Cap at 5 tokens
     }
 
     /**

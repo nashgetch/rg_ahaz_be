@@ -1,0 +1,3151 @@
+{
+ "_about": "Hand-written world questions on science and nature: body, chemistry, physics, space, maths, computing, health, animals, plants, weather, earth and ecosystems.",
+ "questions": [
+  {
+   "region": "world",
+   "topic": "science",
+   "difficulty": "easy",
+   "question": "Which organs do humans use to breathe?",
+   "answer": "Lungs",
+   "wrong": [
+    "Kidneys",
+    "Liver",
+    "Stomach"
+   ],
+   "explanation": "The lungs take oxygen from the air and pass it into the blood."
+  },
+  {
+   "region": "world",
+   "topic": "science",
+   "difficulty": "medium",
+   "question": "Which is the largest organ of the human body?",
+   "answer": "Skin",
+   "wrong": [
+    "Liver",
+    "Brain",
+    "Lungs"
+   ],
+   "explanation": "The skin covers the whole body and is its largest organ."
+  },
+  {
+   "region": "world",
+   "topic": "science",
+   "difficulty": "easy",
+   "question": "Which blood cells carry oxygen around the body?",
+   "answer": "Red blood cells",
+   "wrong": [
+    "White blood cells",
+    "Platelets",
+    "Nerve cells"
+   ],
+   "explanation": "Red blood cells contain haemoglobin, which carries oxygen."
+  },
+  {
+   "region": "world",
+   "topic": "science",
+   "difficulty": "medium",
+   "question": "Which blood cells help the body fight infection?",
+   "answer": "White blood cells",
+   "wrong": [
+    "Red blood cells",
+    "Platelets",
+    "Fat cells"
+   ],
+   "explanation": "White blood cells are part of the immune system and attack germs."
+  },
+  {
+   "region": "world",
+   "topic": "science",
+   "difficulty": "easy",
+   "question": "Which organs filter waste from the blood to make urine?",
+   "answer": "Kidneys",
+   "wrong": [
+    "Lungs",
+    "Heart",
+    "Stomach"
+   ],
+   "explanation": "The two kidneys clean the blood and remove waste as urine."
+  },
+  {
+   "region": "world",
+   "topic": "science",
+   "difficulty": "medium",
+   "question": "What is the longest bone in the human body?",
+   "answer": "Femur",
+   "wrong": [
+    "Tibia",
+    "Humerus",
+    "Radius"
+   ],
+   "explanation": "The femur, or thigh bone, is the longest and strongest bone."
+  },
+  {
+   "region": "world",
+   "topic": "science",
+   "difficulty": "medium",
+   "question": "Where are the smallest bones of the human body found?",
+   "answer": "In the ear",
+   "wrong": [
+    "In the nose",
+    "In the fingers",
+    "In the toes"
+   ],
+   "explanation": "Three tiny bones in the middle ear pass sound vibrations inward."
+  },
+  {
+   "region": "world",
+   "topic": "science",
+   "difficulty": "medium",
+   "question": "Which coloured part of the eye controls the size of the pupil?",
+   "answer": "Iris",
+   "wrong": [
+    "Retina",
+    "Lens",
+    "Cornea"
+   ],
+   "explanation": "The iris opens and closes the pupil to control how much light enters."
+  },
+  {
+   "region": "world",
+   "topic": "science",
+   "difficulty": "easy",
+   "question": "Sunlight on the skin helps the body make which vitamin?",
+   "answer": "Vitamin D",
+   "wrong": [
+    "Vitamin A",
+    "Vitamin C",
+    "Vitamin B12"
+   ],
+   "explanation": "Sunlight on the skin helps the body make vitamin D for strong bones."
+  },
+  {
+   "region": "world",
+   "topic": "science",
+   "difficulty": "medium",
+   "question": "Scurvy is caused by a lack of which vitamin?",
+   "answer": "Vitamin C",
+   "wrong": [
+    "Vitamin A",
+    "Vitamin D",
+    "Vitamin K"
+   ],
+   "explanation": "Sailors once got scurvy on long trips with no fresh fruit, which is rich in vitamin C."
+  },
+  {
+   "region": "world",
+   "topic": "science",
+   "difficulty": "hard",
+   "question": "Lack of which vitamin can cause night blindness?",
+   "answer": "Vitamin A",
+   "wrong": [
+    "Vitamin C",
+    "Vitamin D",
+    "Vitamin K"
+   ],
+   "explanation": "Vitamin A is needed by the eye to see in dim light."
+  },
+  {
+   "region": "world",
+   "topic": "science",
+   "difficulty": "medium",
+   "question": "Which mineral is needed to make haemoglobin in red blood cells?",
+   "answer": "Iron",
+   "wrong": [
+    "Calcium",
+    "Sodium",
+    "Iodine"
+   ],
+   "explanation": "Too little iron in the diet leads to anaemia."
+  },
+  {
+   "region": "world",
+   "topic": "science",
+   "difficulty": "easy",
+   "question": "Which mineral is most important for strong bones and teeth?",
+   "answer": "Calcium",
+   "wrong": [
+    "Iron",
+    "Sodium",
+    "Iodine"
+   ],
+   "explanation": "Milk, cheese and leafy greens are good sources of calcium."
+  },
+  {
+   "region": "world",
+   "topic": "science",
+   "difficulty": "easy",
+   "question": "What is the normal temperature of the human body?",
+   "answer": "About 37 °C",
+   "wrong": [
+    "About 27 °C",
+    "About 32 °C",
+    "About 42 °C"
+   ],
+   "explanation": "A healthy body stays close to 37 °C; much higher is a fever."
+  },
+  {
+   "region": "world",
+   "topic": "science",
+   "difficulty": "medium",
+   "question": "Which organ produces insulin?",
+   "answer": "Pancreas",
+   "wrong": [
+    "Liver",
+    "Kidney",
+    "Spleen"
+   ],
+   "explanation": "Insulin from the pancreas controls the level of sugar in the blood."
+  },
+  {
+   "region": "world",
+   "topic": "science",
+   "difficulty": "medium",
+   "question": "Which blood vessels carry blood away from the heart?",
+   "answer": "Arteries",
+   "wrong": [
+    "Veins",
+    "Nerves",
+    "Tendons"
+   ],
+   "explanation": "Arteries carry blood away from the heart; veins bring it back."
+  },
+  {
+   "region": "world",
+   "topic": "science",
+   "difficulty": "medium",
+   "question": "What is the hard outer layer of a tooth called?",
+   "answer": "Enamel",
+   "wrong": [
+    "Dentine",
+    "Pulp",
+    "Gum"
+   ],
+   "explanation": "Enamel is the hardest substance in the human body."
+  },
+  {
+   "region": "world",
+   "topic": "science",
+   "difficulty": "easy",
+   "question": "Which bones form a cage protecting the heart and lungs?",
+   "answer": "Ribs",
+   "wrong": [
+    "Skull",
+    "Pelvis",
+    "Femur"
+   ],
+   "explanation": "The rib cage surrounds and protects the organs of the chest."
+  },
+  {
+   "region": "world",
+   "topic": "science",
+   "difficulty": "hard",
+   "question": "How many pairs of chromosomes do human cells normally have?",
+   "answer": "23",
+   "wrong": [
+    "21",
+    "25",
+    "32"
+   ],
+   "explanation": "Humans have 23 pairs of chromosomes, one set from each parent."
+  },
+  {
+   "region": "world",
+   "topic": "science",
+   "difficulty": "easy",
+   "question": "Which molecule carries genetic information in living cells?",
+   "answer": "DNA",
+   "wrong": [
+    "ATP",
+    "Glucose",
+    "Insulin"
+   ],
+   "explanation": "DNA holds the instructions that are passed from parents to children."
+  },
+  {
+   "region": "world",
+   "topic": "science",
+   "difficulty": "easy",
+   "question": "Which gas do humans breathe out as a waste product?",
+   "answer": "Carbon dioxide",
+   "wrong": [
+    "Hydrogen",
+    "Helium",
+    "Methane"
+   ],
+   "explanation": "The body makes carbon dioxide when it releases energy from food."
+  },
+  {
+   "region": "world",
+   "topic": "science",
+   "difficulty": "easy",
+   "question": "What is the basic unit of all living things?",
+   "answer": "Cell",
+   "wrong": [
+    "Atom",
+    "Organ",
+    "Tissue"
+   ],
+   "explanation": "All living things are made of one or more cells."
+  },
+  {
+   "region": "world",
+   "topic": "science",
+   "difficulty": "medium",
+   "question": "Which part of a cell is known as its 'powerhouse'?",
+   "answer": "Mitochondrion",
+   "wrong": [
+    "Nucleus",
+    "Ribosome",
+    "Vacuole"
+   ],
+   "explanation": "Mitochondria release energy from food for the cell to use."
+  },
+  {
+   "region": "world",
+   "topic": "science",
+   "difficulty": "easy",
+   "question": "Malaria is spread by the bite of which insect?",
+   "answer": "Mosquito",
+   "wrong": [
+    "Housefly",
+    "Flea",
+    "Bee"
+   ],
+   "explanation": "Female Anopheles mosquitoes carry the malaria parasite."
+  },
+  {
+   "region": "world",
+   "topic": "science",
+   "difficulty": "hard",
+   "question": "Malaria is caused by which type of organism?",
+   "answer": "Parasite",
+   "wrong": [
+    "Virus",
+    "Bacterium",
+    "Fungus"
+   ],
+   "explanation": "Malaria is caused by Plasmodium, a tiny parasite carried by mosquitoes."
+  },
+  {
+   "region": "world",
+   "topic": "science",
+   "difficulty": "medium",
+   "question": "Which type of medicine is used to kill bacteria?",
+   "answer": "Antibiotics",
+   "wrong": [
+    "Painkillers",
+    "Vaccines",
+    "Antacids"
+   ],
+   "explanation": "Antibiotics treat bacterial infections but do not work on viruses."
+  },
+  {
+   "region": "world",
+   "topic": "science",
+   "difficulty": "medium",
+   "question": "Who discovered penicillin?",
+   "answer": "Alexander Fleming",
+   "wrong": [
+    "Louis Pasteur",
+    "Edward Jenner",
+    "Robert Koch"
+   ],
+   "explanation": "Fleming noticed in 1928 that a mould killed bacteria; it became the first antibiotic."
+  },
+  {
+   "region": "world",
+   "topic": "science",
+   "difficulty": "hard",
+   "question": "Edward Jenner developed the first vaccine, against which disease?",
+   "answer": "Smallpox",
+   "wrong": [
+    "Polio",
+    "Measles",
+    "Malaria"
+   ],
+   "explanation": "Jenner's work in 1796 began vaccination; smallpox has since been wiped out."
+  },
+  {
+   "region": "world",
+   "topic": "science",
+   "difficulty": "hard",
+   "question": "Which muscle below the lungs does most of the work in breathing?",
+   "answer": "Diaphragm",
+   "wrong": [
+    "Biceps",
+    "Triceps",
+    "Hamstring"
+   ],
+   "explanation": "The diaphragm pulls down to draw air into the lungs."
+  },
+  {
+   "region": "world",
+   "topic": "science",
+   "difficulty": "easy",
+   "question": "Which instrument does a doctor use to listen to the heart?",
+   "answer": "Stethoscope",
+   "wrong": [
+    "Thermometer",
+    "Microscope",
+    "Syringe"
+   ],
+   "explanation": "A stethoscope carries sounds from the chest to the doctor's ears."
+  },
+  {
+   "region": "world",
+   "topic": "science",
+   "difficulty": "easy",
+   "question": "Which instrument measures temperature?",
+   "answer": "Thermometer",
+   "wrong": [
+    "Barometer",
+    "Speedometer",
+    "Ammeter"
+   ],
+   "explanation": "Thermometers measure how hot or cold something is."
+  },
+  {
+   "region": "world",
+   "topic": "science",
+   "difficulty": "hard",
+   "question": "Where does most absorption of digested food take place?",
+   "answer": "Small intestine",
+   "wrong": [
+    "Large intestine",
+    "Stomach",
+    "Oesophagus"
+   ],
+   "explanation": "The long small intestine passes nutrients into the blood."
+  },
+  {
+   "region": "world",
+   "topic": "science",
+   "difficulty": "easy",
+   "question": "Which nutrient does the body mainly use to build and repair muscle?",
+   "answer": "Protein",
+   "wrong": [
+    "Fat",
+    "Starch",
+    "Vitamin C"
+   ],
+   "explanation": "Meat, eggs, beans and lentils are rich in protein."
+  },
+  {
+   "region": "world",
+   "topic": "science",
+   "difficulty": "easy",
+   "question": "Bread, rice and pasta are rich in which nutrient?",
+   "answer": "Carbohydrates",
+   "wrong": [
+    "Protein",
+    "Fat",
+    "Vitamin C"
+   ],
+   "explanation": "Carbohydrates are the body's main source of energy."
+  },
+  {
+   "region": "world",
+   "topic": "science",
+   "difficulty": "hard",
+   "question": "Lack of iodine in the diet causes swelling of which gland?",
+   "answer": "Thyroid",
+   "wrong": [
+    "Pancreas",
+    "Adrenal",
+    "Pituitary"
+   ],
+   "explanation": "A swollen thyroid is called a goitre; iodised salt helps prevent it."
+  },
+  {
+   "region": "world",
+   "topic": "science",
+   "difficulty": "hard",
+   "question": "What connects muscles to bones?",
+   "answer": "Tendons",
+   "wrong": [
+    "Ligaments",
+    "Nerves",
+    "Veins"
+   ],
+   "explanation": "Tendons join muscle to bone; ligaments join bone to bone."
+  },
+  {
+   "region": "world",
+   "topic": "science",
+   "difficulty": "medium",
+   "question": "What do vaccines train to recognise and fight a disease?",
+   "answer": "The immune system",
+   "wrong": [
+    "The digestive system",
+    "The skeleton",
+    "The lungs"
+   ],
+   "explanation": "A vaccine shows the immune system a harmless form of a germ."
+  },
+  {
+   "region": "world",
+   "topic": "science",
+   "difficulty": "medium",
+   "question": "Which disease is linked to too little insulin and high blood sugar?",
+   "answer": "Diabetes",
+   "wrong": [
+    "Asthma",
+    "Malaria",
+    "Anaemia"
+   ],
+   "explanation": "In diabetes the body cannot control its blood sugar properly."
+  },
+  {
+   "region": "world",
+   "topic": "science",
+   "difficulty": "medium",
+   "question": "Cholera spreads mainly through what?",
+   "answer": "Contaminated water",
+   "wrong": [
+    "Mosquito bites",
+    "Coughing",
+    "Dog bites"
+   ],
+   "explanation": "Clean drinking water and sanitation prevent cholera."
+  },
+  {
+   "region": "world",
+   "topic": "science",
+   "difficulty": "medium",
+   "question": "Oral rehydration solution is clean water mixed with sugar and what?",
+   "answer": "Salt",
+   "wrong": [
+    "Flour",
+    "Oil",
+    "Milk"
+   ],
+   "explanation": "This simple mixture saves lives by replacing fluid lost in diarrhoea."
+  },
+  {
+   "region": "world",
+   "topic": "science",
+   "difficulty": "medium",
+   "question": "What is the chemical symbol for gold?",
+   "answer": "Au",
+   "wrong": [
+    "Ag",
+    "Go",
+    "Gd"
+   ],
+   "explanation": "Au comes from 'aurum', the Latin word for gold."
+  },
+  {
+   "region": "world",
+   "topic": "science",
+   "difficulty": "medium",
+   "question": "What is the chemical symbol for iron?",
+   "answer": "Fe",
+   "wrong": [
+    "Ir",
+    "In",
+    "I"
+   ],
+   "explanation": "Fe comes from 'ferrum', the Latin word for iron."
+  },
+  {
+   "region": "world",
+   "topic": "science",
+   "difficulty": "easy",
+   "question": "Which element has the chemical symbol O?",
+   "answer": "Oxygen",
+   "wrong": [
+    "Gold",
+    "Osmium",
+    "Iron"
+   ],
+   "explanation": "Oxygen, symbol O, is the gas we need to breathe."
+  },
+  {
+   "region": "world",
+   "topic": "science",
+   "difficulty": "hard",
+   "question": "Which element has the chemical symbol K?",
+   "answer": "Potassium",
+   "wrong": [
+    "Krypton",
+    "Calcium",
+    "Phosphorus"
+   ],
+   "explanation": "K comes from 'kalium', the Latin name for potassium."
+  },
+  {
+   "region": "world",
+   "topic": "science",
+   "difficulty": "medium",
+   "question": "What is the chemical formula of table salt?",
+   "answer": "NaCl",
+   "wrong": [
+    "KCl",
+    "NaOH",
+    "HCl"
+   ],
+   "explanation": "Table salt is sodium chloride: one sodium atom for each chlorine atom."
+  },
+  {
+   "region": "world",
+   "topic": "science",
+   "difficulty": "easy",
+   "question": "Which is the lightest of all the elements?",
+   "answer": "Hydrogen",
+   "wrong": [
+    "Helium",
+    "Oxygen",
+    "Lithium"
+   ],
+   "explanation": "A hydrogen atom has just one proton and one electron."
+  },
+  {
+   "region": "world",
+   "topic": "science",
+   "difficulty": "medium",
+   "question": "Which particle in an atom has a positive charge?",
+   "answer": "Proton",
+   "wrong": [
+    "Electron",
+    "Neutron",
+    "Photon"
+   ],
+   "explanation": "Protons are positive, electrons negative and neutrons have no charge."
+  },
+  {
+   "region": "world",
+   "topic": "science",
+   "difficulty": "medium",
+   "question": "What is the pH of pure, neutral water?",
+   "answer": "7",
+   "wrong": [
+    "0",
+    "1",
+    "14"
+   ],
+   "explanation": "Below 7 is acidic, above 7 is alkaline, and 7 is neutral."
+  },
+  {
+   "region": "world",
+   "topic": "science",
+   "difficulty": "medium",
+   "question": "Which metal is a liquid at room temperature?",
+   "answer": "Mercury",
+   "wrong": [
+    "Lead",
+    "Tin",
+    "Zinc"
+   ],
+   "explanation": "Mercury was long used in thermometers because it is a liquid metal."
+  },
+  {
+   "region": "world",
+   "topic": "science",
+   "difficulty": "easy",
+   "question": "What is the change from a solid to a liquid called?",
+   "answer": "Melting",
+   "wrong": [
+    "Freezing",
+    "Boiling",
+    "Condensing"
+   ],
+   "explanation": "Ice melting into water is a change from solid to liquid."
+  },
+  {
+   "region": "world",
+   "topic": "science",
+   "difficulty": "easy",
+   "question": "What is the change from a liquid to a gas called?",
+   "answer": "Evaporation",
+   "wrong": [
+    "Condensation",
+    "Freezing",
+    "Melting"
+   ],
+   "explanation": "Puddles dry up because the water evaporates into the air."
+  },
+  {
+   "region": "world",
+   "topic": "science",
+   "difficulty": "easy",
+   "question": "What is the change from a gas to a liquid called?",
+   "answer": "Condensation",
+   "wrong": [
+    "Evaporation",
+    "Melting",
+    "Freezing"
+   ],
+   "explanation": "Water vapour condenses into drops on a cold glass."
+  },
+  {
+   "region": "world",
+   "topic": "science",
+   "difficulty": "hard",
+   "question": "What is it called when a solid turns straight into a gas?",
+   "answer": "Sublimation",
+   "wrong": [
+    "Condensation",
+    "Evaporation",
+    "Fusion"
+   ],
+   "explanation": "Dry ice sublimes: it turns to gas without becoming a liquid."
+  },
+  {
+   "region": "world",
+   "topic": "science",
+   "difficulty": "easy",
+   "question": "At what temperature does pure water freeze?",
+   "answer": "0 °C",
+   "wrong": [
+    "10 °C",
+    "-10 °C",
+    "4 °C"
+   ],
+   "explanation": "Water turns to ice at 0 °C at normal pressure."
+  },
+  {
+   "region": "world",
+   "topic": "science",
+   "difficulty": "easy",
+   "question": "The three common states of matter are solid, liquid and what?",
+   "answer": "Gas",
+   "wrong": [
+    "Metal",
+    "Stone",
+    "Energy"
+   ],
+   "explanation": "Water can be ice (solid), water (liquid) or steam (gas)."
+  },
+  {
+   "region": "world",
+   "topic": "science",
+   "difficulty": "easy",
+   "question": "Which light gas that does not burn is used in party balloons?",
+   "answer": "Helium",
+   "wrong": [
+    "Oxygen",
+    "Nitrogen",
+    "Carbon dioxide"
+   ],
+   "explanation": "Helium is lighter than air, so helium balloons float."
+  },
+  {
+   "region": "world",
+   "topic": "science",
+   "difficulty": "easy",
+   "question": "What is the common name for the red-brown coating on wet iron?",
+   "answer": "Rust",
+   "wrong": [
+    "Soot",
+    "Chalk",
+    "Mould"
+   ],
+   "explanation": "Rust is iron oxide, formed when iron reacts with oxygen and water."
+  },
+  {
+   "region": "world",
+   "topic": "science",
+   "difficulty": "hard",
+   "question": "What is the main component of natural gas?",
+   "answer": "Methane",
+   "wrong": [
+    "Oxygen",
+    "Helium",
+    "Ammonia"
+   ],
+   "explanation": "Methane, CH4, burns to give heat for cooking and power."
+  },
+  {
+   "region": "world",
+   "topic": "science",
+   "difficulty": "medium",
+   "question": "Which acid gives lemons their sour taste?",
+   "answer": "Citric acid",
+   "wrong": [
+    "Sulfuric acid",
+    "Nitric acid",
+    "Hydrochloric acid"
+   ],
+   "explanation": "Citrus fruits such as lemons and oranges contain citric acid."
+  },
+  {
+   "region": "world",
+   "topic": "science",
+   "difficulty": "hard",
+   "question": "Which acid is found in vinegar?",
+   "answer": "Acetic acid",
+   "wrong": [
+    "Citric acid",
+    "Lactic acid",
+    "Nitric acid"
+   ],
+   "explanation": "Vinegar is a weak solution of acetic acid in water."
+  },
+  {
+   "region": "world",
+   "topic": "science",
+   "difficulty": "hard",
+   "question": "Which acid does the human stomach produce?",
+   "answer": "Hydrochloric acid",
+   "wrong": [
+    "Sulfuric acid",
+    "Citric acid",
+    "Acetic acid"
+   ],
+   "explanation": "Stomach acid kills germs and helps digest protein."
+  },
+  {
+   "region": "world",
+   "topic": "science",
+   "difficulty": "medium",
+   "question": "Blue litmus paper turns which colour in an acid?",
+   "answer": "Red",
+   "wrong": [
+    "Green",
+    "Yellow",
+    "White"
+   ],
+   "explanation": "Acids turn litmus red; alkalis turn it blue."
+  },
+  {
+   "region": "world",
+   "topic": "science",
+   "difficulty": "medium",
+   "question": "Diamond and graphite are both forms of which element?",
+   "answer": "Carbon",
+   "wrong": [
+    "Silicon",
+    "Iron",
+    "Sulfur"
+   ],
+   "explanation": "The same carbon atoms, arranged differently, give diamond or pencil 'lead'."
+  },
+  {
+   "region": "world",
+   "topic": "science",
+   "difficulty": "medium",
+   "question": "Who created the first widely accepted periodic table of elements?",
+   "answer": "Dmitri Mendeleev",
+   "wrong": [
+    "Marie Curie",
+    "John Dalton",
+    "Niels Bohr"
+   ],
+   "explanation": "Mendeleev published his table in 1869 and predicted undiscovered elements."
+  },
+  {
+   "region": "world",
+   "topic": "science",
+   "difficulty": "hard",
+   "question": "Bronze is an alloy of copper and which other metal?",
+   "answer": "Tin",
+   "wrong": [
+    "Zinc",
+    "Iron",
+    "Lead"
+   ],
+   "explanation": "Bronze, made from copper and tin, gave its name to the Bronze Age."
+  },
+  {
+   "region": "world",
+   "topic": "science",
+   "difficulty": "easy",
+   "question": "What is the smallest unit of a chemical element?",
+   "answer": "Atom",
+   "wrong": [
+    "Molecule",
+    "Cell",
+    "Grain"
+   ],
+   "explanation": "Everything around us is built from atoms."
+  },
+  {
+   "region": "world",
+   "topic": "science",
+   "difficulty": "hard",
+   "question": "What speeds up a chemical reaction without being used up?",
+   "answer": "Catalyst",
+   "wrong": [
+    "Solvent",
+    "Reactant",
+    "Indicator"
+   ],
+   "explanation": "Catalysts, such as enzymes in the body, make reactions faster."
+  },
+  {
+   "region": "world",
+   "topic": "science",
+   "difficulty": "medium",
+   "question": "Glass is made mainly from which natural material?",
+   "answer": "Sand",
+   "wrong": [
+    "Clay",
+    "Salt",
+    "Coal"
+   ],
+   "explanation": "Sand is melted at very high temperature to make glass."
+  },
+  {
+   "region": "world",
+   "topic": "science",
+   "difficulty": "medium",
+   "question": "What is the SI unit of force?",
+   "answer": "Newton",
+   "wrong": [
+    "Joule",
+    "Watt",
+    "Pascal"
+   ],
+   "explanation": "The newton is named after Isaac Newton."
+  },
+  {
+   "region": "world",
+   "topic": "science",
+   "difficulty": "medium",
+   "question": "What is the SI unit of energy?",
+   "answer": "Joule",
+   "wrong": [
+    "Newton",
+    "Watt",
+    "Volt"
+   ],
+   "explanation": "The joule is named after the English physicist James Joule."
+  },
+  {
+   "region": "world",
+   "topic": "science",
+   "difficulty": "medium",
+   "question": "Electric current is measured in which unit?",
+   "answer": "Ampere",
+   "wrong": [
+    "Volt",
+    "Ohm",
+    "Watt"
+   ],
+   "explanation": "The ampere, or amp, is named after André-Marie Ampère."
+  },
+  {
+   "region": "world",
+   "topic": "science",
+   "difficulty": "medium",
+   "question": "The loudness of sound is usually measured in which unit?",
+   "answer": "Decibel",
+   "wrong": [
+    "Hertz",
+    "Lumen",
+    "Tesla"
+   ],
+   "explanation": "Very loud sounds, above about 85 decibels, can damage hearing over time."
+  },
+  {
+   "region": "world",
+   "topic": "science",
+   "difficulty": "hard",
+   "question": "Absolute zero is 0 on which temperature scale?",
+   "answer": "Kelvin",
+   "wrong": [
+    "Celsius",
+    "Fahrenheit",
+    "Richter"
+   ],
+   "explanation": "0 kelvin, about -273 °C, is the coldest possible temperature."
+  },
+  {
+   "region": "world",
+   "topic": "science",
+   "difficulty": "medium",
+   "question": "About how fast does light travel in empty space?",
+   "answer": "300,000 km per second",
+   "wrong": [
+    "300 km per second",
+    "3,000 km per second",
+    "30,000 km per second"
+   ],
+   "explanation": "Nothing travels faster than light."
+  },
+  {
+   "region": "world",
+   "topic": "science",
+   "difficulty": "easy",
+   "question": "Why do we see lightning before we hear its thunder?",
+   "answer": "Light is faster than sound",
+   "wrong": [
+    "Sound is faster than light",
+    "Thunder starts later",
+    "Clouds block the sound"
+   ],
+   "explanation": "Light reaches us almost at once, while sound takes about 3 seconds per kilometre."
+  },
+  {
+   "region": "world",
+   "topic": "science",
+   "difficulty": "medium",
+   "question": "Sound cannot travel through which of these?",
+   "answer": "A vacuum",
+   "wrong": [
+    "Water",
+    "Steel",
+    "Air"
+   ],
+   "explanation": "Sound needs a material to vibrate, so space is silent."
+  },
+  {
+   "region": "world",
+   "topic": "science",
+   "difficulty": "easy",
+   "question": "How many colours are traditionally named in a rainbow?",
+   "answer": "Seven",
+   "wrong": [
+    "Five",
+    "Six",
+    "Eight"
+   ],
+   "explanation": "Red, orange, yellow, green, blue, indigo and violet."
+  },
+  {
+   "region": "world",
+   "topic": "science",
+   "difficulty": "easy",
+   "question": "Which glass object splits white light into a spectrum of colours?",
+   "answer": "Prism",
+   "wrong": [
+    "Mirror",
+    "Magnet",
+    "Compass"
+   ],
+   "explanation": "Newton used a prism to show that white light is a mix of colours."
+  },
+  {
+   "region": "world",
+   "topic": "science",
+   "difficulty": "medium",
+   "question": "What is the bending of light as it passes from air into water called?",
+   "answer": "Refraction",
+   "wrong": [
+    "Reflection",
+    "Absorption",
+    "Radiation"
+   ],
+   "explanation": "Refraction makes a straw in a glass of water look bent."
+  },
+  {
+   "region": "world",
+   "topic": "science",
+   "difficulty": "easy",
+   "question": "What is the bouncing of light off a mirror called?",
+   "answer": "Reflection",
+   "wrong": [
+    "Refraction",
+    "Absorption",
+    "Evaporation"
+   ],
+   "explanation": "We see ourselves in a mirror because it reflects light."
+  },
+  {
+   "region": "world",
+   "topic": "science",
+   "difficulty": "easy",
+   "question": "Which force pulls objects towards the centre of the Earth?",
+   "answer": "Gravity",
+   "wrong": [
+    "Friction",
+    "Magnetism",
+    "Tension"
+   ],
+   "explanation": "Gravity gives objects weight and makes them fall."
+  },
+  {
+   "region": "world",
+   "topic": "science",
+   "difficulty": "easy",
+   "question": "Which force slows a ball rolling across the ground?",
+   "answer": "Friction",
+   "wrong": [
+    "Gravity",
+    "Magnetism",
+    "Buoyancy"
+   ],
+   "explanation": "Friction acts between surfaces that rub against each other."
+  },
+  {
+   "region": "world",
+   "topic": "science",
+   "difficulty": "easy",
+   "question": "Who developed the theory of relativity?",
+   "answer": "Albert Einstein",
+   "wrong": [
+    "Isaac Newton",
+    "Galileo Galilei",
+    "Niels Bohr"
+   ],
+   "explanation": "Einstein's theory changed how we understand space, time and gravity."
+  },
+  {
+   "region": "world",
+   "topic": "science",
+   "difficulty": "medium",
+   "question": "In Einstein's equation E = mc², what does the letter c stand for?",
+   "answer": "The speed of light",
+   "wrong": [
+    "Electric charge",
+    "Heat capacity",
+    "Electric current"
+   ],
+   "explanation": "The equation shows that a little mass equals a huge amount of energy."
+  },
+  {
+   "region": "world",
+   "topic": "science",
+   "difficulty": "easy",
+   "question": "What are the two poles of a magnet called?",
+   "answer": "North and south",
+   "wrong": [
+    "Positive and negative",
+    "East and west",
+    "Top and bottom"
+   ],
+   "explanation": "Every magnet has a north pole and a south pole."
+  },
+  {
+   "region": "world",
+   "topic": "science",
+   "difficulty": "easy",
+   "question": "Which device stores chemical energy and gives it out as electricity?",
+   "answer": "Battery",
+   "wrong": [
+    "Bulb",
+    "Switch",
+    "Motor"
+   ],
+   "explanation": "Chemical reactions inside a battery push electrons around a circuit."
+  },
+  {
+   "region": "world",
+   "topic": "science",
+   "difficulty": "easy",
+   "question": "What do we call a material that does not let electricity flow through it?",
+   "answer": "Insulator",
+   "wrong": [
+    "Conductor",
+    "Magnet",
+    "Battery"
+   ],
+   "explanation": "Plastic and rubber are insulators, so they cover electric wires."
+  },
+  {
+   "region": "world",
+   "topic": "science",
+   "difficulty": "medium",
+   "question": "What is the energy of a moving object called?",
+   "answer": "Kinetic energy",
+   "wrong": [
+    "Potential energy",
+    "Chemical energy",
+    "Nuclear energy"
+   ],
+   "explanation": "The faster and heavier an object, the more kinetic energy it has."
+  },
+  {
+   "region": "world",
+   "topic": "science",
+   "difficulty": "easy",
+   "question": "Speed is distance divided by what?",
+   "answer": "Time",
+   "wrong": [
+    "Mass",
+    "Force",
+    "Weight"
+   ],
+   "explanation": "Speed tells how far something travels in a given time."
+  },
+  {
+   "region": "world",
+   "topic": "science",
+   "difficulty": "easy",
+   "question": "The prefix 'kilo', as in kilometre, means what?",
+   "answer": "One thousand",
+   "wrong": [
+    "One hundred",
+    "Ten",
+    "One million"
+   ],
+   "explanation": "A kilometre is 1,000 metres and a kilogram is 1,000 grams."
+  },
+  {
+   "region": "world",
+   "topic": "science",
+   "difficulty": "easy",
+   "question": "Which of these is a renewable source of energy?",
+   "answer": "Solar power",
+   "wrong": [
+    "Coal",
+    "Natural gas",
+    "Crude oil"
+   ],
+   "explanation": "Sunlight will not run out, unlike fossil fuels."
+  },
+  {
+   "region": "world",
+   "topic": "science",
+   "difficulty": "hard",
+   "question": "Which process powers the Sun?",
+   "answer": "Nuclear fusion",
+   "wrong": [
+    "Nuclear fission",
+    "Chemical burning",
+    "Friction"
+   ],
+   "explanation": "In the Sun's core, hydrogen nuclei fuse into helium and release energy."
+  },
+  {
+   "region": "world",
+   "topic": "science",
+   "difficulty": "easy",
+   "question": "What do we call a sound that bounces back to the listener?",
+   "answer": "Echo",
+   "wrong": [
+    "Pitch",
+    "Tone",
+    "Volume"
+   ],
+   "explanation": "An echo is sound reflected from a wall, cliff or other hard surface."
+  },
+  {
+   "region": "world",
+   "topic": "science",
+   "difficulty": "medium",
+   "question": "Why does ice float on liquid water?",
+   "answer": "It is less dense",
+   "wrong": [
+    "It is colder",
+    "It is harder",
+    "It is saltier"
+   ],
+   "explanation": "Water expands as it freezes, so ice is less dense than liquid water."
+  },
+  {
+   "region": "world",
+   "topic": "science",
+   "difficulty": "medium",
+   "question": "Galileo was among the first to study the night sky with which instrument?",
+   "answer": "Telescope",
+   "wrong": [
+    "Microscope",
+    "Barometer",
+    "Compass"
+   ],
+   "explanation": "In 1610 Galileo used a telescope to discover four moons of Jupiter."
+  },
+  {
+   "region": "world",
+   "topic": "science",
+   "difficulty": "hard",
+   "question": "Which astronomer published in 1543 the idea that Earth orbits the Sun?",
+   "answer": "Nicolaus Copernicus",
+   "wrong": [
+    "Ptolemy",
+    "Aristotle",
+    "Isaac Newton"
+   ],
+   "explanation": "Copernicus placed the Sun, not the Earth, at the centre."
+  },
+  {
+   "region": "world",
+   "topic": "science",
+   "difficulty": "medium",
+   "question": "Marie Curie is famous for her research on what?",
+   "answer": "Radioactivity",
+   "wrong": [
+    "Gravity",
+    "Evolution",
+    "Electricity"
+   ],
+   "explanation": "Curie won two Nobel Prizes and discovered polonium and radium."
+  },
+  {
+   "region": "world",
+   "topic": "science",
+   "difficulty": "easy",
+   "question": "Charles Darwin is best known for which theory?",
+   "answer": "Evolution",
+   "wrong": [
+    "Relativity",
+    "The Big Bang",
+    "Continental drift"
+   ],
+   "explanation": "Darwin explained how species change over time by natural selection."
+  },
+  {
+   "region": "world",
+   "topic": "science",
+   "difficulty": "hard",
+   "question": "On which ship did Charles Darwin make his famous voyage?",
+   "answer": "HMS Beagle",
+   "wrong": [
+    "HMS Victory",
+    "Santa Maria",
+    "Endeavour"
+   ],
+   "explanation": "Darwin's five-year voyage on the Beagle included the Galápagos Islands."
+  },
+  {
+   "region": "world",
+   "topic": "science",
+   "difficulty": "hard",
+   "question": "Gregor Mendel founded genetics by experimenting on which plants?",
+   "answer": "Pea plants",
+   "wrong": [
+    "Maize plants",
+    "Rose bushes",
+    "Wheat plants"
+   ],
+   "explanation": "Mendel showed how traits pass from parent plants to offspring."
+  },
+  {
+   "region": "world",
+   "topic": "science",
+   "difficulty": "medium",
+   "question": "Which French scientist gave his name to heating milk to kill germs?",
+   "answer": "Louis Pasteur",
+   "wrong": [
+    "Antoine Lavoisier",
+    "René Descartes",
+    "Blaise Pascal"
+   ],
+   "explanation": "Pasteurisation heats milk briefly to make it safe to drink."
+  },
+  {
+   "region": "world",
+   "topic": "science",
+   "difficulty": "medium",
+   "question": "Which ancient Greek is said to have shouted 'Eureka!' in his bath?",
+   "answer": "Archimedes",
+   "wrong": [
+    "Aristotle",
+    "Pythagoras",
+    "Euclid"
+   ],
+   "explanation": "Archimedes realised that a body in water pushes aside its own volume."
+  },
+  {
+   "region": "world",
+   "topic": "science",
+   "difficulty": "hard",
+   "question": "Who discovered X-rays in 1895?",
+   "answer": "Wilhelm Röntgen",
+   "wrong": [
+    "Marie Curie",
+    "Michael Faraday",
+    "Niels Bohr"
+   ],
+   "explanation": "Röntgen won the first Nobel Prize in Physics for the discovery."
+  },
+  {
+   "region": "world",
+   "topic": "science",
+   "difficulty": "medium",
+   "question": "Alfred Nobel, founder of the Nobel Prizes, invented what?",
+   "answer": "Dynamite",
+   "wrong": [
+    "Gunpowder",
+    "The telescope",
+    "The battery"
+   ],
+   "explanation": "Nobel left his fortune to fund prizes for work that benefits humanity."
+  },
+  {
+   "region": "world",
+   "topic": "science",
+   "difficulty": "easy",
+   "question": "Which instrument is used to see cells and other tiny things?",
+   "answer": "Microscope",
+   "wrong": [
+    "Telescope",
+    "Periscope",
+    "Stethoscope"
+   ],
+   "explanation": "Microscopes use lenses to magnify things too small for the eye."
+  },
+  {
+   "region": "world",
+   "topic": "science",
+   "difficulty": "easy",
+   "question": "How many natural moons does Earth have?",
+   "answer": "One",
+   "wrong": [
+    "Two",
+    "Three",
+    "None"
+   ],
+   "explanation": "Earth's only natural satellite is the Moon."
+  },
+  {
+   "region": "world",
+   "topic": "science",
+   "difficulty": "easy",
+   "question": "What kind of object is the Sun?",
+   "answer": "A star",
+   "wrong": [
+    "A planet",
+    "A moon",
+    "A comet"
+   ],
+   "explanation": "The Sun is the star at the centre of our solar system."
+  },
+  {
+   "region": "world",
+   "topic": "science",
+   "difficulty": "medium",
+   "question": "Which is the hottest planet in our solar system?",
+   "answer": "Venus",
+   "wrong": [
+    "Mercury",
+    "Mars",
+    "Jupiter"
+   ],
+   "explanation": "Venus's thick atmosphere traps heat, making it hotter than Mercury."
+  },
+  {
+   "region": "world",
+   "topic": "science",
+   "difficulty": "medium",
+   "question": "Which planet is farthest from the Sun?",
+   "answer": "Neptune",
+   "wrong": [
+    "Uranus",
+    "Saturn",
+    "Jupiter"
+   ],
+   "explanation": "Neptune is the eighth and outermost planet."
+  },
+  {
+   "region": "world",
+   "topic": "science",
+   "difficulty": "hard",
+   "question": "Which planet is tilted so far that it spins on its side?",
+   "answer": "Uranus",
+   "wrong": [
+    "Neptune",
+    "Saturn",
+    "Venus"
+   ],
+   "explanation": "Uranus's axis is tilted by about 98 degrees."
+  },
+  {
+   "region": "world",
+   "topic": "science",
+   "difficulty": "easy",
+   "question": "What is the name of the galaxy we live in?",
+   "answer": "Milky Way",
+   "wrong": [
+    "Andromeda",
+    "Orion",
+    "Triangulum"
+   ],
+   "explanation": "The Milky Way contains hundreds of billions of stars, including the Sun."
+  },
+  {
+   "region": "world",
+   "topic": "science",
+   "difficulty": "easy",
+   "question": "About how long does Earth take to travel once around the Sun?",
+   "answer": "365 days",
+   "wrong": [
+    "24 hours",
+    "30 days",
+    "100 days"
+   ],
+   "explanation": "One orbit of the Sun is one year."
+  },
+  {
+   "region": "world",
+   "topic": "science",
+   "difficulty": "easy",
+   "question": "About how long does Earth take to spin once on its axis?",
+   "answer": "24 hours",
+   "wrong": [
+    "12 hours",
+    "7 days",
+    "365 days"
+   ],
+   "explanation": "Earth's spin gives us day and night."
+  },
+  {
+   "region": "world",
+   "topic": "science",
+   "difficulty": "medium",
+   "question": "What is the main cause of Earth's seasons?",
+   "answer": "The tilt of Earth's axis",
+   "wrong": [
+    "Distance from the Sun",
+    "The Moon's pull",
+    "Ocean currents"
+   ],
+   "explanation": "The tilted axis means each hemisphere gets more direct sunlight for part of the year."
+  },
+  {
+   "region": "world",
+   "topic": "science",
+   "difficulty": "medium",
+   "question": "During a solar eclipse, what passes between Earth and the Sun?",
+   "answer": "The Moon",
+   "wrong": [
+    "Venus",
+    "Mars",
+    "A comet"
+   ],
+   "explanation": "The Moon blocks the Sun's light and casts a shadow on Earth."
+  },
+  {
+   "region": "world",
+   "topic": "science",
+   "difficulty": "easy",
+   "question": "Why does the Moon shine at night?",
+   "answer": "It reflects sunlight",
+   "wrong": [
+    "It burns gas",
+    "It glows from heat",
+    "It makes its own light"
+   ],
+   "explanation": "The Moon has no light of its own; we see sunlight bouncing off it."
+  },
+  {
+   "region": "world",
+   "topic": "science",
+   "difficulty": "easy",
+   "question": "Which space agency ran the Apollo Moon missions?",
+   "answer": "NASA",
+   "wrong": [
+    "ESA",
+    "Roscosmos",
+    "ISRO"
+   ],
+   "explanation": "NASA is the space agency of the United States."
+  },
+  {
+   "region": "world",
+   "topic": "science",
+   "difficulty": "hard",
+   "question": "Who was the second person to walk on the Moon?",
+   "answer": "Buzz Aldrin",
+   "wrong": [
+    "Michael Collins",
+    "John Glenn",
+    "Alan Shepard"
+   ],
+   "explanation": "Aldrin followed Neil Armstrong onto the Moon during Apollo 11."
+  },
+  {
+   "region": "world",
+   "topic": "science",
+   "difficulty": "hard",
+   "question": "Who was the first woman to travel into space?",
+   "answer": "Valentina Tereshkova",
+   "wrong": [
+    "Sally Ride",
+    "Mae Jemison",
+    "Peggy Whitson"
+   ],
+   "explanation": "The Soviet cosmonaut Tereshkova orbited Earth in 1963."
+  },
+  {
+   "region": "world",
+   "topic": "science",
+   "difficulty": "medium",
+   "question": "Laika, the first animal to orbit Earth, was what kind of animal?",
+   "answer": "Dog",
+   "wrong": [
+    "Monkey",
+    "Cat",
+    "Mouse"
+   ],
+   "explanation": "Laika flew aboard the Soviet Sputnik 2 in 1957."
+  },
+  {
+   "region": "world",
+   "topic": "science",
+   "difficulty": "medium",
+   "question": "What is Hubble, launched into orbit in 1990?",
+   "answer": "A space telescope",
+   "wrong": [
+    "A space station",
+    "A Mars rover",
+    "A Moon lander"
+   ],
+   "explanation": "Hubble takes sharp pictures of space from above Earth's atmosphere."
+  },
+  {
+   "region": "world",
+   "topic": "science",
+   "difficulty": "medium",
+   "question": "Since 2006, Pluto has been classed as what?",
+   "answer": "A dwarf planet",
+   "wrong": [
+    "A moon",
+    "An asteroid",
+    "A comet"
+   ],
+   "explanation": "Astronomers reclassified Pluto in 2006, leaving eight planets."
+  },
+  {
+   "region": "world",
+   "topic": "science",
+   "difficulty": "hard",
+   "question": "Apart from the Sun, which star is nearest to Earth?",
+   "answer": "Proxima Centauri",
+   "wrong": [
+    "Sirius",
+    "Polaris",
+    "Betelgeuse"
+   ],
+   "explanation": "Proxima Centauri is a little over four light-years away."
+  },
+  {
+   "region": "world",
+   "topic": "science",
+   "difficulty": "medium",
+   "question": "About how long does sunlight take to reach Earth?",
+   "answer": "8 minutes",
+   "wrong": [
+    "8 seconds",
+    "8 hours",
+    "8 days"
+   ],
+   "explanation": "The Sun is about 150 million kilometres away."
+  },
+  {
+   "region": "world",
+   "topic": "science",
+   "difficulty": "medium",
+   "question": "Halley's is a famous example of what kind of space object?",
+   "answer": "Comet",
+   "wrong": [
+    "Planet",
+    "Galaxy",
+    "Star"
+   ],
+   "explanation": "Halley's Comet returns to the inner solar system about every 76 years."
+  },
+  {
+   "region": "world",
+   "topic": "science",
+   "difficulty": "hard",
+   "question": "The main asteroid belt lies between which two planets?",
+   "answer": "Mars and Jupiter",
+   "wrong": [
+    "Earth and Mars",
+    "Jupiter and Saturn",
+    "Venus and Earth"
+   ],
+   "explanation": "Millions of rocky asteroids orbit the Sun between Mars and Jupiter."
+  },
+  {
+   "region": "world",
+   "topic": "science",
+   "difficulty": "medium",
+   "question": "A light-year is a unit of what?",
+   "answer": "Distance",
+   "wrong": [
+    "Time",
+    "Speed",
+    "Brightness"
+   ],
+   "explanation": "A light-year is how far light travels in one year."
+  },
+  {
+   "region": "world",
+   "topic": "science",
+   "difficulty": "easy",
+   "question": "How many sides does a pentagon have?",
+   "answer": "Five",
+   "wrong": [
+    "Four",
+    "Six",
+    "Seven"
+   ],
+   "explanation": "'Penta' means five in Greek."
+  },
+  {
+   "region": "world",
+   "topic": "science",
+   "difficulty": "medium",
+   "question": "What is a triangle with three equal sides called?",
+   "answer": "Equilateral",
+   "wrong": [
+    "Isosceles",
+    "Scalene",
+    "Right-angled"
+   ],
+   "explanation": "All three angles of an equilateral triangle are 60 degrees."
+  },
+  {
+   "region": "world",
+   "topic": "science",
+   "difficulty": "easy",
+   "question": "The three angles of a triangle always add up to how many degrees?",
+   "answer": "180°",
+   "wrong": [
+    "90°",
+    "270°",
+    "360°"
+   ],
+   "explanation": "This is true for every flat triangle, whatever its shape."
+  },
+  {
+   "region": "world",
+   "topic": "science",
+   "difficulty": "easy",
+   "question": "How many degrees are in a right angle?",
+   "answer": "90°",
+   "wrong": [
+    "45°",
+    "180°",
+    "360°"
+   ],
+   "explanation": "A right angle is a quarter of a full turn."
+  },
+  {
+   "region": "world",
+   "topic": "science",
+   "difficulty": "medium",
+   "question": "What is the smallest prime number?",
+   "answer": "2",
+   "wrong": [
+    "0",
+    "1",
+    "3"
+   ],
+   "explanation": "2 is the smallest prime and the only even one."
+  },
+  {
+   "region": "world",
+   "topic": "science",
+   "difficulty": "easy",
+   "question": "What is the value of pi to two decimal places?",
+   "answer": "3.14",
+   "wrong": [
+    "2.72",
+    "1.62",
+    "4.13"
+   ],
+   "explanation": "Pi is the circumference of any circle divided by its diameter."
+  },
+  {
+   "region": "world",
+   "topic": "science",
+   "difficulty": "easy",
+   "question": "What is the distance around a circle called?",
+   "answer": "Circumference",
+   "wrong": [
+    "Diameter",
+    "Radius",
+    "Chord"
+   ],
+   "explanation": "The circumference is pi times the diameter."
+  },
+  {
+   "region": "world",
+   "topic": "science",
+   "difficulty": "easy",
+   "question": "What is a straight line from the centre of a circle to its edge called?",
+   "answer": "Radius",
+   "wrong": [
+    "Diameter",
+    "Chord",
+    "Tangent"
+   ],
+   "explanation": "The radius is half the diameter."
+  },
+  {
+   "region": "world",
+   "topic": "science",
+   "difficulty": "medium",
+   "question": "What is the longest side of a right-angled triangle called?",
+   "answer": "Hypotenuse",
+   "wrong": [
+    "Median",
+    "Tangent",
+    "Radius"
+   ],
+   "explanation": "The hypotenuse is the side opposite the right angle."
+  },
+  {
+   "region": "world",
+   "topic": "science",
+   "difficulty": "easy",
+   "question": "What is a whole number above 1 divisible only by 1 and itself called?",
+   "answer": "Prime number",
+   "wrong": [
+    "Odd number",
+    "Square number",
+    "Even number"
+   ],
+   "explanation": "2, 3, 5, 7 and 11 are the first five prime numbers."
+  },
+  {
+   "region": "world",
+   "topic": "science",
+   "difficulty": "easy",
+   "question": "Which Roman numeral stands for ten?",
+   "answer": "X",
+   "wrong": [
+    "V",
+    "L",
+    "C"
+   ],
+   "explanation": "In Roman numerals V is 5, X is 10, L is 50 and C is 100."
+  },
+  {
+   "region": "world",
+   "topic": "science",
+   "difficulty": "easy",
+   "question": "What is any flat shape with four straight sides called?",
+   "answer": "Quadrilateral",
+   "wrong": [
+    "Pentagon",
+    "Triangle",
+    "Hexagon"
+   ],
+   "explanation": "Squares, rectangles and kites are all quadrilaterals."
+  },
+  {
+   "region": "world",
+   "topic": "science",
+   "difficulty": "medium",
+   "question": "Which number system uses only the digits 0 and 1?",
+   "answer": "Binary",
+   "wrong": [
+    "Decimal",
+    "Hexadecimal",
+    "Roman"
+   ],
+   "explanation": "Computers store all data in binary."
+  },
+  {
+   "region": "world",
+   "topic": "science",
+   "difficulty": "medium",
+   "question": "What is an angle of less than 90 degrees called?",
+   "answer": "Acute",
+   "wrong": [
+    "Obtuse",
+    "Reflex",
+    "Right"
+   ],
+   "explanation": "Acute angles are sharper than a right angle."
+  },
+  {
+   "region": "world",
+   "topic": "science",
+   "difficulty": "medium",
+   "question": "Which average is found by adding all values and dividing by how many?",
+   "answer": "Mean",
+   "wrong": [
+    "Median",
+    "Mode",
+    "Range"
+   ],
+   "explanation": "The mean is the most commonly used average."
+  },
+  {
+   "region": "world",
+   "topic": "science",
+   "difficulty": "hard",
+   "question": "Which ancient Greek is known as the 'father of geometry'?",
+   "answer": "Euclid",
+   "wrong": [
+    "Pythagoras",
+    "Archimedes",
+    "Plato"
+   ],
+   "explanation": "Euclid's book 'Elements' was used to teach geometry for 2,000 years."
+  },
+  {
+   "region": "world",
+   "topic": "science",
+   "difficulty": "easy",
+   "question": "What are lines called that stay the same distance apart and never meet?",
+   "answer": "Parallel",
+   "wrong": [
+    "Perpendicular",
+    "Diagonal",
+    "Curved"
+   ],
+   "explanation": "Railway tracks are a common example of parallel lines."
+  },
+  {
+   "region": "world",
+   "topic": "science",
+   "difficulty": "easy",
+   "question": "In computing, what does CPU stand for?",
+   "answer": "Central Processing Unit",
+   "wrong": [
+    "Computer Power Unit",
+    "Central Program Utility",
+    "Core Processing Utility"
+   ],
+   "explanation": "The CPU is the 'brain' of a computer and carries out instructions."
+  },
+  {
+   "region": "world",
+   "topic": "science",
+   "difficulty": "medium",
+   "question": "In computing, what does RAM stand for?",
+   "answer": "Random Access Memory",
+   "wrong": [
+    "Read Access Memory",
+    "Rapid Action Memory",
+    "Random Active Module"
+   ],
+   "explanation": "RAM is a computer's short-term memory; it is cleared when power goes off."
+  },
+  {
+   "region": "world",
+   "topic": "science",
+   "difficulty": "medium",
+   "question": "HTML is the standard language for creating what?",
+   "answer": "Web pages",
+   "wrong": [
+    "Spreadsheets",
+    "Databases",
+    "Video games"
+   ],
+   "explanation": "HTML stands for HyperText Markup Language."
+  },
+  {
+   "region": "world",
+   "topic": "science",
+   "difficulty": "medium",
+   "question": "How many bits make up one byte?",
+   "answer": "Eight",
+   "wrong": [
+    "Four",
+    "Ten",
+    "Sixteen"
+   ],
+   "explanation": "A bit is a single 0 or 1; eight of them make a byte."
+  },
+  {
+   "region": "world",
+   "topic": "science",
+   "difficulty": "medium",
+   "question": "Wi-Fi connects devices to a network using what?",
+   "answer": "Radio waves",
+   "wrong": [
+    "Sound waves",
+    "X-rays",
+    "Copper cables"
+   ],
+   "explanation": "Wi-Fi sends data through the air as radio waves."
+  },
+  {
+   "region": "world",
+   "topic": "science",
+   "difficulty": "medium",
+   "question": "Who invented the World Wide Web?",
+   "answer": "Tim Berners-Lee",
+   "wrong": [
+    "Bill Gates",
+    "Steve Jobs",
+    "Alan Turing"
+   ],
+   "explanation": "Berners-Lee created the Web in 1989 while working at CERN."
+  },
+  {
+   "region": "world",
+   "topic": "science",
+   "difficulty": "easy",
+   "question": "What does 'www' at the start of a web address stand for?",
+   "answer": "World Wide Web",
+   "wrong": [
+    "World Web Wire",
+    "Wide World Web",
+    "Web Wide World"
+   ],
+   "explanation": "The World Wide Web is the system of linked pages on the Internet."
+  },
+  {
+   "region": "world",
+   "topic": "science",
+   "difficulty": "easy",
+   "question": "Which of these is an input device for a computer?",
+   "answer": "Keyboard",
+   "wrong": [
+    "Monitor",
+    "Printer",
+    "Speaker"
+   ],
+   "explanation": "Input devices send information into a computer."
+  },
+  {
+   "region": "world",
+   "topic": "science",
+   "difficulty": "medium",
+   "question": "Which British mathematician helped break the Enigma code in World War II?",
+   "answer": "Alan Turing",
+   "wrong": [
+    "Isaac Newton",
+    "Stephen Hawking",
+    "Tim Berners-Lee"
+   ],
+   "explanation": "Turing is also seen as a founder of computer science."
+  },
+  {
+   "region": "world",
+   "topic": "science",
+   "difficulty": "hard",
+   "question": "Who is often called the first computer programmer?",
+   "answer": "Ada Lovelace",
+   "wrong": [
+    "Marie Curie",
+    "Florence Nightingale",
+    "Rosalind Franklin"
+   ],
+   "explanation": "In the 1840s Lovelace wrote instructions for Babbage's planned machine."
+  },
+  {
+   "region": "world",
+   "topic": "science",
+   "difficulty": "medium",
+   "question": "What does GPS stand for?",
+   "answer": "Global Positioning System",
+   "wrong": [
+    "Global Phone Service",
+    "General Position Signal",
+    "Ground Path System"
+   ],
+   "explanation": "GPS uses satellites to work out where you are on Earth."
+  },
+  {
+   "region": "world",
+   "topic": "science",
+   "difficulty": "easy",
+   "question": "What is an error in a computer program commonly called?",
+   "answer": "Bug",
+   "wrong": [
+    "Cookie",
+    "Byte",
+    "Pixel"
+   ],
+   "explanation": "Finding and fixing errors in code is called debugging."
+  },
+  {
+   "region": "world",
+   "topic": "science",
+   "difficulty": "medium",
+   "question": "What is each tiny dot that makes up a picture on a screen called?",
+   "answer": "Pixel",
+   "wrong": [
+    "Byte",
+    "Bit",
+    "Icon"
+   ],
+   "explanation": "'Pixel' is short for 'picture element'."
+  },
+  {
+   "region": "world",
+   "topic": "nature",
+   "difficulty": "medium",
+   "question": "Which are the only mammals capable of true flight?",
+   "answer": "Bats",
+   "wrong": [
+    "Flying squirrels",
+    "Sugar gliders",
+    "Lemurs"
+   ],
+   "explanation": "Flying squirrels only glide; bats flap their wings to fly."
+  },
+  {
+   "region": "world",
+   "topic": "nature",
+   "difficulty": "medium",
+   "question": "What is the largest fish in the sea?",
+   "answer": "Whale shark",
+   "wrong": [
+    "Great white shark",
+    "Manta ray",
+    "Swordfish"
+   ],
+   "explanation": "The whale shark is a gentle giant that feeds on plankton."
+  },
+  {
+   "region": "world",
+   "topic": "nature",
+   "difficulty": "hard",
+   "question": "Which is the largest living reptile?",
+   "answer": "Saltwater crocodile",
+   "wrong": [
+    "Komodo dragon",
+    "Green anaconda",
+    "Leatherback turtle"
+   ],
+   "explanation": "Male saltwater crocodiles can grow to over six metres long."
+  },
+  {
+   "region": "world",
+   "topic": "nature",
+   "difficulty": "easy",
+   "question": "Which is the largest of the big cats?",
+   "answer": "Tiger",
+   "wrong": [
+    "Lion",
+    "Leopard",
+    "Jaguar"
+   ],
+   "explanation": "Tigers are heavier and longer than lions."
+  },
+  {
+   "region": "world",
+   "topic": "nature",
+   "difficulty": "medium",
+   "question": "Which bird is the fastest animal on Earth when it dives?",
+   "answer": "Peregrine falcon",
+   "wrong": [
+    "Golden eagle",
+    "Common swift",
+    "Ostrich"
+   ],
+   "explanation": "A diving peregrine can pass 300 km per hour."
+  },
+  {
+   "region": "world",
+   "topic": "nature",
+   "difficulty": "medium",
+   "question": "Which is the largest living lizard?",
+   "answer": "Komodo dragon",
+   "wrong": [
+    "Iguana",
+    "Chameleon",
+    "Gecko"
+   ],
+   "explanation": "Komodo dragons live on a few islands in Indonesia."
+  },
+  {
+   "region": "world",
+   "topic": "nature",
+   "difficulty": "easy",
+   "question": "What do we call animals that eat only plants?",
+   "answer": "Herbivores",
+   "wrong": [
+    "Carnivores",
+    "Omnivores",
+    "Predators"
+   ],
+   "explanation": "Cows, goats and giraffes are herbivores."
+  },
+  {
+   "region": "world",
+   "topic": "nature",
+   "difficulty": "easy",
+   "question": "What are animals with a backbone called?",
+   "answer": "Vertebrates",
+   "wrong": [
+    "Invertebrates",
+    "Insects",
+    "Molluscs"
+   ],
+   "explanation": "Fish, amphibians, reptiles, birds and mammals are vertebrates."
+  },
+  {
+   "region": "world",
+   "topic": "nature",
+   "difficulty": "easy",
+   "question": "How many legs does an insect have?",
+   "answer": "Six",
+   "wrong": [
+    "Four",
+    "Eight",
+    "Ten"
+   ],
+   "explanation": "All adult insects have six legs and three body parts."
+  },
+  {
+   "region": "world",
+   "topic": "nature",
+   "difficulty": "easy",
+   "question": "What is a young frog called?",
+   "answer": "Tadpole",
+   "wrong": [
+    "Cub",
+    "Fawn",
+    "Chick"
+   ],
+   "explanation": "Tadpoles live in water and breathe with gills before growing legs."
+  },
+  {
+   "region": "world",
+   "topic": "nature",
+   "difficulty": "easy",
+   "question": "What is the young of a butterfly called?",
+   "answer": "Caterpillar",
+   "wrong": [
+    "Tadpole",
+    "Maggot",
+    "Grub"
+   ],
+   "explanation": "A caterpillar eats leaves before turning into a butterfly."
+  },
+  {
+   "region": "world",
+   "topic": "nature",
+   "difficulty": "medium",
+   "question": "What is the change from caterpillar to butterfly called?",
+   "answer": "Metamorphosis",
+   "wrong": [
+    "Photosynthesis",
+    "Migration",
+    "Hibernation"
+   ],
+   "explanation": "Metamorphosis is a complete change of body form as an animal grows."
+  },
+  {
+   "region": "world",
+   "topic": "nature",
+   "difficulty": "medium",
+   "question": "What is the deep winter sleep of some animals called?",
+   "answer": "Hibernation",
+   "wrong": [
+    "Migration",
+    "Camouflage",
+    "Moulting"
+   ],
+   "explanation": "Hibernating animals slow their bodies to save energy when food is scarce."
+  },
+  {
+   "region": "world",
+   "topic": "nature",
+   "difficulty": "easy",
+   "question": "What is the seasonal long-distance movement of animals called?",
+   "answer": "Migration",
+   "wrong": [
+    "Hibernation",
+    "Camouflage",
+    "Germination"
+   ],
+   "explanation": "Many birds migrate thousands of kilometres between seasons."
+  },
+  {
+   "region": "world",
+   "topic": "nature",
+   "difficulty": "easy",
+   "question": "What is it called when an animal blends in with its surroundings?",
+   "answer": "Camouflage",
+   "wrong": [
+    "Migration",
+    "Hibernation",
+    "Pollination"
+   ],
+   "explanation": "Camouflage helps animals hide from predators or prey."
+  },
+  {
+   "region": "world",
+   "topic": "nature",
+   "difficulty": "medium",
+   "question": "Which of these mammals lays eggs?",
+   "answer": "Platypus",
+   "wrong": [
+    "Kangaroo",
+    "Bat",
+    "Dolphin"
+   ],
+   "explanation": "The platypus of Australia is one of very few egg-laying mammals."
+  },
+  {
+   "region": "world",
+   "topic": "nature",
+   "difficulty": "easy",
+   "question": "Where does a baby kangaroo grow after it is born?",
+   "answer": "In its mother's pouch",
+   "wrong": [
+    "In a nest",
+    "In a burrow",
+    "On its mother's back"
+   ],
+   "explanation": "Mammals that carry their young in a pouch are called marsupials."
+  },
+  {
+   "region": "world",
+   "topic": "nature",
+   "difficulty": "easy",
+   "question": "Dolphins belong to which group of animals?",
+   "answer": "Mammals",
+   "wrong": [
+    "Fish",
+    "Reptiles",
+    "Amphibians"
+   ],
+   "explanation": "Dolphins breathe air and feed their young on milk."
+  },
+  {
+   "region": "world",
+   "topic": "nature",
+   "difficulty": "easy",
+   "question": "Frogs and toads belong to which group of animals?",
+   "answer": "Amphibians",
+   "wrong": [
+    "Reptiles",
+    "Mammals",
+    "Fish"
+   ],
+   "explanation": "Amphibians usually begin life in water and later live on land."
+  },
+  {
+   "region": "world",
+   "topic": "nature",
+   "difficulty": "medium",
+   "question": "A spider is not an insect. What is it?",
+   "answer": "An arachnid",
+   "wrong": [
+    "A crustacean",
+    "A mollusc",
+    "A reptile"
+   ],
+   "explanation": "Arachnids, such as spiders and scorpions, have eight legs."
+  },
+  {
+   "region": "world",
+   "topic": "nature",
+   "difficulty": "hard",
+   "question": "How many hearts does an octopus have?",
+   "answer": "Three",
+   "wrong": [
+    "One",
+    "Two",
+    "Eight"
+   ],
+   "explanation": "Two hearts pump blood through the gills and one pumps it round the body."
+  },
+  {
+   "region": "world",
+   "topic": "nature",
+   "difficulty": "medium",
+   "question": "What does a camel store in its hump?",
+   "answer": "Fat",
+   "wrong": [
+    "Water",
+    "Milk",
+    "Air"
+   ],
+   "explanation": "The fat is an energy reserve for long journeys without food."
+  },
+  {
+   "region": "world",
+   "topic": "nature",
+   "difficulty": "medium",
+   "question": "Which bird is famous for being able to fly backwards?",
+   "answer": "Hummingbird",
+   "wrong": [
+    "Swallow",
+    "Kingfisher",
+    "Sparrow"
+   ],
+   "explanation": "Hummingbirds beat their wings so fast that they can hover and reverse."
+  },
+  {
+   "region": "world",
+   "topic": "nature",
+   "difficulty": "easy",
+   "question": "Which lizard is famous for changing its skin colour?",
+   "answer": "Chameleon",
+   "wrong": [
+    "Gecko",
+    "Iguana",
+    "Monitor lizard"
+   ],
+   "explanation": "Chameleons change colour to signal mood and control body heat."
+  },
+  {
+   "region": "world",
+   "topic": "nature",
+   "difficulty": "easy",
+   "question": "What do bees collect from flowers to make honey?",
+   "answer": "Nectar",
+   "wrong": [
+    "Sap",
+    "Dew",
+    "Seeds"
+   ],
+   "explanation": "Bees turn sugary nectar into honey inside the hive."
+  },
+  {
+   "region": "world",
+   "topic": "nature",
+   "difficulty": "medium",
+   "question": "What do we call animals that are active mainly at night?",
+   "answer": "Nocturnal",
+   "wrong": [
+    "Diurnal",
+    "Aquatic",
+    "Migratory"
+   ],
+   "explanation": "Owls, bats and hyenas are nocturnal."
+  },
+  {
+   "region": "world",
+   "topic": "nature",
+   "difficulty": "easy",
+   "question": "Which organs do fish use to breathe under water?",
+   "answer": "Gills",
+   "wrong": [
+    "Lungs",
+    "Fins",
+    "Scales"
+   ],
+   "explanation": "Gills take dissolved oxygen out of the water."
+  },
+  {
+   "region": "world",
+   "topic": "nature",
+   "difficulty": "easy",
+   "question": "Polar bears live in the wild in which region?",
+   "answer": "The Arctic",
+   "wrong": [
+    "Antarctica",
+    "The Sahara",
+    "The Amazon"
+   ],
+   "explanation": "Polar bears hunt seals on the sea ice around the North Pole."
+  },
+  {
+   "region": "world",
+   "topic": "nature",
+   "difficulty": "medium",
+   "question": "The dodo, a flightless bird that died out, lived on which island?",
+   "answer": "Mauritius",
+   "wrong": [
+    "Madagascar",
+    "Zanzibar",
+    "Sri Lanka"
+   ],
+   "explanation": "The dodo became extinct in the 1600s, soon after people arrived."
+  },
+  {
+   "region": "world",
+   "topic": "nature",
+   "difficulty": "hard",
+   "question": "About how long ago did the giant dinosaurs die out?",
+   "answer": "66 million years",
+   "wrong": [
+    "66 thousand years",
+    "6 million years",
+    "660 million years"
+   ],
+   "explanation": "Most scientists link the extinction to a huge asteroid impact."
+  },
+  {
+   "region": "world",
+   "topic": "nature",
+   "difficulty": "medium",
+   "question": "What is the scientific study of plants called?",
+   "answer": "Botany",
+   "wrong": [
+    "Zoology",
+    "Geology",
+    "Astronomy"
+   ],
+   "explanation": "A scientist who studies plants is a botanist."
+  },
+  {
+   "region": "world",
+   "topic": "nature",
+   "difficulty": "hard",
+   "question": "A shark's skeleton is made of what?",
+   "answer": "Cartilage",
+   "wrong": [
+    "Bone",
+    "Shell",
+    "Ivory"
+   ],
+   "explanation": "Cartilage is the same flexible material found in human ears and noses."
+  },
+  {
+   "region": "world",
+   "topic": "nature",
+   "difficulty": "hard",
+   "question": "What do blue whales mainly eat?",
+   "answer": "Krill",
+   "wrong": [
+    "Seals",
+    "Sharks",
+    "Seaweed"
+   ],
+   "explanation": "The largest animal on Earth feeds on tiny shrimp-like krill."
+  },
+  {
+   "region": "world",
+   "topic": "nature",
+   "difficulty": "easy",
+   "question": "What is the process by which plants make food from sunlight?",
+   "answer": "Photosynthesis",
+   "wrong": [
+    "Respiration",
+    "Digestion",
+    "Germination"
+   ],
+   "explanation": "Plants use sunlight, water and carbon dioxide to make sugar."
+  },
+  {
+   "region": "world",
+   "topic": "nature",
+   "difficulty": "medium",
+   "question": "What is the green pigment in plant leaves called?",
+   "answer": "Chlorophyll",
+   "wrong": [
+    "Melanin",
+    "Haemoglobin",
+    "Keratin"
+   ],
+   "explanation": "Chlorophyll captures the light energy used in photosynthesis."
+  },
+  {
+   "region": "world",
+   "topic": "nature",
+   "difficulty": "easy",
+   "question": "Which gas do plants give out during photosynthesis?",
+   "answer": "Oxygen",
+   "wrong": [
+    "Nitrogen",
+    "Hydrogen",
+    "Methane"
+   ],
+   "explanation": "Plants release the oxygen that animals and people breathe."
+  },
+  {
+   "region": "world",
+   "topic": "nature",
+   "difficulty": "easy",
+   "question": "Which part of a plant takes in water from the soil?",
+   "answer": "Roots",
+   "wrong": [
+    "Leaves",
+    "Flowers",
+    "Fruits"
+   ],
+   "explanation": "Roots also hold the plant firmly in the ground."
+  },
+  {
+   "region": "world",
+   "topic": "nature",
+   "difficulty": "medium",
+   "question": "What is the transfer of pollen from flower to flower called?",
+   "answer": "Pollination",
+   "wrong": [
+    "Germination",
+    "Transpiration",
+    "Migration"
+   ],
+   "explanation": "Bees, butterflies, birds and the wind all carry pollen."
+  },
+  {
+   "region": "world",
+   "topic": "nature",
+   "difficulty": "hard",
+   "question": "What is the loss of water vapour from a plant's leaves called?",
+   "answer": "Transpiration",
+   "wrong": [
+    "Perspiration",
+    "Condensation",
+    "Precipitation"
+   ],
+   "explanation": "Transpiration pulls water up from the roots to the leaves."
+  },
+  {
+   "region": "world",
+   "topic": "nature",
+   "difficulty": "hard",
+   "question": "What are the tiny pores in leaves that let gases in and out called?",
+   "answer": "Stomata",
+   "wrong": [
+    "Xylem",
+    "Petals",
+    "Thorns"
+   ],
+   "explanation": "Stomata open and close to control gas exchange and water loss."
+  },
+  {
+   "region": "world",
+   "topic": "nature",
+   "difficulty": "medium",
+   "question": "Counting the rings in a tree trunk tells you what?",
+   "answer": "Its age",
+   "wrong": [
+    "Its height",
+    "Its species",
+    "Its root depth"
+   ],
+   "explanation": "Most trees add one new ring of wood each year."
+  },
+  {
+   "region": "world",
+   "topic": "nature",
+   "difficulty": "medium",
+   "question": "Which giant grass is among the fastest-growing plants on Earth?",
+   "answer": "Bamboo",
+   "wrong": [
+    "Sugarcane",
+    "Wheat",
+    "Papyrus"
+   ],
+   "explanation": "Some bamboo can grow almost a metre in a single day."
+  },
+  {
+   "region": "world",
+   "topic": "nature",
+   "difficulty": "medium",
+   "question": "Coffee 'beans' are really which part of the coffee plant?",
+   "answer": "Seeds",
+   "wrong": [
+    "Roots",
+    "Leaves",
+    "Flowers"
+   ],
+   "explanation": "Each red coffee cherry normally holds two seeds."
+  },
+  {
+   "region": "world",
+   "topic": "nature",
+   "difficulty": "medium",
+   "question": "Mushrooms belong to which group of living things?",
+   "answer": "Fungi",
+   "wrong": [
+    "Plants",
+    "Animals",
+    "Bacteria"
+   ],
+   "explanation": "Fungi cannot make their own food as plants do."
+  },
+  {
+   "region": "world",
+   "topic": "nature",
+   "difficulty": "hard",
+   "question": "What is the male part of a flower, which makes pollen, called?",
+   "answer": "Stamen",
+   "wrong": [
+    "Pistil",
+    "Petal",
+    "Sepal"
+   ],
+   "explanation": "The stamen makes pollen; the pistil is the female part."
+  },
+  {
+   "region": "world",
+   "topic": "nature",
+   "difficulty": "easy",
+   "question": "The Venus flytrap is a plant famous for catching what?",
+   "answer": "Insects",
+   "wrong": [
+    "Birds",
+    "Fish",
+    "Mice"
+   ],
+   "explanation": "Its leaves snap shut when an insect touches their trigger hairs."
+  },
+  {
+   "region": "world",
+   "topic": "nature",
+   "difficulty": "hard",
+   "question": "Which is the tallest species of tree in the world?",
+   "answer": "Coast redwood",
+   "wrong": [
+    "Baobab",
+    "Oak",
+    "Date palm"
+   ],
+   "explanation": "Coast redwoods in California grow to more than 100 metres."
+  },
+  {
+   "region": "world",
+   "topic": "nature",
+   "difficulty": "medium",
+   "question": "Rain, snow and hail falling from clouds are together called what?",
+   "answer": "Precipitation",
+   "wrong": [
+    "Evaporation",
+    "Condensation",
+    "Transpiration"
+   ],
+   "explanation": "Precipitation returns water from the sky to the land and sea."
+  },
+  {
+   "region": "world",
+   "topic": "nature",
+   "difficulty": "medium",
+   "question": "What provides the energy that drives the water cycle?",
+   "answer": "The Sun",
+   "wrong": [
+    "The Moon",
+    "The wind",
+    "Earth's core"
+   ],
+   "explanation": "The Sun's heat evaporates water from seas, lakes and rivers."
+  },
+  {
+   "region": "world",
+   "topic": "nature",
+   "difficulty": "easy",
+   "question": "Which instrument measures how much rain has fallen?",
+   "answer": "Rain gauge",
+   "wrong": [
+    "Barometer",
+    "Thermometer",
+    "Wind vane"
+   ],
+   "explanation": "A rain gauge collects rain and shows its depth in millimetres."
+  },
+  {
+   "region": "world",
+   "topic": "nature",
+   "difficulty": "medium",
+   "question": "Which instrument measures air pressure?",
+   "answer": "Barometer",
+   "wrong": [
+    "Thermometer",
+    "Rain gauge",
+    "Seismograph"
+   ],
+   "explanation": "Falling air pressure often means wet, stormy weather is coming."
+  },
+  {
+   "region": "world",
+   "topic": "nature",
+   "difficulty": "hard",
+   "question": "Which instrument measures wind speed?",
+   "answer": "Anemometer",
+   "wrong": [
+    "Barometer",
+    "Hygrometer",
+    "Altimeter"
+   ],
+   "explanation": "Many anemometers have small cups that spin in the wind."
+  },
+  {
+   "region": "world",
+   "topic": "nature",
+   "difficulty": "medium",
+   "question": "In the Atlantic, a huge spinning tropical storm is called what?",
+   "answer": "Hurricane",
+   "wrong": [
+    "Tornado",
+    "Blizzard",
+    "Monsoon"
+   ],
+   "explanation": "Hurricanes form over warm ocean water and bring strong winds and rain."
+  },
+  {
+   "region": "world",
+   "topic": "nature",
+   "difficulty": "easy",
+   "question": "What are balls of ice that fall from storm clouds called?",
+   "answer": "Hail",
+   "wrong": [
+    "Frost",
+    "Dew",
+    "Fog"
+   ],
+   "explanation": "Hailstones grow as they are tossed up and down inside storm clouds."
+  },
+  {
+   "region": "world",
+   "topic": "nature",
+   "difficulty": "easy",
+   "question": "What is a cloud that forms at ground level called?",
+   "answer": "Fog",
+   "wrong": [
+    "Hail",
+    "Dew",
+    "Frost"
+   ],
+   "explanation": "Fog is made of tiny water droplets hanging in the air."
+  },
+  {
+   "region": "world",
+   "topic": "nature",
+   "difficulty": "hard",
+   "question": "In which layer of the atmosphere does almost all weather happen?",
+   "answer": "Troposphere",
+   "wrong": [
+    "Stratosphere",
+    "Mesosphere",
+    "Exosphere"
+   ],
+   "explanation": "The troposphere is the lowest layer, where we live."
+  },
+  {
+   "region": "world",
+   "topic": "nature",
+   "difficulty": "medium",
+   "question": "Which layer high in the atmosphere blocks much of the Sun's ultraviolet rays?",
+   "answer": "Ozone layer",
+   "wrong": [
+    "Cloud layer",
+    "Dust layer",
+    "Nitrogen layer"
+   ],
+   "explanation": "Ozone shields living things from harmful ultraviolet light."
+  },
+  {
+   "region": "world",
+   "topic": "nature",
+   "difficulty": "medium",
+   "question": "Which gas from burning coal and oil is the main cause of global warming?",
+   "answer": "Carbon dioxide",
+   "wrong": [
+    "Oxygen",
+    "Helium",
+    "Neon"
+   ],
+   "explanation": "Carbon dioxide traps heat in the atmosphere like a blanket."
+  },
+  {
+   "region": "world",
+   "topic": "nature",
+   "difficulty": "easy",
+   "question": "A rainbow forms when sunlight passes through what?",
+   "answer": "Water droplets",
+   "wrong": [
+    "Dust",
+    "Smoke",
+    "Ozone"
+   ],
+   "explanation": "Raindrops bend and split sunlight into its colours."
+  },
+  {
+   "region": "world",
+   "topic": "nature",
+   "difficulty": "easy",
+   "question": "What is a long period with little or no rain called?",
+   "answer": "Drought",
+   "wrong": [
+    "Flood",
+    "Monsoon",
+    "Blizzard"
+   ],
+   "explanation": "Droughts can cause crops to fail and wells to dry up."
+  },
+  {
+   "region": "world",
+   "topic": "nature",
+   "difficulty": "medium",
+   "question": "What is the seasonal wind that brings heavy summer rain to South Asia?",
+   "answer": "Monsoon",
+   "wrong": [
+    "Harmattan",
+    "Trade wind",
+    "Jet stream"
+   ],
+   "explanation": "India gets most of its yearly rain during the summer monsoon."
+  },
+  {
+   "region": "world",
+   "topic": "nature",
+   "difficulty": "medium",
+   "question": "About how much of Earth's surface is covered by water?",
+   "answer": "About 71%",
+   "wrong": [
+    "About 25%",
+    "About 50%",
+    "About 95%"
+   ],
+   "explanation": "Almost all of that water is salty ocean."
+  },
+  {
+   "region": "world",
+   "topic": "nature",
+   "difficulty": "hard",
+   "question": "Where is most of Earth's fresh water stored?",
+   "answer": "Ice sheets and glaciers",
+   "wrong": [
+    "Rivers",
+    "Lakes",
+    "Clouds"
+   ],
+   "explanation": "Most fresh water is frozen in Antarctica and Greenland."
+  },
+  {
+   "region": "world",
+   "topic": "nature",
+   "difficulty": "medium",
+   "question": "What mainly causes the ocean tides?",
+   "answer": "The Moon's gravity",
+   "wrong": [
+    "Strong winds",
+    "Earthquakes",
+    "Ocean currents"
+   ],
+   "explanation": "The pull of the Moon raises a bulge of water as Earth turns."
+  },
+  {
+   "region": "world",
+   "topic": "nature",
+   "difficulty": "medium",
+   "question": "Coral reefs are built by which kind of living thing?",
+   "answer": "Tiny animals",
+   "wrong": [
+    "Seaweeds",
+    "Bacteria",
+    "Fungi"
+   ],
+   "explanation": "Coral polyps build hard skeletons that pile up into reefs."
+  },
+  {
+   "region": "world",
+   "topic": "nature",
+   "difficulty": "medium",
+   "question": "What most often causes a tsunami?",
+   "answer": "An undersea earthquake",
+   "wrong": [
+    "Strong winds",
+    "The Moon's gravity",
+    "Heavy rain"
+   ],
+   "explanation": "A sudden movement of the sea floor pushes up giant waves."
+  },
+  {
+   "region": "world",
+   "topic": "nature",
+   "difficulty": "easy",
+   "question": "What is the molten rock that flows out of a volcano called?",
+   "answer": "Lava",
+   "wrong": [
+    "Ash",
+    "Granite",
+    "Coal"
+   ],
+   "explanation": "Lava cools and hardens into new rock."
+  },
+  {
+   "region": "world",
+   "topic": "nature",
+   "difficulty": "hard",
+   "question": "What is molten rock called while it is still under the ground?",
+   "answer": "Magma",
+   "wrong": [
+    "Lava",
+    "Ash",
+    "Basalt"
+   ],
+   "explanation": "Magma is called lava only once it reaches the surface."
+  },
+  {
+   "region": "world",
+   "topic": "nature",
+   "difficulty": "hard",
+   "question": "What is the point on the surface directly above an earthquake's origin?",
+   "answer": "Epicentre",
+   "wrong": [
+    "Crater",
+    "Summit",
+    "Core"
+   ],
+   "explanation": "Shaking is usually strongest near the epicentre."
+  },
+  {
+   "region": "world",
+   "topic": "nature",
+   "difficulty": "easy",
+   "question": "What is the thin, rocky outer layer of the Earth called?",
+   "answer": "Crust",
+   "wrong": [
+    "Mantle",
+    "Outer core",
+    "Inner core"
+   ],
+   "explanation": "We live on the crust; below it lie the mantle and the core."
+  },
+  {
+   "region": "world",
+   "topic": "nature",
+   "difficulty": "medium",
+   "question": "Which theory explains the slow movement of giant pieces of Earth's crust?",
+   "answer": "Plate tectonics",
+   "wrong": [
+    "Evolution",
+    "Relativity",
+    "The Big Bang"
+   ],
+   "explanation": "Moving plates cause earthquakes, volcanoes and mountain ranges."
+  },
+  {
+   "region": "world",
+   "topic": "nature",
+   "difficulty": "medium",
+   "question": "The Richter scale is used to measure the strength of what?",
+   "answer": "Earthquakes",
+   "wrong": [
+    "Hurricanes",
+    "Volcanoes",
+    "Tides"
+   ],
+   "explanation": "Each step up the Richter scale is a much stronger earthquake."
+  },
+  {
+   "region": "world",
+   "topic": "nature",
+   "difficulty": "medium",
+   "question": "Which type of rock forms when molten rock cools and hardens?",
+   "answer": "Igneous",
+   "wrong": [
+    "Sedimentary",
+    "Metamorphic",
+    "Organic"
+   ],
+   "explanation": "Granite and basalt are common igneous rocks."
+  },
+  {
+   "region": "world",
+   "topic": "nature",
+   "difficulty": "hard",
+   "question": "Fossils are most often found in which type of rock?",
+   "answer": "Sedimentary",
+   "wrong": [
+    "Igneous",
+    "Metamorphic",
+    "Volcanic"
+   ],
+   "explanation": "Sedimentary rock forms from layers of mud and sand that bury dead plants and animals."
+  },
+  {
+   "region": "world",
+   "topic": "nature",
+   "difficulty": "hard",
+   "question": "What was the ancient supercontinent that held nearly all of Earth's land?",
+   "answer": "Pangaea",
+   "wrong": [
+    "Atlantis",
+    "Eurasia",
+    "Oceania"
+   ],
+   "explanation": "Pangaea began to break apart about 200 million years ago."
+  },
+  {
+   "region": "world",
+   "topic": "nature",
+   "difficulty": "medium",
+   "question": "In a food chain, what are green plants known as?",
+   "answer": "Producers",
+   "wrong": [
+    "Consumers",
+    "Decomposers",
+    "Predators"
+   ],
+   "explanation": "Plants produce the food that all other living things depend on."
+  },
+  {
+   "region": "world",
+   "topic": "nature",
+   "difficulty": "easy",
+   "question": "What is an animal that is hunted and eaten by another called?",
+   "answer": "Prey",
+   "wrong": [
+    "Predator",
+    "Parasite",
+    "Producer"
+   ],
+   "explanation": "A zebra is prey for lions, which are its predators."
+  },
+  {
+   "region": "world",
+   "topic": "nature",
+   "difficulty": "easy",
+   "question": "What is the natural home of a plant or animal called?",
+   "answer": "Habitat",
+   "wrong": [
+    "Diet",
+    "Species",
+    "Food chain"
+   ],
+   "explanation": "A habitat gives a living thing food, water and shelter."
+  },
+  {
+   "region": "world",
+   "topic": "nature",
+   "difficulty": "easy",
+   "question": "What word describes a species at serious risk of dying out?",
+   "answer": "Endangered",
+   "wrong": [
+    "Invasive",
+    "Domestic",
+    "Migratory"
+   ],
+   "explanation": "Protecting habitats helps endangered species to survive."
+  },
+  {
+   "region": "world",
+   "topic": "nature",
+   "difficulty": "easy",
+   "question": "Which type of ecosystem gets the least rainfall?",
+   "answer": "Desert",
+   "wrong": [
+    "Savanna",
+    "Rainforest",
+    "Wetland"
+   ],
+   "explanation": "Deserts get less than 250 mm of rain a year."
+  },
+  {
+   "region": "world",
+   "topic": "nature",
+   "difficulty": "medium",
+   "question": "What is tropical grassland with scattered trees called?",
+   "answer": "Savanna",
+   "wrong": [
+    "Tundra",
+    "Taiga",
+    "Mangrove"
+   ],
+   "explanation": "Savannas cover large parts of East Africa."
+  },
+  {
+   "region": "world",
+   "topic": "nature",
+   "difficulty": "easy",
+   "question": "What is the cutting down of large areas of forest called?",
+   "answer": "Deforestation",
+   "wrong": [
+    "Erosion",
+    "Irrigation",
+    "Pollination"
+   ],
+   "explanation": "Deforestation destroys habitats and adds to climate change."
+  },
+  {
+   "region": "world",
+   "topic": "nature",
+   "difficulty": "medium",
+   "question": "What is the wearing away of soil by wind and water called?",
+   "answer": "Erosion",
+   "wrong": [
+    "Irrigation",
+    "Germination",
+    "Condensation"
+   ],
+   "explanation": "Tree roots help hold soil in place and slow erosion."
+  },
+  {
+   "region": "world",
+   "topic": "nature",
+   "difficulty": "medium",
+   "question": "What is the variety of living things in an area called?",
+   "answer": "Biodiversity",
+   "wrong": [
+    "Biomass",
+    "Biofuel",
+    "Biosphere"
+   ],
+   "explanation": "Rainforests and coral reefs have very high biodiversity."
+  },
+  {
+   "region": "world",
+   "topic": "nature",
+   "difficulty": "hard",
+   "question": "What is it called when one organism lives on another and harms it?",
+   "answer": "Parasitism",
+   "wrong": [
+    "Mutualism",
+    "Pollination",
+    "Photosynthesis"
+   ],
+   "explanation": "Ticks and tapeworms are parasites that feed on their hosts."
+  }
+ ]
+}

@@ -1,0 +1,2293 @@
+{
+ "_about": "Hand-written Ethiopia questions (geography, history, culture, sport, nature, science) for the Ahaz quiz bank.",
+ "questions": [
+  {
+   "region": "ethiopia",
+   "topic": "geography",
+   "difficulty": "easy",
+   "question": "The lakeside town of Bishoftu is also known by which older name?",
+   "answer": "Debre Zeit",
+   "wrong": [
+    "Nazret",
+    "Finfinne",
+    "Awasa"
+   ],
+   "explanation": "Bishoftu, known for its crater lakes, was long called Debre Zeit."
+  },
+  {
+   "region": "ethiopia",
+   "topic": "geography",
+   "difficulty": "easy",
+   "question": "The city of Adama is also known by which other name?",
+   "answer": "Nazret",
+   "wrong": [
+    "Debre Zeit",
+    "Finfinne",
+    "Awasa"
+   ],
+   "explanation": "Adama was renamed Nazret in the 20th century and both names are still heard."
+  },
+  {
+   "region": "ethiopia",
+   "topic": "geography",
+   "difficulty": "easy",
+   "question": "In which region is the town of Lalibela?",
+   "answer": "Amhara",
+   "wrong": [
+    "Tigray",
+    "Oromia",
+    "Afar"
+   ],
+   "explanation": "Lalibela lies in the highlands of the Amhara region."
+  },
+  {
+   "region": "ethiopia",
+   "topic": "geography",
+   "difficulty": "easy",
+   "question": "In which region are the Bale Mountains?",
+   "answer": "Oromia",
+   "wrong": [
+    "Amhara",
+    "Tigray",
+    "Somali"
+   ],
+   "explanation": "The Bale Mountains rise in south-eastern Oromia."
+  },
+  {
+   "region": "ethiopia",
+   "topic": "geography",
+   "difficulty": "easy",
+   "question": "Which great valley cuts through the Ethiopian highlands from north-east to south-west?",
+   "answer": "Great Rift Valley",
+   "wrong": [
+    "Nile Valley",
+    "Omo Valley",
+    "Awash Gorge"
+   ],
+   "explanation": "The Great Rift Valley splits the highlands into a western and an eastern block."
+  },
+  {
+   "region": "ethiopia",
+   "topic": "geography",
+   "difficulty": "easy",
+   "question": "In which part of Ethiopia is Dire Dawa?",
+   "answer": "The east",
+   "wrong": [
+    "The north",
+    "The west",
+    "The south"
+   ],
+   "explanation": "Dire Dawa lies in eastern Ethiopia on the route towards Djibouti."
+  },
+  {
+   "region": "ethiopia",
+   "topic": "geography",
+   "difficulty": "easy",
+   "question": "After leaving Ethiopia, the Abay flows into which country?",
+   "answer": "Sudan",
+   "wrong": [
+    "Kenya",
+    "Somalia",
+    "Eritrea"
+   ],
+   "explanation": "The Abay crosses into Sudan, where it is called the Blue Nile."
+  },
+  {
+   "region": "ethiopia",
+   "topic": "geography",
+   "difficulty": "easy",
+   "question": "Which of these is one of Ethiopia's Rift Valley lakes?",
+   "answer": "Lake Ziway",
+   "wrong": [
+    "Lake Tana",
+    "Lake Wenchi",
+    "Lake Zengena"
+   ],
+   "explanation": "Lake Ziway lies on the Rift Valley floor south of Addis Ababa."
+  },
+  {
+   "region": "ethiopia",
+   "topic": "geography",
+   "difficulty": "easy",
+   "question": "In which region was the Battle of Adwa fought?",
+   "answer": "Tigray",
+   "wrong": [
+    "Amhara",
+    "Afar",
+    "Oromia"
+   ],
+   "explanation": "The town of Adwa is in central Tigray."
+  },
+  {
+   "region": "ethiopia",
+   "topic": "geography",
+   "difficulty": "easy",
+   "question": "Which Rift Valley lake is known for its brown water and popular beach resorts?",
+   "answer": "Lake Langano",
+   "wrong": [
+    "Lake Chamo",
+    "Lake Shala",
+    "Lake Tana"
+   ],
+   "explanation": "Langano's brown water comes from minerals and it is a favourite weekend spot."
+  },
+  {
+   "region": "ethiopia",
+   "topic": "geography",
+   "difficulty": "medium",
+   "question": "Arba Minch sits between Lake Abaya and which other lake?",
+   "answer": "Lake Chamo",
+   "wrong": [
+    "Lake Langano",
+    "Lake Ziway",
+    "Lake Shala"
+   ],
+   "explanation": "The town overlooks both Lake Abaya and Lake Chamo."
+  },
+  {
+   "region": "ethiopia",
+   "topic": "geography",
+   "difficulty": "medium",
+   "question": "Sof Omar, in the Bale area, is a famous what?",
+   "answer": "Cave system",
+   "wrong": [
+    "Waterfall",
+    "Crater lake",
+    "Hot spring"
+   ],
+   "explanation": "The Sof Omar caves were carved by the Weyib River through limestone."
+  },
+  {
+   "region": "ethiopia",
+   "topic": "geography",
+   "difficulty": "medium",
+   "question": "The Sanetti Plateau is part of which mountains?",
+   "answer": "Bale Mountains",
+   "wrong": [
+    "Simien Mountains",
+    "Entoto Mountains",
+    "Choke Mountains"
+   ],
+   "explanation": "The high Sanetti Plateau is in the Bale Mountains."
+  },
+  {
+   "region": "ethiopia",
+   "topic": "geography",
+   "difficulty": "medium",
+   "question": "The Baro River flows through which western town?",
+   "answer": "Gambela",
+   "wrong": [
+    "Jimma",
+    "Harar",
+    "Dessie"
+   ],
+   "explanation": "The Baro passes through Gambela on its way towards the White Nile."
+  },
+  {
+   "region": "ethiopia",
+   "topic": "geography",
+   "difficulty": "medium",
+   "question": "The Shebelle River flows from Ethiopia into which country?",
+   "answer": "Somalia",
+   "wrong": [
+    "Kenya",
+    "Sudan",
+    "Djibouti"
+   ],
+   "explanation": "The Wabe Shebelle rises in the highlands and runs into Somalia."
+  },
+  {
+   "region": "ethiopia",
+   "topic": "geography",
+   "difficulty": "medium",
+   "question": "The Konso area in the south is known for which man-made landscape?",
+   "answer": "Stone-walled terraces",
+   "wrong": [
+    "Rock-hewn churches",
+    "Royal castles",
+    "Tall obelisks"
+   ],
+   "explanation": "Konso's terraced hills are a UNESCO World Heritage Site."
+  },
+  {
+   "region": "ethiopia",
+   "topic": "geography",
+   "difficulty": "medium",
+   "question": "Camel caravans in the Danakil traditionally carried what?",
+   "answer": "Salt blocks",
+   "wrong": [
+    "Coffee beans",
+    "Gold dust",
+    "Teff sacks"
+   ],
+   "explanation": "Salt has been cut from the Danakil flats and carried to the highlands for centuries."
+  },
+  {
+   "region": "ethiopia",
+   "topic": "geography",
+   "difficulty": "medium",
+   "question": "Most of the water in the Nile comes from the highlands of which country?",
+   "answer": "Ethiopia",
+   "wrong": [
+    "Uganda",
+    "Sudan",
+    "Kenya"
+   ],
+   "explanation": "The Abay and other Ethiopian rivers supply most of the Nile's flow."
+  },
+  {
+   "region": "ethiopia",
+   "topic": "geography",
+   "difficulty": "medium",
+   "question": "The Addis Ababa area called 'Piassa' takes its name from which language?",
+   "answer": "Italian",
+   "wrong": [
+    "French",
+    "Arabic",
+    "Greek"
+   ],
+   "explanation": "Piassa comes from the Italian word 'piazza', meaning square."
+  },
+  {
+   "region": "ethiopia",
+   "topic": "geography",
+   "difficulty": "medium",
+   "question": "Which town is the usual starting point for treks into the Simien Mountains?",
+   "answer": "Debark",
+   "wrong": [
+    "Goba",
+    "Jinka",
+    "Dessie"
+   ],
+   "explanation": "The Simien park headquarters are in Debark."
+  },
+  {
+   "region": "ethiopia",
+   "topic": "geography",
+   "difficulty": "hard",
+   "question": "Tiya, a World Heritage Site south of Addis Ababa, is known for what?",
+   "answer": "Carved standing stones",
+   "wrong": [
+    "Rock-hewn churches",
+    "Royal castles",
+    "Cave paintings"
+   ],
+   "explanation": "Tiya has dozens of ancient stelae carved with swords and symbols."
+  },
+  {
+   "region": "ethiopia",
+   "topic": "geography",
+   "difficulty": "hard",
+   "question": "Which southern town is the main gateway to the Lower Omo Valley?",
+   "answer": "Jinka",
+   "wrong": [
+    "Debark",
+    "Asosa",
+    "Dessie"
+   ],
+   "explanation": "Travellers to the Lower Omo usually pass through Jinka."
+  },
+  {
+   "region": "ethiopia",
+   "topic": "geography",
+   "difficulty": "hard",
+   "question": "What does the name 'Erta Ale' mean in the Afar language?",
+   "answer": "Smoking Mountain",
+   "wrong": [
+    "Black Lake",
+    "Salt River",
+    "Red Desert"
+   ],
+   "explanation": "Erta Ale, an active volcano, means 'Smoking Mountain'."
+  },
+  {
+   "region": "ethiopia",
+   "topic": "history",
+   "difficulty": "easy",
+   "question": "By what old name was Ethiopia widely known to Europeans?",
+   "answer": "Abyssinia",
+   "wrong": [
+    "Nubia",
+    "Numidia",
+    "Punt"
+   ],
+   "explanation": "Abyssinia was the common foreign name for Ethiopia until the 20th century."
+  },
+  {
+   "region": "ethiopia",
+   "topic": "history",
+   "difficulty": "easy",
+   "question": "Which emperor brought Ethiopia's first telephone and motor car?",
+   "answer": "Menelik II",
+   "wrong": [
+    "Tewodros II",
+    "Yohannes IV",
+    "Fasilides"
+   ],
+   "explanation": "Menelik II introduced many modern inventions around 1900."
+  },
+  {
+   "region": "ethiopia",
+   "topic": "history",
+   "difficulty": "easy",
+   "question": "What does the royal title 'Negus' mean?",
+   "answer": "King",
+   "wrong": [
+    "Priest",
+    "General",
+    "Judge"
+   ],
+   "explanation": "Negus is the Ge'ez and Amharic word for king."
+  },
+  {
+   "region": "ethiopia",
+   "topic": "history",
+   "difficulty": "easy",
+   "question": "In which Ethiopian month is Adwa Victory Day celebrated?",
+   "answer": "Yekatit",
+   "wrong": [
+    "Meskerem",
+    "Tahsas",
+    "Ginbot"
+   ],
+   "explanation": "The victory is marked every year on Yekatit 23."
+  },
+  {
+   "region": "ethiopia",
+   "topic": "history",
+   "difficulty": "easy",
+   "question": "What were the Ethiopian fighters who resisted the Italian occupation called?",
+   "answer": "Arbegnoch",
+   "wrong": [
+    "Azmari",
+    "Debtera",
+    "Balambaras"
+   ],
+   "explanation": "Arbegnoch means 'Patriots'."
+  },
+  {
+   "region": "ethiopia",
+   "topic": "history",
+   "difficulty": "easy",
+   "question": "Which movement that began in Jamaica is named after Haile Selassie's earlier title?",
+   "answer": "Rastafari",
+   "wrong": [
+    "Pan-Arabism",
+    "Negritude",
+    "Garveyism"
+   ],
+   "explanation": "It takes its name from Ras Tafari, his title and name before 1930."
+  },
+  {
+   "region": "ethiopia",
+   "topic": "history",
+   "difficulty": "medium",
+   "question": "A dispute over which treaty led to the Battle of Adwa?",
+   "answer": "Treaty of Wuchale",
+   "wrong": [
+    "Treaty of Addis Ababa",
+    "Treaty of Versailles",
+    "Treaty of Berlin"
+   ],
+   "explanation": "The Italian and Amharic versions of the Treaty of Wuchale said different things."
+  },
+  {
+   "region": "ethiopia",
+   "topic": "history",
+   "difficulty": "medium",
+   "question": "Ras Makonnen, a commander at Adwa, was the father of which emperor?",
+   "answer": "Haile Selassie",
+   "wrong": [
+    "Menelik II",
+    "Tewodros II",
+    "Yohannes IV"
+   ],
+   "explanation": "Ras Makonnen of Harar was the father of Tafari, later Haile Selassie."
+  },
+  {
+   "region": "ethiopia",
+   "topic": "history",
+   "difficulty": "medium",
+   "question": "What was the name of Emperor Tewodros II's giant cannon?",
+   "answer": "Sebastopol",
+   "wrong": [
+    "Maqdala",
+    "Gafat",
+    "Abba Tatek"
+   ],
+   "explanation": "The huge mortar Sebastopol was cast at Gafat and dragged to Maqdala."
+  },
+  {
+   "region": "ethiopia",
+   "topic": "history",
+   "difficulty": "medium",
+   "question": "In which year was Haile Selassie crowned emperor?",
+   "answer": "1930",
+   "wrong": [
+    "1916",
+    "1941",
+    "1955"
+   ],
+   "explanation": "He was crowned in Addis Ababa in November 1930."
+  },
+  {
+   "region": "ethiopia",
+   "topic": "history",
+   "difficulty": "medium",
+   "question": "In 1936 Haile Selassie made a famous appeal to which organisation?",
+   "answer": "League of Nations",
+   "wrong": [
+    "United Nations",
+    "African Union",
+    "Red Cross"
+   ],
+   "explanation": "He asked the League of Nations in Geneva to act against the invasion."
+  },
+  {
+   "region": "ethiopia",
+   "topic": "history",
+   "difficulty": "medium",
+   "question": "The Aksum obelisk taken in 1937 stood for decades in which city?",
+   "answer": "Rome",
+   "wrong": [
+    "Paris",
+    "London",
+    "Vienna"
+   ],
+   "explanation": "It stood in Rome until it was returned to Aksum in 2005."
+  },
+  {
+   "region": "ethiopia",
+   "topic": "history",
+   "difficulty": "medium",
+   "question": "Which church in Aksum is said to hold the Ark of the Covenant?",
+   "answer": "St Mary of Zion",
+   "wrong": [
+    "Bete Giyorgis",
+    "Debre Libanos",
+    "Holy Trinity Cathedral"
+   ],
+   "explanation": "Tradition says the Ark rests in a chapel at St Mary of Zion."
+  },
+  {
+   "region": "ethiopia",
+   "topic": "history",
+   "difficulty": "medium",
+   "question": "King Lalibela is said to have built his churches as a new what?",
+   "answer": "Jerusalem",
+   "wrong": [
+    "Rome",
+    "Alexandria",
+    "Constantinople"
+   ],
+   "explanation": "The site even has a stream named the Jordan."
+  },
+  {
+   "region": "ethiopia",
+   "topic": "history",
+   "difficulty": "medium",
+   "question": "What does 'Zemene Mesafint' mean?",
+   "answer": "Era of the Princes",
+   "wrong": [
+    "Age of the Saints",
+    "Time of the Harvest",
+    "Year of the Lion"
+   ],
+   "explanation": "It was a period when regional lords held real power and emperors were weak."
+  },
+  {
+   "region": "ethiopia",
+   "topic": "history",
+   "difficulty": "medium",
+   "question": "The first Addis Ababa to Djibouti railway was built by a company from which country?",
+   "answer": "France",
+   "wrong": [
+    "Britain",
+    "Italy",
+    "Germany"
+   ],
+   "explanation": "A French company completed the line to Addis Ababa in 1917."
+  },
+  {
+   "region": "ethiopia",
+   "topic": "history",
+   "difficulty": "medium",
+   "question": "The Debre Damo monastery in Tigray is traditionally reached how?",
+   "answer": "By climbing a rope",
+   "wrong": [
+    "By boat",
+    "By a stone bridge",
+    "Through a tunnel"
+   ],
+   "explanation": "Visitors are pulled up a cliff on a leather rope."
+  },
+  {
+   "region": "ethiopia",
+   "topic": "history",
+   "difficulty": "hard",
+   "question": "What was Emperor Tewodros II's birth name?",
+   "answer": "Kassa Hailu",
+   "wrong": [
+    "Kassa Mercha",
+    "Sahle Maryam",
+    "Lij Iyasu"
+   ],
+   "explanation": "Kassa Hailu took the throne name Tewodros when he was crowned."
+  },
+  {
+   "region": "ethiopia",
+   "topic": "history",
+   "difficulty": "hard",
+   "question": "Which general defeated an Italian force at Dogali in 1887?",
+   "answer": "Ras Alula",
+   "wrong": [
+    "Ras Makonnen",
+    "Ras Mikael",
+    "Ras Gobena"
+   ],
+   "explanation": "Ras Alula's victory at Dogali came nine years before Adwa."
+  },
+  {
+   "region": "ethiopia",
+   "topic": "history",
+   "difficulty": "hard",
+   "question": "During the Italian occupation, Haile Selassie lived in exile in which English city?",
+   "answer": "Bath",
+   "wrong": [
+    "Oxford",
+    "Liverpool",
+    "Brighton"
+   ],
+   "explanation": "He lived at Fairfield House in Bath until 1940."
+  },
+  {
+   "region": "ethiopia",
+   "topic": "history",
+   "difficulty": "hard",
+   "question": "What was the main Red Sea port of the Aksumite kingdom?",
+   "answer": "Adulis",
+   "wrong": [
+    "Zeila",
+    "Berbera",
+    "Suakin"
+   ],
+   "explanation": "Adulis linked Aksum to trade with Egypt, Arabia and India."
+  },
+  {
+   "region": "ethiopia",
+   "topic": "history",
+   "difficulty": "hard",
+   "question": "Who is remembered as the first bishop of Aksum?",
+   "answer": "Frumentius",
+   "wrong": [
+    "Yared",
+    "Tekle Haymanot",
+    "Lalibela"
+   ],
+   "explanation": "Frumentius, also called Abba Salama, brought Christianity to the court."
+  },
+  {
+   "region": "ethiopia",
+   "topic": "history",
+   "difficulty": "hard",
+   "question": "Which 15th-century emperor founded the town of Debre Berhan?",
+   "answer": "Zara Yaqob",
+   "wrong": [
+    "Amda Seyon",
+    "Susenyos",
+    "Fasilides"
+   ],
+   "explanation": "Zara Yaqob made Debre Berhan his capital."
+  },
+  {
+   "region": "ethiopia",
+   "topic": "history",
+   "difficulty": "hard",
+   "question": "Salt bars once used as money in Ethiopia were called what?",
+   "answer": "Amole",
+   "wrong": [
+    "Santim",
+    "Mahaleq",
+    "Wancha"
+   ],
+   "explanation": "Amole salt bars were traded as currency for centuries."
+  },
+  {
+   "region": "ethiopia",
+   "topic": "history",
+   "difficulty": "hard",
+   "question": "The Kagnew Battalion of Ethiopian soldiers fought in which war?",
+   "answer": "Korean War",
+   "wrong": [
+    "Vietnam War",
+    "Crimean War",
+    "Boer War"
+   ],
+   "explanation": "Ethiopia sent the Kagnew Battalion to Korea in the early 1950s."
+  },
+  {
+   "region": "ethiopia",
+   "topic": "culture",
+   "difficulty": "easy",
+   "question": "Doro wat is a stew made with which meat?",
+   "answer": "Chicken",
+   "wrong": [
+    "Goat",
+    "Fish",
+    "Beef"
+   ],
+   "explanation": "'Doro' means chicken in Amharic."
+  },
+  {
+   "region": "ethiopia",
+   "topic": "culture",
+   "difficulty": "easy",
+   "question": "What is traditionally served whole inside doro wat?",
+   "answer": "Boiled eggs",
+   "wrong": [
+    "Whole potatoes",
+    "Green chillies",
+    "Lemons"
+   ],
+   "explanation": "Hard-boiled eggs are simmered in the sauce."
+  },
+  {
+   "region": "ethiopia",
+   "topic": "culture",
+   "difficulty": "easy",
+   "question": "What is shiro mainly made from?",
+   "answer": "Ground chickpeas or peas",
+   "wrong": [
+    "Minced beef",
+    "Mashed potatoes",
+    "Ground maize"
+   ],
+   "explanation": "Shiro is a smooth stew of spiced legume flour."
+  },
+  {
+   "region": "ethiopia",
+   "topic": "culture",
+   "difficulty": "easy",
+   "question": "Tella is a traditional home-made what?",
+   "answer": "Beer",
+   "wrong": [
+    "Bread",
+    "Cheese",
+    "Sauce"
+   ],
+   "explanation": "Tella is brewed at home from grains."
+  },
+  {
+   "region": "ethiopia",
+   "topic": "culture",
+   "difficulty": "easy",
+   "question": "What is the clay pot used to brew coffee in a coffee ceremony called?",
+   "answer": "Jebena",
+   "wrong": [
+    "Mesob",
+    "Mitad",
+    "Berele"
+   ],
+   "explanation": "The jebena has a round base and a long neck."
+  },
+  {
+   "region": "ethiopia",
+   "topic": "culture",
+   "difficulty": "easy",
+   "question": "What is the small handle-less coffee cup called?",
+   "answer": "Sini",
+   "wrong": [
+    "Jebena",
+    "Wancha",
+    "Mukecha"
+   ],
+   "explanation": "Coffee is poured from the jebena into small sini cups."
+  },
+  {
+   "region": "ethiopia",
+   "topic": "culture",
+   "difficulty": "easy",
+   "question": "What is 'fendisha', often served at a coffee ceremony?",
+   "answer": "Popcorn",
+   "wrong": [
+    "Roast chicken",
+    "Fried fish",
+    "Honey cake"
+   ],
+   "explanation": "Popcorn is a favourite snack beside the coffee."
+  },
+  {
+   "region": "ethiopia",
+   "topic": "culture",
+   "difficulty": "easy",
+   "question": "Kolo is a snack made mainly of what?",
+   "answer": "Roasted barley",
+   "wrong": [
+    "Fried plantain",
+    "Dried fish",
+    "Boiled maize"
+   ],
+   "explanation": "Kolo is roasted grain, usually barley, often mixed with peanuts."
+  },
+  {
+   "region": "ethiopia",
+   "topic": "culture",
+   "difficulty": "easy",
+   "question": "What is mitmita?",
+   "answer": "A hot chilli spice powder",
+   "wrong": [
+    "A sour milk drink",
+    "A flat barley bread",
+    "A honey sweet"
+   ],
+   "explanation": "Mitmita is a fiery orange-red spice mix, often eaten with kitfo."
+  },
+  {
+   "region": "ethiopia",
+   "topic": "culture",
+   "difficulty": "easy",
+   "question": "Ayib is a mild, soft kind of what?",
+   "answer": "Cheese",
+   "wrong": [
+    "Bread",
+    "Porridge",
+    "Sausage"
+   ],
+   "explanation": "Ayib is a crumbly fresh cheese that cools spicy dishes."
+  },
+  {
+   "region": "ethiopia",
+   "topic": "culture",
+   "difficulty": "easy",
+   "question": "Genfo is a thick kind of what?",
+   "answer": "Porridge",
+   "wrong": [
+    "Pancake",
+    "Soup",
+    "Salad"
+   ],
+   "explanation": "Genfo is a stiff porridge served with spiced butter."
+  },
+  {
+   "region": "ethiopia",
+   "topic": "culture",
+   "difficulty": "easy",
+   "question": "Firfir is made from torn pieces of what?",
+   "answer": "Injera",
+   "wrong": [
+    "Banana leaf",
+    "Cabbage",
+    "Pasta"
+   ],
+   "explanation": "Leftover injera is mixed with sauce to make firfir."
+  },
+  {
+   "region": "ethiopia",
+   "topic": "culture",
+   "difficulty": "easy",
+   "question": "What is the act of feeding someone by hand as a sign of love called?",
+   "answer": "Gursha",
+   "wrong": [
+    "Mesob",
+    "Eskista",
+    "Demera"
+   ],
+   "explanation": "A gursha is a mouthful placed in another person's mouth."
+  },
+  {
+   "region": "ethiopia",
+   "topic": "culture",
+   "difficulty": "easy",
+   "question": "What is the woven basket table used for sharing a meal called?",
+   "answer": "Mesob",
+   "wrong": [
+    "Jebena",
+    "Gabi",
+    "Kebero"
+   ],
+   "explanation": "Injera is laid on the mesob and everyone eats from it."
+  },
+  {
+   "region": "ethiopia",
+   "topic": "culture",
+   "difficulty": "easy",
+   "question": "What is the round griddle used for baking injera called?",
+   "answer": "Mitad",
+   "wrong": [
+    "Sini",
+    "Mukecha",
+    "Berele"
+   ],
+   "explanation": "Injera batter is poured in a spiral onto a hot mitad."
+  },
+  {
+   "region": "ethiopia",
+   "topic": "culture",
+   "difficulty": "easy",
+   "question": "What is the traditional white cotton dress worn by women called?",
+   "answer": "Habesha kemis",
+   "wrong": [
+    "Gabi",
+    "Kaba",
+    "Shash"
+   ],
+   "explanation": "The habesha kemis is a long white dress with a woven border."
+  },
+  {
+   "region": "ethiopia",
+   "topic": "culture",
+   "difficulty": "easy",
+   "question": "Which thick cotton wrap keeps people warm on cold highland mornings?",
+   "answer": "Gabi",
+   "wrong": [
+    "Kemis",
+    "Shash",
+    "Kaba"
+   ],
+   "explanation": "The gabi is a heavy hand-woven cotton blanket."
+  },
+  {
+   "region": "ethiopia",
+   "topic": "culture",
+   "difficulty": "easy",
+   "question": "What does the greeting word 'Selam' literally mean?",
+   "answer": "Peace",
+   "wrong": [
+    "Light",
+    "Morning",
+    "Friend"
+   ],
+   "explanation": "Selam shares its root with similar words in other Semitic languages."
+  },
+  {
+   "region": "ethiopia",
+   "topic": "culture",
+   "difficulty": "easy",
+   "question": "On which date does Genna usually fall in the Gregorian calendar?",
+   "answer": "January 7",
+   "wrong": [
+    "December 25",
+    "January 19",
+    "January 1"
+   ],
+   "explanation": "Tahsas 29 matches January 7."
+  },
+  {
+   "region": "ethiopia",
+   "topic": "culture",
+   "difficulty": "easy",
+   "question": "Which song do girls sing from door to door at New Year?",
+   "answer": "Abebayehosh",
+   "wrong": [
+    "Hoya Hoye",
+    "Tizita",
+    "Ambassel"
+   ],
+   "explanation": "Girls sing 'Abebayehosh' and are given small gifts."
+  },
+  {
+   "region": "ethiopia",
+   "topic": "culture",
+   "difficulty": "easy",
+   "question": "Boys go door to door singing 'Hoya Hoye' for which holiday?",
+   "answer": "Buhe",
+   "wrong": [
+    "Fasika",
+    "Timkat",
+    "Genna"
+   ],
+   "explanation": "Buhe is celebrated in the month of Nehase."
+  },
+  {
+   "region": "ethiopia",
+   "topic": "culture",
+   "difficulty": "easy",
+   "question": "On which two days of the week do Orthodox Christians traditionally fast?",
+   "answer": "Wednesday and Friday",
+   "wrong": [
+    "Monday and Tuesday",
+    "Saturday and Sunday",
+    "Tuesday and Thursday"
+   ],
+   "explanation": "Wednesday and Friday are fasting days through most of the year."
+  },
+  {
+   "region": "ethiopia",
+   "topic": "culture",
+   "difficulty": "easy",
+   "question": "The kebero is what kind of instrument?",
+   "answer": "A drum",
+   "wrong": [
+    "A flute",
+    "A harp",
+    "A trumpet"
+   ],
+   "explanation": "The kebero is a large drum used in church and in folk music."
+  },
+  {
+   "region": "ethiopia",
+   "topic": "culture",
+   "difficulty": "easy",
+   "question": "What is an azmari?",
+   "answer": "A travelling singer-poet",
+   "wrong": [
+    "A church painter",
+    "A cloth weaver",
+    "A coffee trader"
+   ],
+   "explanation": "Azmaris sing witty verses, usually with a masinko."
+  },
+  {
+   "region": "ethiopia",
+   "topic": "culture",
+   "difficulty": "easy",
+   "question": "Which month comes straight after Meskerem?",
+   "answer": "Tikimt",
+   "wrong": [
+    "Hidar",
+    "Tir",
+    "Sene"
+   ],
+   "explanation": "Tikimt is the second month of the year."
+  },
+  {
+   "region": "ethiopia",
+   "topic": "culture",
+   "difficulty": "easy",
+   "question": "One birr is divided into 100 what?",
+   "answer": "Santim",
+   "wrong": [
+    "Amole",
+    "Shilling",
+    "Piastre"
+   ],
+   "explanation": "The name santim comes from the French 'centime'."
+  },
+  {
+   "region": "ethiopia",
+   "topic": "culture",
+   "difficulty": "easy",
+   "question": "Which animal was the symbol of Ethiopia's emperors?",
+   "answer": "Lion",
+   "wrong": [
+    "Eagle",
+    "Elephant",
+    "Leopard"
+   ],
+   "explanation": "The Lion of Judah appeared on flags, coins and stamps."
+  },
+  {
+   "region": "ethiopia",
+   "topic": "culture",
+   "difficulty": "easy",
+   "question": "What is Ethiopia's international telephone code?",
+   "answer": "+251",
+   "wrong": [
+    "+254",
+    "+249",
+    "+291"
+   ],
+   "explanation": "Calls to Ethiopia begin with +251."
+  },
+  {
+   "region": "ethiopia",
+   "topic": "culture",
+   "difficulty": "easy",
+   "question": "The small holes on the surface of injera are called its what?",
+   "answer": "Eyes",
+   "wrong": [
+    "Ears",
+    "Teeth",
+    "Stars"
+   ],
+   "explanation": "Good injera should have many evenly spread 'eyes'."
+  },
+  {
+   "region": "ethiopia",
+   "topic": "culture",
+   "difficulty": "easy",
+   "question": "Chechebsa is usually eaten at which meal?",
+   "answer": "Breakfast",
+   "wrong": [
+    "Lunch",
+    "Dinner",
+    "Wedding feast"
+   ],
+   "explanation": "Chechebsa is fried flatbread with spiced butter, a popular breakfast."
+  },
+  {
+   "region": "ethiopia",
+   "topic": "culture",
+   "difficulty": "easy",
+   "question": "Gebeta is a traditional what?",
+   "answer": "Board game",
+   "wrong": [
+    "Dance",
+    "Bread",
+    "Musical scale"
+   ],
+   "explanation": "Gebeta is a mancala-type game played with seeds or stones."
+  },
+  {
+   "region": "ethiopia",
+   "topic": "culture",
+   "difficulty": "easy",
+   "question": "'Thirteen Months of Sunshine' was a famous slogan promoting what?",
+   "answer": "Tourism in Ethiopia",
+   "wrong": [
+    "A football club",
+    "A coffee brand",
+    "A radio station"
+   ],
+   "explanation": "The slogan plays on the 13 months of the calendar."
+  },
+  {
+   "region": "ethiopia",
+   "topic": "culture",
+   "difficulty": "medium",
+   "question": "Kocho is a food made from which plant?",
+   "answer": "Enset",
+   "wrong": [
+    "Teff",
+    "Sorghum",
+    "Cassava"
+   ],
+   "explanation": "Kocho is fermented enset pulp baked into a flat bread."
+  },
+  {
+   "region": "ethiopia",
+   "topic": "culture",
+   "difficulty": "medium",
+   "question": "Tej is traditionally drunk from which round glass flask?",
+   "answer": "Berele",
+   "wrong": [
+    "Sini",
+    "Wancha",
+    "Jebena"
+   ],
+   "explanation": "The berele has a round body and a narrow neck."
+  },
+  {
+   "region": "ethiopia",
+   "topic": "culture",
+   "difficulty": "medium",
+   "question": "Leaves and stems of which plant are used to flavour tej and tella?",
+   "answer": "Gesho",
+   "wrong": [
+    "Enset",
+    "Koseret",
+    "Besobila"
+   ],
+   "explanation": "Gesho gives the drinks a bitter taste, a little like hops."
+  },
+  {
+   "region": "ethiopia",
+   "topic": "culture",
+   "difficulty": "medium",
+   "question": "The Dorze people of the southern highlands are best known for which craft?",
+   "answer": "Cotton weaving",
+   "wrong": [
+    "Iron smelting",
+    "Glass blowing",
+    "Boat building"
+   ],
+   "explanation": "Dorze weavers are famous across the country, as are their tall bamboo houses."
+  },
+  {
+   "region": "ethiopia",
+   "topic": "culture",
+   "difficulty": "medium",
+   "question": "In the fidel, each basic consonant has how many forms?",
+   "answer": "Seven",
+   "wrong": [
+    "Three",
+    "Five",
+    "Ten"
+   ],
+   "explanation": "Each letter changes shape through seven vowel orders."
+  },
+  {
+   "region": "ethiopia",
+   "topic": "culture",
+   "difficulty": "medium",
+   "question": "'Tena yistilign' literally means what?",
+   "answer": "May He give you health",
+   "wrong": [
+    "Peace be with you",
+    "Have you slept well",
+    "God is great"
+   ],
+   "explanation": "The formal greeting is a wish for good health."
+  },
+  {
+   "region": "ethiopia",
+   "topic": "culture",
+   "difficulty": "medium",
+   "question": "Amharic belongs to which language group?",
+   "answer": "Semitic",
+   "wrong": [
+    "Cushitic",
+    "Bantu",
+    "Nilotic"
+   ],
+   "explanation": "Amharic is related to Tigrinya, Arabic and Hebrew."
+  },
+  {
+   "region": "ethiopia",
+   "topic": "culture",
+   "difficulty": "medium",
+   "question": "Where is the Ge'ez language mainly used today?",
+   "answer": "In church services",
+   "wrong": [
+    "In street markets",
+    "In army commands",
+    "In sports commentary"
+   ],
+   "explanation": "Ge'ez is no longer a spoken mother tongue but remains the language of liturgy."
+  },
+  {
+   "region": "ethiopia",
+   "topic": "culture",
+   "difficulty": "medium",
+   "question": "The traditional game of Genna, played at Christmas, is most like which sport?",
+   "answer": "Field hockey",
+   "wrong": [
+    "Wrestling",
+    "Polo",
+    "Volleyball"
+   ],
+   "explanation": "Players use curved sticks to hit a wooden ball."
+  },
+  {
+   "region": "ethiopia",
+   "topic": "culture",
+   "difficulty": "medium",
+   "question": "How many strings does the begena have?",
+   "answer": "Ten",
+   "wrong": [
+    "One",
+    "Four",
+    "Six"
+   ],
+   "explanation": "The large ten-stringed begena is played for prayer and meditation."
+  },
+  {
+   "region": "ethiopia",
+   "topic": "culture",
+   "difficulty": "medium",
+   "question": "Tizita, Bati, Ambassel and Anchihoye are the four main what?",
+   "answer": "Musical scales",
+   "wrong": [
+    "Dance steps",
+    "Fasting seasons",
+    "Church ranks"
+   ],
+   "explanation": "These four qenet give Ethiopian music its special sound."
+  },
+  {
+   "region": "ethiopia",
+   "topic": "culture",
+   "difficulty": "medium",
+   "question": "'Wax and gold' is a tradition of what?",
+   "answer": "Poetry with hidden meaning",
+   "wrong": [
+    "Jewellery making",
+    "Candle making",
+    "Church painting"
+   ],
+   "explanation": "The 'wax' is the surface meaning and the 'gold' is the hidden one."
+  },
+  {
+   "region": "ethiopia",
+   "topic": "culture",
+   "difficulty": "medium",
+   "question": "Who wrote the novel 'Fikir Eske Mekabir'?",
+   "answer": "Haddis Alemayehu",
+   "wrong": [
+    "Bealu Girma",
+    "Tsegaye Gebre-Medhin",
+    "Kebede Michael"
+   ],
+   "explanation": "The title means 'Love unto the Grave'."
+  },
+  {
+   "region": "ethiopia",
+   "topic": "culture",
+   "difficulty": "medium",
+   "question": "Which playwright and poet was named Ethiopia's Poet Laureate?",
+   "answer": "Tsegaye Gebre-Medhin",
+   "wrong": [
+    "Haddis Alemayehu",
+    "Bealu Girma",
+    "Afewerk Tekle"
+   ],
+   "explanation": "Tsegaye wrote many plays and translated Shakespeare into Amharic."
+  },
+  {
+   "region": "ethiopia",
+   "topic": "culture",
+   "difficulty": "medium",
+   "question": "Who wrote the novel 'Oromay'?",
+   "answer": "Bealu Girma",
+   "wrong": [
+    "Haddis Alemayehu",
+    "Mengistu Lemma",
+    "Kebede Michael"
+   ],
+   "explanation": "Bealu Girma was a journalist and one of the best-known Amharic novelists."
+  },
+  {
+   "region": "ethiopia",
+   "topic": "culture",
+   "difficulty": "medium",
+   "question": "Which artist made the great stained-glass window in Africa Hall?",
+   "answer": "Afewerk Tekle",
+   "wrong": [
+    "Tilahun Gessesse",
+    "Bealu Girma",
+    "Mulatu Astatke"
+   ],
+   "explanation": "His window is titled 'The Total Liberation of Africa'."
+  },
+  {
+   "region": "ethiopia",
+   "topic": "culture",
+   "difficulty": "medium",
+   "question": "What does the name 'Enkutatash' mean?",
+   "answer": "Gift of jewels",
+   "wrong": [
+    "New sunshine",
+    "End of the rains",
+    "First flower"
+   ],
+   "explanation": "Tradition links the name to jewels given to the Queen of Sheba."
+  },
+  {
+   "region": "ethiopia",
+   "topic": "culture",
+   "difficulty": "hard",
+   "question": "Who wrote 'Tobiya', regarded as the first Amharic novel?",
+   "answer": "Afework Gebre Yesus",
+   "wrong": [
+    "Haddis Alemayehu",
+    "Bealu Girma",
+    "Heruy Wolde Selassie"
+   ],
+   "explanation": "It was published in 1908 under the title 'Lebb Wolled Tarik'."
+  },
+  {
+   "region": "ethiopia",
+   "topic": "culture",
+   "difficulty": "hard",
+   "question": "Which French poet lived as a trader in Harar in the 1880s?",
+   "answer": "Arthur Rimbaud",
+   "wrong": [
+    "Victor Hugo",
+    "Charles Baudelaire",
+    "Paul Verlaine"
+   ],
+   "explanation": "Rimbaud gave up poetry and traded coffee and other goods in Harar."
+  },
+  {
+   "region": "ethiopia",
+   "topic": "culture",
+   "difficulty": "hard",
+   "question": "What does the national anthem's opening, 'Wodefit Gesgeshi', mean?",
+   "answer": "March forward",
+   "wrong": [
+    "Rise and shine",
+    "Stand together",
+    "Long live"
+   ],
+   "explanation": "The anthem's title means 'March Forward, Dear Mother Ethiopia'."
+  },
+  {
+   "region": "ethiopia",
+   "topic": "culture",
+   "difficulty": "hard",
+   "question": "In 2012 Ethiopian Airlines became the first African airline to fly which aircraft?",
+   "answer": "Boeing 787 Dreamliner",
+   "wrong": [
+    "Airbus A380",
+    "Boeing 747",
+    "Concorde"
+   ],
+   "explanation": "It received its first 787 Dreamliner in August 2012."
+  },
+  {
+   "region": "ethiopia",
+   "topic": "culture",
+   "difficulty": "hard",
+   "question": "Ethiopian Airlines' first scheduled international flight, in 1946, went to which city?",
+   "answer": "Cairo",
+   "wrong": [
+    "Nairobi",
+    "Athens",
+    "Aden"
+   ],
+   "explanation": "The first service flew from Addis Ababa to Cairo via Asmara."
+  },
+  {
+   "region": "ethiopia",
+   "topic": "culture",
+   "difficulty": "hard",
+   "question": "Each year of the Ethiopian calendar is named after one of the four what?",
+   "answer": "Evangelists",
+   "wrong": [
+    "Seasons",
+    "Archangels",
+    "Rivers of Eden"
+   ],
+   "explanation": "Years cycle through Matthew, Mark, Luke and John."
+  },
+  {
+   "region": "ethiopia",
+   "topic": "sport",
+   "difficulty": "easy",
+   "question": "Who founded the Great Ethiopian Run?",
+   "answer": "Haile Gebrselassie",
+   "wrong": [
+    "Abebe Bikila",
+    "Kenenisa Bekele",
+    "Miruts Yifter"
+   ],
+   "explanation": "Haile started the race in Addis Ababa in 2001."
+  },
+  {
+   "region": "ethiopia",
+   "topic": "sport",
+   "difficulty": "easy",
+   "question": "Which small town in Arsi is famous for producing champion distance runners?",
+   "answer": "Bekoji",
+   "wrong": [
+    "Jinka",
+    "Debark",
+    "Asosa"
+   ],
+   "explanation": "Derartu Tulu, Kenenisa Bekele and the Dibaba sisters all come from Bekoji."
+  },
+  {
+   "region": "ethiopia",
+   "topic": "sport",
+   "difficulty": "easy",
+   "question": "Tirunesh, Genzebe and Ejegayehu are running sisters with which family name?",
+   "answer": "Dibaba",
+   "wrong": [
+    "Defar",
+    "Tulu",
+    "Roba"
+   ],
+   "explanation": "All three Dibaba sisters won medals at world level."
+  },
+  {
+   "region": "ethiopia",
+   "topic": "sport",
+   "difficulty": "easy",
+   "question": "St George and which other club play the Sheger derby?",
+   "answer": "Ethiopian Coffee",
+   "wrong": [
+    "Fasil Kenema",
+    "Hawassa City",
+    "Sidama Coffee"
+   ],
+   "explanation": "The Addis Ababa derby between the two is the best-known match in Ethiopian club football."
+  },
+  {
+   "region": "ethiopia",
+   "topic": "sport",
+   "difficulty": "easy",
+   "question": "Why do many distance runners train in the Ethiopian highlands?",
+   "answer": "The thin air builds stamina",
+   "wrong": [
+    "The roads are flat",
+    "The air is humid",
+    "The days are longer"
+   ],
+   "explanation": "Training at altitude helps the body carry oxygen better."
+  },
+  {
+   "region": "ethiopia",
+   "topic": "sport",
+   "difficulty": "easy",
+   "question": "Mengistu Worku is remembered as a great of which sport?",
+   "answer": "Football",
+   "wrong": [
+    "Athletics",
+    "Boxing",
+    "Cycling"
+   ],
+   "explanation": "He starred for St George and the national team in the 1960s."
+  },
+  {
+   "region": "ethiopia",
+   "topic": "sport",
+   "difficulty": "medium",
+   "question": "In Tokyo in 1964, Abebe Bikila became the first person to do what?",
+   "answer": "Win two Olympic marathons",
+   "wrong": [
+    "Run a marathon barefoot",
+    "Win three Olympic golds",
+    "Run a mile in 4 minutes"
+   ],
+   "explanation": "No one before him had won the Olympic marathon twice."
+  },
+  {
+   "region": "ethiopia",
+   "topic": "sport",
+   "difficulty": "medium",
+   "question": "Mamo Wolde won the 1968 Olympic marathon in which city?",
+   "answer": "Mexico City",
+   "wrong": [
+    "Munich",
+    "Tokyo",
+    "Montreal"
+   ],
+   "explanation": "His win gave Ethiopia three Olympic marathon titles in a row."
+  },
+  {
+   "region": "ethiopia",
+   "topic": "sport",
+   "difficulty": "medium",
+   "question": "Miruts Yifter won his two 1980 Olympic golds in which events?",
+   "answer": "5,000 and 10,000 metres",
+   "wrong": [
+    "800 and 1,500 metres",
+    "Marathon and 10,000 m",
+    "1,500 and 5,000 metres"
+   ],
+   "explanation": "He won both races in Moscow with his famous late sprint."
+  },
+  {
+   "region": "ethiopia",
+   "topic": "sport",
+   "difficulty": "medium",
+   "question": "Which runner was nicknamed the 'Baby-Faced Destroyer'?",
+   "answer": "Tirunesh Dibaba",
+   "wrong": [
+    "Meseret Defar",
+    "Derartu Tulu",
+    "Fatuma Roba"
+   ],
+   "explanation": "Tirunesh earned the name with her youthful looks and fierce finish."
+  },
+  {
+   "region": "ethiopia",
+   "topic": "sport",
+   "difficulty": "medium",
+   "question": "Meseret Defar won Olympic gold in 2004 and 2012 in which event?",
+   "answer": "5,000 metres",
+   "wrong": [
+    "Marathon",
+    "1,500 metres",
+    "800 metres"
+   ],
+   "explanation": "She won the 5,000 metres in Athens and again in London."
+  },
+  {
+   "region": "ethiopia",
+   "topic": "sport",
+   "difficulty": "medium",
+   "question": "In which town was Haile Gebrselassie born?",
+   "answer": "Asella",
+   "wrong": [
+    "Gondar",
+    "Harar",
+    "Jimma"
+   ],
+   "explanation": "Haile grew up near Asella in Arsi and ran to school each day."
+  },
+  {
+   "region": "ethiopia",
+   "topic": "sport",
+   "difficulty": "medium",
+   "question": "At which Olympics did Almaz Ayana win the 10,000 metres in world-record time?",
+   "answer": "Rio 2016",
+   "wrong": [
+    "London 2012",
+    "Beijing 2008",
+    "Athens 2004"
+   ],
+   "explanation": "She broke a world record that had stood since 1993."
+  },
+  {
+   "region": "ethiopia",
+   "topic": "sport",
+   "difficulty": "medium",
+   "question": "Haile Gebrselassie set his marathon world records in which city?",
+   "answer": "Berlin",
+   "wrong": [
+    "Boston",
+    "Paris",
+    "Tokyo"
+   ],
+   "explanation": "He broke the record in Berlin in 2007 and again in 2008."
+  },
+  {
+   "region": "ethiopia",
+   "topic": "sport",
+   "difficulty": "medium",
+   "question": "Ethiopia helped found which football body in 1957?",
+   "answer": "CAF",
+   "wrong": [
+    "FIFA",
+    "UEFA",
+    "CECAFA"
+   ],
+   "explanation": "Egypt, Ethiopia, Sudan and South Africa founded the Confederation of African Football."
+  },
+  {
+   "region": "ethiopia",
+   "topic": "sport",
+   "difficulty": "medium",
+   "question": "Abebe Bikila served in which unit?",
+   "answer": "The Imperial Bodyguard",
+   "wrong": [
+    "The Air Force",
+    "The Navy",
+    "The Harar police"
+   ],
+   "explanation": "He was a soldier in the emperor's Imperial Bodyguard."
+  },
+  {
+   "region": "ethiopia",
+   "topic": "sport",
+   "difficulty": "medium",
+   "question": "Gugs is a traditional sport played how?",
+   "answer": "On horseback",
+   "wrong": [
+    "In a river",
+    "On stilts",
+    "With a ball and net"
+   ],
+   "explanation": "In gugs, riders chase each other and throw wooden lances."
+  },
+  {
+   "region": "ethiopia",
+   "topic": "sport",
+   "difficulty": "hard",
+   "question": "Who won the men's marathon at the Sydney 2000 Olympics?",
+   "answer": "Gezahegne Abera",
+   "wrong": [
+    "Mamo Wolde",
+    "Haile Gebrselassie",
+    "Belayneh Dinsamo"
+   ],
+   "explanation": "Gezahegne Abera was only 22 when he won in Sydney."
+  },
+  {
+   "region": "ethiopia",
+   "topic": "sport",
+   "difficulty": "hard",
+   "question": "Which Ethiopian was president of CAF from 1972 to 1987?",
+   "answer": "Ydnekatchew Tessema",
+   "wrong": [
+    "Mengistu Worku",
+    "Onni Niskanen",
+    "Mamo Wolde"
+   ],
+   "explanation": "Tessema was a player, coach and a father of African football."
+  },
+  {
+   "region": "ethiopia",
+   "topic": "sport",
+   "difficulty": "hard",
+   "question": "Which team did Ethiopia beat in the final of the 1962 Africa Cup of Nations?",
+   "answer": "Egypt",
+   "wrong": [
+    "Ghana",
+    "Sudan",
+    "Tunisia"
+   ],
+   "explanation": "Ethiopia won 4-2 after extra time in Addis Ababa."
+  },
+  {
+   "region": "ethiopia",
+   "topic": "sport",
+   "difficulty": "hard",
+   "question": "Bikila's 1960 Olympic marathon finished beside which Roman monument?",
+   "answer": "Arch of Constantine",
+   "wrong": [
+    "Trevi Fountain",
+    "Pantheon",
+    "Spanish Steps"
+   ],
+   "explanation": "The race was run in the evening and ended at the arch, not in the stadium."
+  },
+  {
+   "region": "ethiopia",
+   "topic": "sport",
+   "difficulty": "hard",
+   "question": "At which Olympic Games did Ethiopia compete for the first time?",
+   "answer": "Melbourne 1956",
+   "wrong": [
+    "London 1948",
+    "Rome 1960",
+    "Helsinki 1952"
+   ],
+   "explanation": "Ethiopia first sent a team four years before Bikila's win."
+  },
+  {
+   "region": "ethiopia",
+   "topic": "nature",
+   "difficulty": "easy",
+   "question": "The walia is a wild kind of which animal?",
+   "answer": "Goat",
+   "wrong": [
+    "Monkey",
+    "Wolf",
+    "Zebra"
+   ],
+   "explanation": "The walia ibex is a mountain goat with long curved horns."
+  },
+  {
+   "region": "ethiopia",
+   "topic": "nature",
+   "difficulty": "easy",
+   "question": "The people of Harar are famous for feeding which wild animals at night?",
+   "answer": "Hyenas",
+   "wrong": [
+    "Lions",
+    "Jackals",
+    "Leopards"
+   ],
+   "explanation": "Harar's 'hyena men' feed spotted hyenas by hand outside the walls."
+  },
+  {
+   "region": "ethiopia",
+   "topic": "nature",
+   "difficulty": "easy",
+   "question": "What colour are the adey abeba flowers that bloom at New Year?",
+   "answer": "Yellow",
+   "wrong": [
+    "Red",
+    "Blue",
+    "White"
+   ],
+   "explanation": "The fields turn yellow with adey abeba in Meskerem."
+  },
+  {
+   "region": "ethiopia",
+   "topic": "nature",
+   "difficulty": "easy",
+   "question": "What is the main rainy season called?",
+   "answer": "Kiremt",
+   "wrong": [
+    "Bega",
+    "Tsedey",
+    "Belg"
+   ],
+   "explanation": "Kiremt brings heavy rain from about June to September."
+  },
+  {
+   "region": "ethiopia",
+   "topic": "nature",
+   "difficulty": "easy",
+   "question": "Yirgacheffe, Sidamo and Harar are famous names for types of what?",
+   "answer": "Coffee",
+   "wrong": [
+    "Honey",
+    "Teff",
+    "Salt"
+   ],
+   "explanation": "These growing areas give their names to well-known coffees."
+  },
+  {
+   "region": "ethiopia",
+   "topic": "nature",
+   "difficulty": "easy",
+   "question": "'Dega' describes which kind of climate zone?",
+   "answer": "Cool highlands",
+   "wrong": [
+    "Hot lowlands",
+    "Sandy desert",
+    "Swampy wetlands"
+   ],
+   "explanation": "Dega is the cool high country, good for barley and wheat."
+  },
+  {
+   "region": "ethiopia",
+   "topic": "nature",
+   "difficulty": "easy",
+   "question": "Which coffee species comes from the forests of south-west Ethiopia?",
+   "answer": "Arabica",
+   "wrong": [
+    "Robusta",
+    "Liberica",
+    "Excelsa"
+   ],
+   "explanation": "Coffea arabica still grows wild in Ethiopian forests."
+  },
+  {
+   "region": "ethiopia",
+   "topic": "nature",
+   "difficulty": "medium",
+   "question": "What does the Ethiopian wolf mainly eat?",
+   "answer": "Rodents",
+   "wrong": [
+    "Sheep",
+    "Fish",
+    "Fruit"
+   ],
+   "explanation": "It hunts mole-rats and grass rats on the high plateaus."
+  },
+  {
+   "region": "ethiopia",
+   "topic": "nature",
+   "difficulty": "medium",
+   "question": "The Ethiopian wolf's Amharic name, 'key kebero', means what?",
+   "answer": "Red jackal",
+   "wrong": [
+    "Grey dog",
+    "Mountain fox",
+    "Night hunter"
+   ],
+   "explanation": "The name comes from its reddish coat."
+  },
+  {
+   "region": "ethiopia",
+   "topic": "nature",
+   "difficulty": "medium",
+   "question": "What do geladas mainly eat?",
+   "answer": "Grass",
+   "wrong": [
+    "Insects",
+    "Fruit",
+    "Eggs"
+   ],
+   "explanation": "Geladas are the only monkeys that live almost entirely on grass."
+  },
+  {
+   "region": "ethiopia",
+   "topic": "nature",
+   "difficulty": "medium",
+   "question": "The lammergeier of the Simien Mountains is known for dropping what from a height?",
+   "answer": "Bones",
+   "wrong": [
+    "Eggs",
+    "Stones",
+    "Fish"
+   ],
+   "explanation": "This vulture drops bones onto rocks to break them and eat the marrow."
+  },
+  {
+   "region": "ethiopia",
+   "topic": "nature",
+   "difficulty": "medium",
+   "question": "Teff belongs to which plant family?",
+   "answer": "Grasses",
+   "wrong": [
+    "Legumes",
+    "Palms",
+    "Gourds"
+   ],
+   "explanation": "Teff is a fine-stemmed grass grown for its tiny seeds."
+  },
+  {
+   "region": "ethiopia",
+   "topic": "nature",
+   "difficulty": "medium",
+   "question": "Teff is naturally free of which protein found in wheat?",
+   "answer": "Gluten",
+   "wrong": [
+    "Casein",
+    "Keratin",
+    "Collagen"
+   ],
+   "explanation": "Being gluten-free has made teff popular around the world."
+  },
+  {
+   "region": "ethiopia",
+   "topic": "nature",
+   "difficulty": "medium",
+   "question": "Unlike a banana plant, which part of the enset is not eaten?",
+   "answer": "The fruit",
+   "wrong": [
+    "The stem",
+    "The root",
+    "The leaf base"
+   ],
+   "explanation": "People eat the starchy stem and root of enset, not its fruit."
+  },
+  {
+   "region": "ethiopia",
+   "topic": "nature",
+   "difficulty": "medium",
+   "question": "What is the short rainy season before Kiremt called?",
+   "answer": "Belg",
+   "wrong": [
+    "Bega",
+    "Meher",
+    "Tsedey"
+   ],
+   "explanation": "Belg rains fall in the months before the main rainy season."
+  },
+  {
+   "region": "ethiopia",
+   "topic": "nature",
+   "difficulty": "medium",
+   "question": "The eucalyptus tree, called 'bahir zaf', was brought from which country?",
+   "answer": "Australia",
+   "wrong": [
+    "India",
+    "Brazil",
+    "Italy"
+   ],
+   "explanation": "It was planted around Addis Ababa in Menelik II's time to supply firewood."
+  },
+  {
+   "region": "ethiopia",
+   "topic": "nature",
+   "difficulty": "medium",
+   "question": "The kosso tree was a traditional remedy for what?",
+   "answer": "Tapeworm",
+   "wrong": [
+    "Toothache",
+    "Snake bite",
+    "Sunburn"
+   ],
+   "explanation": "Kosso flowers were taken regularly to clear tapeworm."
+  },
+  {
+   "region": "ethiopia",
+   "topic": "nature",
+   "difficulty": "medium",
+   "question": "A 'warka' is a large kind of which tree?",
+   "answer": "Fig",
+   "wrong": [
+    "Pine",
+    "Palm",
+    "Olive"
+   ],
+   "explanation": "The wide shade of the warka fig is a traditional meeting place."
+  },
+  {
+   "region": "ethiopia",
+   "topic": "nature",
+   "difficulty": "medium",
+   "question": "Which reptiles gather in large numbers at Lake Chamo's 'Azo Gebeya'?",
+   "answer": "Crocodiles",
+   "wrong": [
+    "Tortoises",
+    "Pythons",
+    "Chameleons"
+   ],
+   "explanation": "The name means 'crocodile market'."
+  },
+  {
+   "region": "ethiopia",
+   "topic": "nature",
+   "difficulty": "medium",
+   "question": "Which pink birds gather in large flocks on Lake Abijatta?",
+   "answer": "Flamingos",
+   "wrong": [
+    "Pelicans",
+    "Ostriches",
+    "Parrots"
+   ],
+   "explanation": "The lake's salty water is rich in the food flamingos eat."
+  },
+  {
+   "region": "ethiopia",
+   "topic": "nature",
+   "difficulty": "hard",
+   "question": "The Senkelle sanctuary was set up to protect which antelope?",
+   "answer": "Swayne's hartebeest",
+   "wrong": [
+    "Mountain nyala",
+    "Beisa oryx",
+    "Greater kudu"
+   ],
+   "explanation": "Swayne's hartebeest now survives only in Ethiopia."
+  },
+  {
+   "region": "ethiopia",
+   "topic": "nature",
+   "difficulty": "hard",
+   "question": "Awash National Park is best known for which long-horned antelope?",
+   "answer": "Beisa oryx",
+   "wrong": [
+    "Mountain nyala",
+    "Walia ibex",
+    "Sable antelope"
+   ],
+   "explanation": "Herds of oryx graze the park's dry plains."
+  },
+  {
+   "region": "ethiopia",
+   "topic": "nature",
+   "difficulty": "hard",
+   "question": "Which tall plant is typical of the high moorlands of Bale and Simien?",
+   "answer": "Giant lobelia",
+   "wrong": [
+    "Baobab",
+    "Date palm",
+    "Bamboo"
+   ],
+   "explanation": "Giant lobelias can grow several metres tall above the tree line."
+  },
+  {
+   "region": "ethiopia",
+   "topic": "science",
+   "difficulty": "easy",
+   "question": "In which museum are the remains of Lucy kept?",
+   "answer": "National Museum of Ethiopia",
+   "wrong": [
+    "British Museum",
+    "Red Terror Museum",
+    "Louvre Museum"
+   ],
+   "explanation": "Her bones are kept in the National Museum in Addis Ababa."
+  },
+  {
+   "region": "ethiopia",
+   "topic": "science",
+   "difficulty": "easy",
+   "question": "Lucy's bones showed that her kind moved how?",
+   "answer": "Upright on two legs",
+   "wrong": [
+    "Swinging in trees only",
+    "On all fours",
+    "By hopping"
+   ],
+   "explanation": "Her hip and leg bones show she walked upright."
+  },
+  {
+   "region": "ethiopia",
+   "topic": "science",
+   "difficulty": "easy",
+   "question": "Why is Ethiopia often called the 'Cradle of Humankind'?",
+   "answer": "Very old human fossils",
+   "wrong": [
+    "The oldest pyramids",
+    "The first telescope",
+    "The largest desert"
+   ],
+   "explanation": "Many of the oldest fossils of human ancestors were found here."
+  },
+  {
+   "region": "ethiopia",
+   "topic": "science",
+   "difficulty": "easy",
+   "question": "How many days does each of the twelve full Ethiopian months have?",
+   "answer": "30",
+   "wrong": [
+    "28",
+    "29",
+    "31"
+   ],
+   "explanation": "Twelve months of 30 days are followed by the short month of Pagume."
+  },
+  {
+   "region": "ethiopia",
+   "topic": "science",
+   "difficulty": "easy",
+   "question": "About how many years is the Ethiopian calendar behind the Gregorian one?",
+   "answer": "Seven to eight",
+   "wrong": [
+    "One to two",
+    "Three to four",
+    "Twelve to thirteen"
+   ],
+   "explanation": "The gap is seven years for part of the year and eight for the rest."
+  },
+  {
+   "region": "ethiopia",
+   "topic": "science",
+   "difficulty": "easy",
+   "question": "Which natural stimulant in buna helps keep you awake?",
+   "answer": "Caffeine",
+   "wrong": [
+    "Nicotine",
+    "Glucose",
+    "Iron"
+   ],
+   "explanation": "Caffeine is found in coffee beans and tea leaves."
+  },
+  {
+   "region": "ethiopia",
+   "topic": "science",
+   "difficulty": "easy",
+   "question": "Injera batter turns sour and bubbly through which process?",
+   "answer": "Fermentation",
+   "wrong": [
+    "Evaporation",
+    "Freezing",
+    "Distillation"
+   ],
+   "explanation": "Yeasts and bacteria ferment the batter over a few days."
+  },
+  {
+   "region": "ethiopia",
+   "topic": "science",
+   "difficulty": "easy",
+   "question": "Is Ethiopia north or south of the Equator?",
+   "answer": "Entirely north",
+   "wrong": [
+    "Entirely south",
+    "Half and half",
+    "Mostly south"
+   ],
+   "explanation": "The whole country lies a few degrees north of the Equator."
+  },
+  {
+   "region": "ethiopia",
+   "topic": "science",
+   "difficulty": "easy",
+   "question": "How often does Pagume have six days instead of five?",
+   "answer": "Every four years",
+   "wrong": [
+    "Every year",
+    "Every two years",
+    "Every ten years"
+   ],
+   "explanation": "The extra day makes a leap year, as in the Gregorian calendar."
+  },
+  {
+   "region": "ethiopia",
+   "topic": "science",
+   "difficulty": "medium",
+   "question": "About how old is the fossil Lucy?",
+   "answer": "3.2 million years",
+   "wrong": [
+    "32,000 years",
+    "320,000 years",
+    "320 million years"
+   ],
+   "explanation": "Lucy lived about 3.2 million years ago."
+  },
+  {
+   "region": "ethiopia",
+   "topic": "science",
+   "difficulty": "medium",
+   "question": "Lucy was named after a song by which band?",
+   "answer": "The Beatles",
+   "wrong": [
+    "The Rolling Stones",
+    "Queen",
+    "ABBA"
+   ],
+   "explanation": "The team was playing 'Lucy in the Sky with Diamonds' at camp."
+  },
+  {
+   "region": "ethiopia",
+   "topic": "science",
+   "difficulty": "medium",
+   "question": "About how much of Lucy's skeleton was found?",
+   "answer": "About 40%",
+   "wrong": [
+    "About 5%",
+    "About 75%",
+    "Nearly 100%"
+   ],
+   "explanation": "So complete a skeleton of that age was a remarkable find."
+  },
+  {
+   "region": "ethiopia",
+   "topic": "science",
+   "difficulty": "medium",
+   "question": "Ethiopia marked the start of its year 2000 in which Gregorian year?",
+   "answer": "2007",
+   "wrong": [
+    "2000",
+    "1993",
+    "2010"
+   ],
+   "explanation": "The Ethiopian Millennium was celebrated in September 2007."
+  },
+  {
+   "region": "ethiopia",
+   "topic": "science",
+   "difficulty": "medium",
+   "question": "The Great Rift Valley was formed by what?",
+   "answer": "Tectonic plates separating",
+   "wrong": [
+    "A giant meteor strike",
+    "Ancient river erosion",
+    "Melting glaciers"
+   ],
+   "explanation": "The land sinks as the Earth's crust slowly splits."
+  },
+  {
+   "region": "ethiopia",
+   "topic": "science",
+   "difficulty": "medium",
+   "question": "Ethiopia's standard time is how far ahead of GMT (UTC)?",
+   "answer": "3 hours",
+   "wrong": [
+    "1 hour",
+    "2 hours",
+    "5 hours"
+   ],
+   "explanation": "Ethiopia uses East Africa Time, UTC+3, all year."
+  },
+  {
+   "region": "ethiopia",
+   "topic": "science",
+   "difficulty": "medium",
+   "question": "Compared with sea level, water in high Addis Ababa boils at what temperature?",
+   "answer": "A lower temperature",
+   "wrong": [
+    "A higher temperature",
+    "Exactly the same",
+    "Twice as high"
+   ],
+   "explanation": "Lower air pressure at altitude lowers the boiling point."
+  },
+  {
+   "region": "ethiopia",
+   "topic": "science",
+   "difficulty": "medium",
+   "question": "Ashegoda and Adama are sites of which kind of power station?",
+   "answer": "Wind farms",
+   "wrong": [
+    "Nuclear plants",
+    "Coal plants",
+    "Tidal plants"
+   ],
+   "explanation": "Large wind turbines generate electricity at both sites."
+  },
+  {
+   "region": "ethiopia",
+   "topic": "science",
+   "difficulty": "medium",
+   "question": "Endod berries were traditionally used as what?",
+   "answer": "Soap",
+   "wrong": [
+    "Ink",
+    "Glue",
+    "Candle wax"
+   ],
+   "explanation": "Crushed endod berries make a lather for washing clothes."
+  },
+  {
+   "region": "ethiopia",
+   "topic": "science",
+   "difficulty": "hard",
+   "question": "To which species does Lucy belong?",
+   "answer": "Australopithecus afarensis",
+   "wrong": [
+    "Homo erectus",
+    "Homo habilis",
+    "Ardipithecus ramidus"
+   ],
+   "explanation": "The species name refers to the Afar region."
+  },
+  {
+   "region": "ethiopia",
+   "topic": "science",
+   "difficulty": "hard",
+   "question": "Which American scientist led the team that found Lucy?",
+   "answer": "Donald Johanson",
+   "wrong": [
+    "Louis Leakey",
+    "Tim White",
+    "Carl Sagan"
+   ],
+   "explanation": "Johanson found the first bones with his student Tom Gray."
+  },
+  {
+   "region": "ethiopia",
+   "topic": "science",
+   "difficulty": "hard",
+   "question": "The fossil child 'Selam' was found by which Ethiopian scientist?",
+   "answer": "Zeresenay Alemseged",
+   "wrong": [
+    "Aklilu Lemma",
+    "Gebisa Ejeta",
+    "Kitaw Ejigu"
+   ],
+   "explanation": "He found the child's skeleton at Dikika in the Afar region."
+  },
+  {
+   "region": "ethiopia",
+   "topic": "science",
+   "difficulty": "hard",
+   "question": "'Ardi', a fossil even older than Lucy, was found in which region?",
+   "answer": "Afar",
+   "wrong": [
+    "Tigray",
+    "Gambela",
+    "Sidama"
+   ],
+   "explanation": "Ardi is about 4.4 million years old and comes from the Middle Awash."
+  },
+  {
+   "region": "ethiopia",
+   "topic": "science",
+   "difficulty": "hard",
+   "question": "Aklilu Lemma showed that endod berries can help fight which disease?",
+   "answer": "Bilharzia",
+   "wrong": [
+    "Malaria",
+    "Measles",
+    "Cholera"
+   ],
+   "explanation": "Endod kills the water snails that spread bilharzia."
+  },
+  {
+   "region": "ethiopia",
+   "topic": "science",
+   "difficulty": "hard",
+   "question": "Gebisa Ejeta won the 2009 World Food Prize for his work on which crop?",
+   "answer": "Sorghum",
+   "wrong": [
+    "Teff",
+    "Coffee",
+    "Maize"
+   ],
+   "explanation": "He bred sorghum that resists drought and the striga weed."
+  },
+  {
+   "region": "ethiopia",
+   "topic": "science",
+   "difficulty": "hard",
+   "question": "Ethiopia's first satellite, ETRSS-1, was launched in which year?",
+   "answer": "2019",
+   "wrong": [
+    "1999",
+    "2009",
+    "2015"
+   ],
+   "explanation": "The Earth-observation satellite went into orbit in December 2019."
+  },
+  {
+   "region": "ethiopia",
+   "topic": "science",
+   "difficulty": "hard",
+   "question": "How many tectonic plates are pulling apart in the Afar region?",
+   "answer": "Three",
+   "wrong": [
+    "Two",
+    "Five",
+    "Seven"
+   ],
+   "explanation": "The Nubian, Somali and Arabian plates meet at the Afar Triple Junction."
+  },
+  {
+   "region": "ethiopia",
+   "topic": "science",
+   "difficulty": "hard",
+   "question": "Traditional Ge'ez numerals have no symbol for which number?",
+   "answer": "Zero",
+   "wrong": [
+    "One",
+    "Ten",
+    "One hundred"
+   ],
+   "explanation": "The Ge'ez system has signs for 1 to 10, the tens, 100 and 10,000, but no zero."
+  },
+  {
+   "region": "ethiopia",
+   "topic": "science",
+   "difficulty": "hard",
+   "question": "The Ethiopian calendar is closely based on which older calendar?",
+   "answer": "The Coptic calendar",
+   "wrong": [
+    "The Mayan calendar",
+    "The Chinese calendar",
+    "The Islamic calendar"
+   ],
+   "explanation": "Both come from the old Egyptian year of 12 months of 30 days plus extra days."
+  }
+ ]
+}

@@ -7,68 +7,17 @@ use Illuminate\Support\Facades\Log;
 
 class HangmanService
 {
-    // Dictionary of words organized by length for better scoring
-    private array $dictionary = [
-        // 4 letter words
-        'ABLE', 'ACID', 'AGED', 'ALSO', 'AREA', 'ARMY', 'AWAY', 'BABY', 'BACK', 'BALL',
-        'BAND', 'BANK', 'BASE', 'BEAT', 'BEEN', 'BELL', 'BEST', 'BILL', 'BIRD', 'BLOW',
-        'BLUE', 'BOAT', 'BODY', 'BONE', 'BOOK', 'BORN', 'BOTH', 'BOWL', 'BULK', 'BURN',
-        'BUSH', 'BUSY', 'CALL', 'CALM', 'CAME', 'CAMP', 'CARD', 'CARE', 'CASE', 'CASH',
-        'CAST', 'CELL', 'CHAT', 'CHIP', 'CITY', 'CLUB', 'COAL', 'COAT', 'CODE', 'COLD',
-        'COME', 'COOK', 'COOL', 'COPE', 'COPY', 'CORN', 'COST', 'CREW', 'CROP', 'DARK',
-        'DATA', 'DATE', 'DAWN', 'DAYS', 'DEAD', 'DEAL', 'DEAR', 'DEBT', 'DEEP', 'DENY',
-        'DESK', 'DIAL', 'DIET', 'DISK', 'DONE', 'DOOR', 'DOSE', 'DOWN', 'DRAW', 'DREW',
-        'DROP', 'DRUG', 'DUAL', 'DUTY', 'EACH', 'EARN', 'EASE', 'EAST', 'EASY', 'EDGE',
-        'ELSE', 'EVEN', 'EVER', 'EVIL', 'EXIT', 'FACE', 'FACT', 'FAIL', 'FAIR', 'FALL',
-        
-        // 5 letter words
-        'APPLE', 'ABOUT', 'ABOVE', 'ABUSE', 'ACTOR', 'ACUTE', 'ADMIT', 'ADOPT', 'ADULT', 'AFTER',
-        'AGAIN', 'AGENT', 'AGREE', 'AHEAD', 'ALARM', 'ALBUM', 'ALERT', 'ALIKE', 'ALIVE', 'ALLOW',
-        'ALONE', 'ALONG', 'ALTER', 'AMONG', 'ANGER', 'ANGLE', 'ANGRY', 'APART', 'APPLY', 'ARENA',
-        'ARGUE', 'ARISE', 'ARRAY', 'ARROW', 'ASIDE', 'ASSET', 'AVOID', 'AWAKE', 'AWARD', 'AWARE',
-        'BADLY', 'BAKER', 'BASES', 'BASIC', 'BEACH', 'BEGAN', 'BEGIN', 'BEING', 'BELOW', 'BENCH',
-        'BIRTH', 'BLACK', 'BLAME', 'BLANK', 'BLIND', 'BLOCK', 'BLOOD', 'BOARD', 'BOAST', 'BOOST',
-        'BOOTH', 'BOUND', 'BRAIN', 'BRAND', 'BRASS', 'BRAVE', 'BREAD', 'BREAK', 'BREED', 'BRIEF',
-        'BRING', 'BROAD', 'BROKE', 'BROWN', 'BUILD', 'BUILT', 'BUYER', 'CABLE', 'CARRY', 'CATCH',
-        'CAUSE', 'CHAIN', 'CHAIR', 'CHAOS', 'CHARM', 'CHART', 'CHASE', 'CHEAP', 'CHECK', 'CHEST',
-        'CHIEF', 'CHILD', 'CHINA', 'CHOSE', 'CIVIL', 'CLAIM', 'CLASS', 'CLEAN', 'CLEAR', 'CLICK',
-        
-        // 6 letter words
-        'ACCEPT', 'ACCESS', 'ACCORD', 'ACROSS', 'ACTION', 'ACTIVE', 'ACTUAL', 'ADVICE', 'ADVISE', 'AFFECT',
-        'AFFORD', 'AFRAID', 'AFRICA', 'AGENCY', 'AGENDA', 'ALMOST', 'ALWAYS', 'AMOUNT', 'ANIMAL', 'ANNUAL',
-        'ANSWER', 'ANYONE', 'ANYWAY', 'APPEAL', 'APPEAR', 'AROUND', 'ARRIVE', 'ARTIST', 'ASPECT', 'ASSESS',
-        'ASSIST', 'ASSUME', 'ATTACH', 'ATTACK', 'ATTEND', 'AUGUST', 'AUTHOR', 'AUTUMN', 'AVENUE', 'BACKED',
-        'BACKUP', 'BARELY', 'BATTLE', 'BEAUTY', 'BECOME', 'BEFORE', 'BEHALF', 'BEHAVE', 'BEHIND', 'BELIEF',
-        'BELONG', 'BERLIN', 'BETTER', 'BEYOND', 'BINARY', 'BORDER', 'BOTTLE', 'BOTTOM', 'BOUGHT', 'BRANCH',
-        'BREATH', 'BRIDGE', 'BRIGHT', 'BRINGS', 'BRITAIN', 'BROKEN', 'BUDGET', 'BUNDLE', 'BURDEN', 'BUREAU',
-        'BUTTON', 'BUYERS', 'CAMERA', 'CANCER', 'CANNOT', 'CANVAS', 'CAREER', 'CASTLE', 'CASUAL', 'CAUGHT',
-        'CENTRE', 'CHANGE', 'CHARGE', 'CHOICE', 'CHOOSE', 'CHOSEN', 'CHURCH', 'CIRCLE', 'CLIENT', 'CLOSED',
-        'CLOSER', 'COFFEE', 'COLUMN', 'COMBAT', 'COMING', 'COMMIT', 'COMMON', 'COMMUNITY', 'COMPANY', 'COMPARE',
-        
-        // 7 letter words
-        'ABILITY', 'ABSENCE', 'ACADEMY', 'ACCOUNT', 'ACCUSED', 'ACHIEVE', 'ACQUIRE', 'ADDRESS', 'ADVANCE', 'ADVISER',
-        'AGAINST', 'AIRLINE', 'AIRPORT', 'ALGEBRA', 'ALREADY', 'AMAZING', 'AMONGST', 'ANALYSE', 'ANCIENT', 'ANOTHER',
-        'ANXIETY', 'ANXIOUS', 'ANYWHERE', 'APPLIED', 'ARRANGE', 'ARTICLE', 'ASSAULT', 'ATTEMPT', 'ATTRACT', 'AUCTION',
-        'AVERAGE', 'BACKING', 'BALANCE', 'BANKING', 'BATTERY', 'BEARING', 'BEATING', 'BECAUSE', 'BEDROOM', 'BENEFIT',
-        'BETWEEN', 'BICYCLE', 'BIGGEST', 'BIOLOGY', 'BROTHER', 'BROUGHT', 'BURNING', 'CABINET', 'CALLING', 'CAPABLE',
-        'CAPITAL', 'CAPTAIN', 'CAPTURE', 'CAREFUL', 'CARRIER', 'CASTING', 'CATALOG', 'CEILING', 'CENTRAL', 'CENTURY',
-        'CERTAIN', 'CHAMBER', 'CHANNEL', 'CHAPTER', 'CHARITY', 'CHEMICAL', 'CHICKEN', 'CIRCUIT', 'CITIZEN', 'CLASSIC',
-        'CLIMATE', 'CLOSING', 'CLOTHES', 'COATING', 'COLLEGE', 'COMBINE', 'COMFORT', 'COMMAND', 'COMMENT', 'COMPACT',
-        'COMPANY', 'COMPARE', 'COMPETE', 'COMPLEX', 'CONCEPT', 'CONCERN', 'CONCERT', 'CONDUCT', 'CONFIRM', 'CONNECT',
-        'CONSENT', 'CONSIST', 'CONTACT', 'CONTAIN', 'CONTENT', 'CONTEST', 'CONTEXT', 'CONTROL', 'CONVERT', 'COOKING',
-        
-        // 8 letter words
-        'ABSOLUTE', 'ABSTRACT', 'ACADEMIC', 'ACCEPTED', 'ACCIDENT', 'ACCURATE', 'ACHIEVED', 'ACQUIRED', 'ACTIVITY', 'ACTUALLY',
-        'ADDITION', 'ADEQUATE', 'ADJACENT', 'ADJUSTED', 'ADVANCED', 'ADVISORY', 'ADVOCATE', 'AFFECTED', 'AIRCRAFT', 'ALLIANCE',
-        'ALTHOUGH', 'ANALYSIS', 'ANNOUNCE', 'ANNUALLY', 'ANYTHING', 'ANYWHERE', 'APPARENT', 'APPROACH', 'APPROVAL', 'ARGUMENT',
-        'ARRANGED', 'ARTICLE', 'ASSEMBLY', 'ATTACHED', 'ATTORNEY', 'AUDIENCE', 'AUTHORITY', 'AVAILABLE', 'AVIATION', 'AWARENESS',
-        'BACHELOR', 'BALANCED', 'BATHROOM', 'BEAUTIFUL', 'BEHAVIOR', 'BIRTHDAY', 'BOUNDARY', 'BUILDING', 'BUSINESS', 'CALENDAR',
-        'CAMPAIGN', 'CAPACITY', 'CAPTURED', 'CATEGORY', 'CHAIRMAN', 'CHAMPION', 'CHARACTER', 'CHEMICAL', 'CHILDREN', 'CHOCOLATE',
-        'CIRCUIT', 'CITIZENS', 'CLEANING', 'CLINICAL', 'CLOTHING', 'COACHING', 'COCKTAIL', 'COLLAPSE', 'COLONIAL', 'COLUMN',
-        'COMBINED', 'COMMENCE', 'COMMERCE', 'COMMISSION', 'COMMITTEE', 'COMMONLY', 'COMMUNICATE', 'COMMUNITY', 'COMPLETE', 'COMPUTER',
-        'CONCERNED', 'CONCRETE', 'CONFLICT', 'CONFUSED', 'CONGRESS', 'CONSIDER', 'CONSTANT', 'CONSTRUCT', 'CONSUMER', 'CONTACT',
-        'CONTINUE', 'CONTRACT', 'CONTRARY', 'CONTRAST', 'CONVINCE', 'COOKBOOK', 'CORRIDOR', 'COVERAGE', 'CREATIVE', 'CRIMINAL'
-    ];
+    /** @var string[]|null */
+    private ?array $pool = null;
+
+    /**
+     * Every word Hangman can pick: the shared list of everyday words, four to
+     * ten letters. Sorted, so the same seed always maps to the same word.
+     */
+    private function wordPool(): array
+    {
+        return $this->pool ??= array_map('strtoupper', WordBank::common(4, 10));
+    }
 
     /**
      * Generate a word for the game based on the seed
@@ -76,7 +25,7 @@ class HangmanService
     public function generateWord(string $seed, int $minLength = 4, int $maxLength = 12): string
     {
         // Filter words by length
-        $filteredWords = array_filter($this->dictionary, function($word) use ($minLength, $maxLength) {
+        $filteredWords = array_filter($this->wordPool(), function($word) use ($minLength, $maxLength) {
             $length = strlen($word);
             return $length >= $minLength && $length <= $maxLength;
         });
@@ -203,7 +152,9 @@ class HangmanService
             6 => 2.0,   // 6 letter words - 100% bonus
             7 => 2.8,   // 7 letter words - 180% bonus
             8 => 4.0,   // 8 letter words - 300% bonus
-            default => 1.0
+            // Longer words are harder still; they used to fall through to 1.0
+            // and score less than a 5-letter word.
+            default => $wordLength > 8 ? 4.5 : 1.0
         };
 
         // Apply length multiplier to base score

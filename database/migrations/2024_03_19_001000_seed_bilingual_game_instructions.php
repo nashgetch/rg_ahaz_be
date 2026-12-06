@@ -2,6 +2,7 @@
 
 use Illuminate\Database\Migrations\Migration;
 use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Facades\Schema;
 
 class SeedBilingualGameInstructions extends Migration
 {
@@ -10,6 +11,12 @@ class SeedBilingualGameInstructions extends Migration
      */
     public function up(): void
     {
+        // Dated before `games` exists: on a fresh database there are no rows
+        // yet. GameInstructionsSeeder applies the same texts after seeding.
+        if (!Schema::hasTable('games') || !Schema::hasColumn('games', 'instructions')) {
+            return;
+        }
+
         $gameInstructions = [
             'mines' => [
                 'en' => 'Click tiles to reveal them. Each safe tile increases your multiplier. Cash out anytime to secure winnings, but hit a bomb and lose everything! Use the flag power-up (0.5 tokens) to reveal one guaranteed safe tile.',
@@ -69,6 +76,10 @@ class SeedBilingualGameInstructions extends Migration
      */
     public function down(): void
     {
+        if (!Schema::hasTable('games') || !Schema::hasColumn('games', 'instructions')) {
+            return;
+        }
+
         DB::table('games')->update(['instructions' => null]);
     }
 } 

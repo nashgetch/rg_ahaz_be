@@ -1,0 +1,3398 @@
+{
+ "_about": "Hand-written questions. 'answer' is the correct option; the importer shuffles the four options. Region is ethiopia, africa or world.",
+ "questions": [
+  {
+   "region": "ethiopia",
+   "topic": "geography",
+   "difficulty": "easy",
+   "question": "What does the name 'Addis Ababa' mean?",
+   "answer": "New Flower",
+   "wrong": [
+    "Holy City",
+    "Mountain Home",
+    "Golden Land"
+   ],
+   "explanation": "Addis Ababa means 'New Flower' in Amharic."
+  },
+  {
+   "region": "ethiopia",
+   "topic": "geography",
+   "difficulty": "easy",
+   "question": "What is the highest mountain in Ethiopia?",
+   "answer": "Ras Dashen",
+   "wrong": [
+    "Tullu Dimtu",
+    "Mount Entoto",
+    "Mount Zuqualla"
+   ],
+   "explanation": "Ras Dashen in the Simien Mountains rises to about 4,550 metres."
+  },
+  {
+   "region": "ethiopia",
+   "topic": "geography",
+   "difficulty": "easy",
+   "question": "Which is the largest lake in Ethiopia?",
+   "answer": "Lake Tana",
+   "wrong": [
+    "Lake Abaya",
+    "Lake Ziway",
+    "Lake Hawassa"
+   ],
+   "explanation": "Lake Tana in Amhara is the country's largest lake and the source of the Blue Nile."
+  },
+  {
+   "region": "ethiopia",
+   "topic": "geography",
+   "difficulty": "easy",
+   "question": "Which river begins at Lake Tana?",
+   "answer": "Blue Nile (Abay)",
+   "wrong": [
+    "Awash",
+    "Omo",
+    "Tekeze"
+   ],
+   "explanation": "The Blue Nile, known in Ethiopia as the Abay, flows out of Lake Tana."
+  },
+  {
+   "region": "ethiopia",
+   "topic": "geography",
+   "difficulty": "medium",
+   "question": "What is the local name of the Blue Nile Falls, meaning 'smoking water'?",
+   "answer": "Tis Issat",
+   "wrong": [
+    "Sof Omar",
+    "Dallol",
+    "Erta Ale"
+   ],
+   "explanation": "The falls are called Tis Issat or Tis Abay."
+  },
+  {
+   "region": "ethiopia",
+   "topic": "geography",
+   "difficulty": "medium",
+   "question": "In which region is the Danakil Depression, one of the lowest and hottest places on Earth?",
+   "answer": "Afar",
+   "wrong": [
+    "Somali",
+    "Gambela",
+    "Tigray"
+   ],
+   "explanation": null
+  },
+  {
+   "region": "ethiopia",
+   "topic": "geography",
+   "difficulty": "medium",
+   "question": "Erta Ale, famous for its lava lake, is what kind of landform?",
+   "answer": "A volcano",
+   "wrong": [
+    "A salt lake",
+    "A canyon",
+    "A waterfall"
+   ],
+   "explanation": "Erta Ale is an active shield volcano in the Afar region."
+  },
+  {
+   "region": "ethiopia",
+   "topic": "geography",
+   "difficulty": "medium",
+   "question": "Which is the second-highest mountain in Ethiopia?",
+   "answer": "Tullu Dimtu",
+   "wrong": [
+    "Ras Dashen",
+    "Mount Guna",
+    "Mount Abuna Yosef"
+   ],
+   "explanation": "Tullu Dimtu in the Bale Mountains is about 4,377 metres high."
+  },
+  {
+   "region": "ethiopia",
+   "topic": "geography",
+   "difficulty": "easy",
+   "question": "How many countries share a land border with Ethiopia?",
+   "answer": "Six",
+   "wrong": [
+    "Four",
+    "Five",
+    "Eight"
+   ],
+   "explanation": "Eritrea, Djibouti, Somalia, Kenya, South Sudan and Sudan."
+  },
+  {
+   "region": "ethiopia",
+   "topic": "geography",
+   "difficulty": "easy",
+   "question": "Which of these countries does NOT border Ethiopia?",
+   "answer": "Uganda",
+   "wrong": [
+    "Kenya",
+    "Sudan",
+    "Djibouti"
+   ],
+   "explanation": null
+  },
+  {
+   "region": "ethiopia",
+   "topic": "geography",
+   "difficulty": "medium",
+   "question": "Since which country's independence in 1993 has Ethiopia been landlocked?",
+   "answer": "Eritrea",
+   "wrong": [
+    "Djibouti",
+    "Somalia",
+    "South Sudan"
+   ],
+   "explanation": null
+  },
+  {
+   "region": "ethiopia",
+   "topic": "geography",
+   "difficulty": "easy",
+   "question": "Through which neighbouring country's port does most of Ethiopia's sea trade pass?",
+   "answer": "Djibouti",
+   "wrong": [
+    "Kenya",
+    "Sudan",
+    "Somalia"
+   ],
+   "explanation": null
+  },
+  {
+   "region": "ethiopia",
+   "topic": "geography",
+   "difficulty": "medium",
+   "question": "The Awash River never reaches the sea. Where does it end?",
+   "answer": "Lake Abbe",
+   "wrong": [
+    "Lake Tana",
+    "Lake Turkana",
+    "The Red Sea"
+   ],
+   "explanation": "The Awash drains into Lake Abbe on the border with Djibouti."
+  },
+  {
+   "region": "ethiopia",
+   "topic": "geography",
+   "difficulty": "medium",
+   "question": "Which river flows south from Ethiopia into Lake Turkana?",
+   "answer": "Omo",
+   "wrong": [
+    "Awash",
+    "Baro",
+    "Tekeze"
+   ],
+   "explanation": null
+  },
+  {
+   "region": "ethiopia",
+   "topic": "geography",
+   "difficulty": "medium",
+   "question": "Which is the largest of Ethiopia's Rift Valley lakes?",
+   "answer": "Lake Abaya",
+   "wrong": [
+    "Lake Langano",
+    "Lake Shala",
+    "Lake Ziway"
+   ],
+   "explanation": null
+  },
+  {
+   "region": "ethiopia",
+   "topic": "geography",
+   "difficulty": "hard",
+   "question": "Which Rift Valley lake is the deepest in Ethiopia?",
+   "answer": "Lake Shala",
+   "wrong": [
+    "Lake Ziway",
+    "Lake Hawassa",
+    "Lake Chamo"
+   ],
+   "explanation": null
+  },
+  {
+   "region": "ethiopia",
+   "topic": "geography",
+   "difficulty": "easy",
+   "question": "Which city sits on the southern shore of Lake Tana?",
+   "answer": "Bahir Dar",
+   "wrong": [
+    "Gondar",
+    "Dessie",
+    "Debre Markos"
+   ],
+   "explanation": null
+  },
+  {
+   "region": "ethiopia",
+   "topic": "geography",
+   "difficulty": "medium",
+   "question": "The name of which southern city means 'forty springs'?",
+   "answer": "Arba Minch",
+   "wrong": [
+    "Hawassa",
+    "Jinka",
+    "Sodo"
+   ],
+   "explanation": null
+  },
+  {
+   "region": "ethiopia",
+   "topic": "geography",
+   "difficulty": "easy",
+   "question": "Which mountain range overlooks Addis Ababa from the north?",
+   "answer": "Entoto",
+   "wrong": [
+    "Simien",
+    "Bale",
+    "Ahmar"
+   ],
+   "explanation": null
+  },
+  {
+   "region": "ethiopia",
+   "topic": "geography",
+   "difficulty": "medium",
+   "question": "On which river is the Grand Ethiopian Renaissance Dam built?",
+   "answer": "Blue Nile (Abay)",
+   "wrong": [
+    "Omo",
+    "Awash",
+    "Tekeze"
+   ],
+   "explanation": null
+  },
+  {
+   "region": "ethiopia",
+   "topic": "geography",
+   "difficulty": "hard",
+   "question": "In which region is the Grand Ethiopian Renaissance Dam located?",
+   "answer": "Benishangul-Gumuz",
+   "wrong": [
+    "Amhara",
+    "Gambela",
+    "Oromia"
+   ],
+   "explanation": null
+  },
+  {
+   "region": "ethiopia",
+   "topic": "geography",
+   "difficulty": "hard",
+   "question": "The Gibe III hydroelectric dam stands on which river?",
+   "answer": "Omo",
+   "wrong": [
+    "Awash",
+    "Baro",
+    "Genale"
+   ],
+   "explanation": null
+  },
+  {
+   "region": "ethiopia",
+   "topic": "geography",
+   "difficulty": "medium",
+   "question": "What is the capital of the Amhara region?",
+   "answer": "Bahir Dar",
+   "wrong": [
+    "Gondar",
+    "Dessie",
+    "Lalibela"
+   ],
+   "explanation": null
+  },
+  {
+   "region": "ethiopia",
+   "topic": "geography",
+   "difficulty": "medium",
+   "question": "What is the capital of the Tigray region?",
+   "answer": "Mekelle",
+   "wrong": [
+    "Aksum",
+    "Adwa",
+    "Adigrat"
+   ],
+   "explanation": null
+  },
+  {
+   "region": "ethiopia",
+   "topic": "geography",
+   "difficulty": "hard",
+   "question": "What is the capital of the Afar region?",
+   "answer": "Semera",
+   "wrong": [
+    "Asaita",
+    "Awash",
+    "Logiya"
+   ],
+   "explanation": null
+  },
+  {
+   "region": "ethiopia",
+   "topic": "geography",
+   "difficulty": "medium",
+   "question": "What is the capital of the Somali region?",
+   "answer": "Jigjiga",
+   "wrong": [
+    "Gode",
+    "Harar",
+    "Dire Dawa"
+   ],
+   "explanation": null
+  },
+  {
+   "region": "ethiopia",
+   "topic": "geography",
+   "difficulty": "medium",
+   "question": "What is the capital of the Sidama region?",
+   "answer": "Hawassa",
+   "wrong": [
+    "Arba Minch",
+    "Dilla",
+    "Shashamane"
+   ],
+   "explanation": null
+  },
+  {
+   "region": "ethiopia",
+   "topic": "geography",
+   "difficulty": "hard",
+   "question": "What is the capital of the Benishangul-Gumuz region?",
+   "answer": "Asosa",
+   "wrong": [
+    "Gambela",
+    "Nekemte",
+    "Metekel"
+   ],
+   "explanation": null
+  },
+  {
+   "region": "ethiopia",
+   "topic": "geography",
+   "difficulty": "medium",
+   "question": "Which of these is a chartered city rather than a region?",
+   "answer": "Dire Dawa",
+   "wrong": [
+    "Harari",
+    "Gambela",
+    "Sidama"
+   ],
+   "explanation": "Addis Ababa and Dire Dawa are Ethiopia's two chartered cities."
+  },
+  {
+   "region": "ethiopia",
+   "topic": "geography",
+   "difficulty": "easy",
+   "question": "What is the name of Addis Ababa's international airport?",
+   "answer": "Bole",
+   "wrong": [
+    "Entoto",
+    "Lideta",
+    "Arat Kilo"
+   ],
+   "explanation": null
+  },
+  {
+   "region": "ethiopia",
+   "topic": "nature",
+   "difficulty": "easy",
+   "question": "Which animal, found only in Ethiopia, lives in the Simien Mountains and is nicknamed the 'bleeding-heart monkey'?",
+   "answer": "Gelada",
+   "wrong": [
+    "Colobus monkey",
+    "Hamadryas baboon",
+    "Vervet monkey"
+   ],
+   "explanation": null
+  },
+  {
+   "region": "ethiopia",
+   "topic": "nature",
+   "difficulty": "medium",
+   "question": "The walia ibex is found only in which mountains?",
+   "answer": "Simien Mountains",
+   "wrong": [
+    "Bale Mountains",
+    "Ahmar Mountains",
+    "Entoto Mountains"
+   ],
+   "explanation": null
+  },
+  {
+   "region": "ethiopia",
+   "topic": "nature",
+   "difficulty": "medium",
+   "question": "Which national park is the main home of the endangered Ethiopian wolf?",
+   "answer": "Bale Mountains National Park",
+   "wrong": [
+    "Awash National Park",
+    "Nechisar National Park",
+    "Mago National Park"
+   ],
+   "explanation": null
+  },
+  {
+   "region": "ethiopia",
+   "topic": "nature",
+   "difficulty": "hard",
+   "question": "The mountain nyala is an antelope found only in which country?",
+   "answer": "Ethiopia",
+   "wrong": [
+    "Kenya",
+    "Tanzania",
+    "Sudan"
+   ],
+   "explanation": null
+  },
+  {
+   "region": "ethiopia",
+   "topic": "nature",
+   "difficulty": "easy",
+   "question": "Teff, the grain used to make injera, is known for being what?",
+   "answer": "One of the smallest grains in the world",
+   "wrong": [
+    "The tallest grass in Africa",
+    "A type of rice",
+    "A root vegetable"
+   ],
+   "explanation": null
+  },
+  {
+   "region": "ethiopia",
+   "topic": "nature",
+   "difficulty": "medium",
+   "question": "Enset, a staple food plant in southern Ethiopia, is often called what?",
+   "answer": "False banana",
+   "wrong": [
+    "Wild coffee",
+    "Mountain maize",
+    "Desert palm"
+   ],
+   "explanation": null
+  },
+  {
+   "region": "ethiopia",
+   "topic": "nature",
+   "difficulty": "hard",
+   "question": "Dallol in the Danakil Depression is known for holding which record?",
+   "answer": "Highest average temperature of any inhabited place",
+   "wrong": [
+    "Deepest cave in Africa",
+    "Largest salt lake on Earth",
+    "Highest waterfall in Africa"
+   ],
+   "explanation": null
+  },
+  {
+   "region": "ethiopia",
+   "topic": "history",
+   "difficulty": "easy",
+   "question": "In which year did Ethiopia defeat Italy at the Battle of Adwa?",
+   "answer": "1896",
+   "wrong": [
+    "1868",
+    "1936",
+    "1941"
+   ],
+   "explanation": null
+  },
+  {
+   "region": "ethiopia",
+   "topic": "history",
+   "difficulty": "easy",
+   "question": "Which emperor led Ethiopia to victory at the Battle of Adwa?",
+   "answer": "Menelik II",
+   "wrong": [
+    "Tewodros II",
+    "Yohannes IV",
+    "Haile Selassie"
+   ],
+   "explanation": null
+  },
+  {
+   "region": "ethiopia",
+   "topic": "history",
+   "difficulty": "medium",
+   "question": "Which empress played a leading role at the Battle of Adwa and helped found Addis Ababa?",
+   "answer": "Taytu Betul",
+   "wrong": [
+    "Zewditu",
+    "Mentewab",
+    "Menen Asfaw"
+   ],
+   "explanation": null
+  },
+  {
+   "region": "ethiopia",
+   "topic": "history",
+   "difficulty": "medium",
+   "question": "Italy occupied Ethiopia during which years?",
+   "answer": "1936 to 1941",
+   "wrong": [
+    "1896 to 1901",
+    "1914 to 1918",
+    "1945 to 1950"
+   ],
+   "explanation": null
+  },
+  {
+   "region": "ethiopia",
+   "topic": "history",
+   "difficulty": "easy",
+   "question": "Who was the last emperor of Ethiopia?",
+   "answer": "Haile Selassie",
+   "wrong": [
+    "Menelik II",
+    "Lij Iyasu",
+    "Tewodros II"
+   ],
+   "explanation": null
+  },
+  {
+   "region": "ethiopia",
+   "topic": "history",
+   "difficulty": "medium",
+   "question": "What was Haile Selassie's name before he was crowned emperor?",
+   "answer": "Tafari Makonnen",
+   "wrong": [
+    "Kassa Hailu",
+    "Sahle Maryam",
+    "Kassa Mercha"
+   ],
+   "explanation": null
+  },
+  {
+   "region": "ethiopia",
+   "topic": "history",
+   "difficulty": "medium",
+   "question": "In which year was Emperor Haile Selassie removed from power?",
+   "answer": "1974",
+   "wrong": [
+    "1960",
+    "1984",
+    "1991"
+   ],
+   "explanation": null
+  },
+  {
+   "region": "ethiopia",
+   "topic": "history",
+   "difficulty": "medium",
+   "question": "What was the name of the military government that ruled Ethiopia from 1974 to 1991?",
+   "answer": "The Derg",
+   "wrong": [
+    "The Zemene Mesafint",
+    "The Zagwe",
+    "The Shengo"
+   ],
+   "explanation": null
+  },
+  {
+   "region": "ethiopia",
+   "topic": "history",
+   "difficulty": "hard",
+   "question": "Which emperor died at Maqdala in 1868 rather than surrender to a British expedition?",
+   "answer": "Tewodros II",
+   "wrong": [
+    "Yohannes IV",
+    "Menelik II",
+    "Tekle Giyorgis II"
+   ],
+   "explanation": null
+  },
+  {
+   "region": "ethiopia",
+   "topic": "history",
+   "difficulty": "hard",
+   "question": "Emperor Yohannes IV was killed in 1889 at which battle?",
+   "answer": "Battle of Metemma",
+   "wrong": [
+    "Battle of Adwa",
+    "Battle of Dogali",
+    "Battle of Maychew"
+   ],
+   "explanation": null
+  },
+  {
+   "region": "ethiopia",
+   "topic": "history",
+   "difficulty": "medium",
+   "question": "Which ancient kingdom, centred in what is now Tigray, was famous for its tall stone obelisks?",
+   "answer": "Aksum",
+   "wrong": [
+    "Kush",
+    "Punt",
+    "Zagwe"
+   ],
+   "explanation": null
+  },
+  {
+   "region": "ethiopia",
+   "topic": "history",
+   "difficulty": "hard",
+   "question": "Which Aksumite king made Christianity the kingdom's religion in the 4th century?",
+   "answer": "Ezana",
+   "wrong": [
+    "Kaleb",
+    "Lalibela",
+    "Zara Yaqob"
+   ],
+   "explanation": null
+  },
+  {
+   "region": "ethiopia",
+   "topic": "history",
+   "difficulty": "medium",
+   "question": "The rock-hewn churches of Lalibela were built under which dynasty?",
+   "answer": "Zagwe",
+   "wrong": [
+    "Solomonic",
+    "Aksumite",
+    "Gondarine"
+   ],
+   "explanation": null
+  },
+  {
+   "region": "ethiopia",
+   "topic": "history",
+   "difficulty": "hard",
+   "question": "Who restored the Solomonic dynasty in 1270?",
+   "answer": "Yekuno Amlak",
+   "wrong": [
+    "Amda Seyon",
+    "Zara Yaqob",
+    "Lebna Dengel"
+   ],
+   "explanation": null
+  },
+  {
+   "region": "ethiopia",
+   "topic": "history",
+   "difficulty": "medium",
+   "question": "Which emperor founded Gondar as a capital and built its first castle?",
+   "answer": "Fasilides",
+   "wrong": [
+    "Iyasu I",
+    "Susenyos",
+    "Bakaffa"
+   ],
+   "explanation": null
+  },
+  {
+   "region": "ethiopia",
+   "topic": "history",
+   "difficulty": "easy",
+   "question": "The fossil known as 'Lucy' is called what in Amharic?",
+   "answer": "Dinkinesh",
+   "wrong": [
+    "Selam",
+    "Ardi",
+    "Makeda"
+   ],
+   "explanation": "Dinkinesh means 'you are marvellous'."
+  },
+  {
+   "region": "ethiopia",
+   "topic": "history",
+   "difficulty": "medium",
+   "question": "In which year was the fossil 'Lucy' discovered in the Afar region?",
+   "answer": "1974",
+   "wrong": [
+    "1959",
+    "1984",
+    "1994"
+   ],
+   "explanation": null
+  },
+  {
+   "region": "ethiopia",
+   "topic": "history",
+   "difficulty": "hard",
+   "question": "At which site in Afar was 'Lucy' found?",
+   "answer": "Hadar",
+   "wrong": [
+    "Aramis",
+    "Dikika",
+    "Melka Kunture"
+   ],
+   "explanation": null
+  },
+  {
+   "region": "ethiopia",
+   "topic": "history",
+   "difficulty": "medium",
+   "question": "In which year did Eritrea become independent from Ethiopia?",
+   "answer": "1993",
+   "wrong": [
+    "1974",
+    "1991",
+    "2000"
+   ],
+   "explanation": null
+  },
+  {
+   "region": "ethiopia",
+   "topic": "history",
+   "difficulty": "medium",
+   "question": "The Organisation of African Unity was founded in Addis Ababa in which year?",
+   "answer": "1963",
+   "wrong": [
+    "1945",
+    "1957",
+    "1974"
+   ],
+   "explanation": null
+  },
+  {
+   "region": "ethiopia",
+   "topic": "history",
+   "difficulty": "easy",
+   "question": "Which continental organisation has its headquarters in Addis Ababa?",
+   "answer": "The African Union",
+   "wrong": [
+    "The United Nations",
+    "The Arab League",
+    "ECOWAS"
+   ],
+   "explanation": null
+  },
+  {
+   "region": "ethiopia",
+   "topic": "history",
+   "difficulty": "medium",
+   "question": "Which Ethiopian prime minister won the Nobel Peace Prize in 2019?",
+   "answer": "Abiy Ahmed",
+   "wrong": [
+    "Meles Zenawi",
+    "Hailemariam Desalegn",
+    "Tamrat Layne"
+   ],
+   "explanation": null
+  },
+  {
+   "region": "ethiopia",
+   "topic": "history",
+   "difficulty": "medium",
+   "question": "Who became Ethiopia's first female president in 2018?",
+   "answer": "Sahle-Work Zewde",
+   "wrong": [
+    "Birtukan Mideksa",
+    "Muferiat Kamil",
+    "Azeb Mesfin"
+   ],
+   "explanation": null
+  },
+  {
+   "region": "ethiopia",
+   "topic": "history",
+   "difficulty": "medium",
+   "question": "Ethiopian Airlines was founded in which year?",
+   "answer": "1945",
+   "wrong": [
+    "1930",
+    "1963",
+    "1974"
+   ],
+   "explanation": null
+  },
+  {
+   "region": "ethiopia",
+   "topic": "history",
+   "difficulty": "hard",
+   "question": "According to tradition, who was the son of the Queen of Sheba and King Solomon?",
+   "answer": "Menelik I",
+   "wrong": [
+    "Ezana",
+    "Kaleb",
+    "Lalibela"
+   ],
+   "explanation": null
+  },
+  {
+   "region": "ethiopia",
+   "topic": "history",
+   "difficulty": "hard",
+   "question": "Which book tells the story of the Queen of Sheba and the origins of the Solomonic line?",
+   "answer": "Kebra Nagast",
+   "wrong": [
+    "Fetha Nagast",
+    "Mashafa Qeddus",
+    "Tarike Nagast"
+   ],
+   "explanation": null
+  },
+  {
+   "region": "ethiopia",
+   "topic": "history",
+   "difficulty": "hard",
+   "question": "The Yeha temple, among the oldest standing structures in Ethiopia, is in which region?",
+   "answer": "Tigray",
+   "wrong": [
+    "Amhara",
+    "Afar",
+    "Harari"
+   ],
+   "explanation": null
+  },
+  {
+   "region": "ethiopia",
+   "topic": "history",
+   "difficulty": "hard",
+   "question": "The Al-Nejashi mosque, linked to the first Muslim migration to Aksum, is in which region?",
+   "answer": "Tigray",
+   "wrong": [
+    "Harari",
+    "Afar",
+    "Somali"
+   ],
+   "explanation": null
+  },
+  {
+   "region": "ethiopia",
+   "topic": "culture",
+   "difficulty": "easy",
+   "question": "How many months are there in the Ethiopian calendar?",
+   "answer": "13",
+   "wrong": [
+    "12",
+    "14",
+    "10"
+   ],
+   "explanation": null
+  },
+  {
+   "region": "ethiopia",
+   "topic": "culture",
+   "difficulty": "easy",
+   "question": "What is the Ethiopian New Year called?",
+   "answer": "Enkutatash",
+   "wrong": [
+    "Timkat",
+    "Meskel",
+    "Fasika"
+   ],
+   "explanation": null
+  },
+  {
+   "region": "ethiopia",
+   "topic": "culture",
+   "difficulty": "medium",
+   "question": "What is the name of the short 13th month of the Ethiopian calendar?",
+   "answer": "Pagume",
+   "wrong": [
+    "Meskerem",
+    "Nehase",
+    "Tir"
+   ],
+   "explanation": null
+  },
+  {
+   "region": "ethiopia",
+   "topic": "culture",
+   "difficulty": "medium",
+   "question": "The first month of the Ethiopian year is called what?",
+   "answer": "Meskerem",
+   "wrong": [
+    "Tikimt",
+    "Yekatit",
+    "Sene"
+   ],
+   "explanation": null
+  },
+  {
+   "region": "ethiopia",
+   "topic": "culture",
+   "difficulty": "easy",
+   "question": "Timkat is the Ethiopian celebration of what?",
+   "answer": "Epiphany, the baptism of Jesus",
+   "wrong": [
+    "Christmas",
+    "Easter",
+    "The New Year"
+   ],
+   "explanation": null
+  },
+  {
+   "region": "ethiopia",
+   "topic": "culture",
+   "difficulty": "easy",
+   "question": "Which festival commemorates the finding of the True Cross and features a large bonfire?",
+   "answer": "Meskel",
+   "wrong": [
+    "Timkat",
+    "Genna",
+    "Fasika"
+   ],
+   "explanation": null
+  },
+  {
+   "region": "ethiopia",
+   "topic": "culture",
+   "difficulty": "medium",
+   "question": "What is the bonfire lit on the eve of Meskel called?",
+   "answer": "Demera",
+   "wrong": [
+    "Chibo",
+    "Ashenda",
+    "Buhe"
+   ],
+   "explanation": null
+  },
+  {
+   "region": "ethiopia",
+   "topic": "culture",
+   "difficulty": "easy",
+   "question": "What is Ethiopian Christmas called?",
+   "answer": "Genna",
+   "wrong": [
+    "Fasika",
+    "Timkat",
+    "Enkutatash"
+   ],
+   "explanation": null
+  },
+  {
+   "region": "ethiopia",
+   "topic": "culture",
+   "difficulty": "easy",
+   "question": "What is Ethiopian Easter called?",
+   "answer": "Fasika",
+   "wrong": [
+    "Genna",
+    "Meskel",
+    "Hidar Tsion"
+   ],
+   "explanation": null
+  },
+  {
+   "region": "ethiopia",
+   "topic": "culture",
+   "difficulty": "easy",
+   "question": "Injera is traditionally made from which grain?",
+   "answer": "Teff",
+   "wrong": [
+    "Wheat",
+    "Maize",
+    "Barley"
+   ],
+   "explanation": null
+  },
+  {
+   "region": "ethiopia",
+   "topic": "culture",
+   "difficulty": "easy",
+   "question": "Which spice blend gives doro wat its heat and red colour?",
+   "answer": "Berbere",
+   "wrong": [
+    "Mitmita",
+    "Korarima",
+    "Shiro"
+   ],
+   "explanation": null
+  },
+  {
+   "region": "ethiopia",
+   "topic": "culture",
+   "difficulty": "easy",
+   "question": "Tej is a traditional Ethiopian drink made from what?",
+   "answer": "Honey",
+   "wrong": [
+    "Barley",
+    "Coffee",
+    "Milk"
+   ],
+   "explanation": null
+  },
+  {
+   "region": "ethiopia",
+   "topic": "culture",
+   "difficulty": "medium",
+   "question": "Kitfo, a dish of minced raw beef, is most closely associated with which people?",
+   "answer": "Gurage",
+   "wrong": [
+    "Afar",
+    "Somali",
+    "Anuak"
+   ],
+   "explanation": null
+  },
+  {
+   "region": "ethiopia",
+   "topic": "culture",
+   "difficulty": "medium",
+   "question": "The three rounds of a traditional coffee ceremony are abol, tona and what?",
+   "answer": "Baraka",
+   "wrong": [
+    "Jebena",
+    "Buna",
+    "Kolo"
+   ],
+   "explanation": null
+  },
+  {
+   "region": "ethiopia",
+   "topic": "culture",
+   "difficulty": "easy",
+   "question": "According to legend, who first noticed the effect of coffee when his goats ate the berries?",
+   "answer": "Kaldi",
+   "wrong": [
+    "Makeda",
+    "Lalibela",
+    "Yared"
+   ],
+   "explanation": null
+  },
+  {
+   "region": "ethiopia",
+   "topic": "culture",
+   "difficulty": "medium",
+   "question": "Coffee is widely believed to have originated in which area of Ethiopia?",
+   "answer": "Kaffa",
+   "wrong": [
+    "Harar",
+    "Tigray",
+    "Afar"
+   ],
+   "explanation": null
+  },
+  {
+   "region": "ethiopia",
+   "topic": "culture",
+   "difficulty": "easy",
+   "question": "The masinko is what kind of instrument?",
+   "answer": "A single-stringed fiddle",
+   "wrong": [
+    "A drum",
+    "A flute",
+    "A harp with ten strings"
+   ],
+   "explanation": null
+  },
+  {
+   "region": "ethiopia",
+   "topic": "culture",
+   "difficulty": "medium",
+   "question": "The krar is what kind of instrument?",
+   "answer": "A lyre",
+   "wrong": [
+    "A drum",
+    "A flute",
+    "A trumpet"
+   ],
+   "explanation": null
+  },
+  {
+   "region": "ethiopia",
+   "topic": "culture",
+   "difficulty": "medium",
+   "question": "The washint is what kind of instrument?",
+   "answer": "A flute",
+   "wrong": [
+    "A lyre",
+    "A drum",
+    "A fiddle"
+   ],
+   "explanation": null
+  },
+  {
+   "region": "ethiopia",
+   "topic": "culture",
+   "difficulty": "easy",
+   "question": "Eskista is a traditional dance known for movement of which part of the body?",
+   "answer": "The shoulders",
+   "wrong": [
+    "The feet",
+    "The hips",
+    "The hands"
+   ],
+   "explanation": null
+  },
+  {
+   "region": "ethiopia",
+   "topic": "culture",
+   "difficulty": "medium",
+   "question": "Which script is used to write Amharic?",
+   "answer": "Ge'ez (Fidel)",
+   "wrong": [
+    "Arabic",
+    "Latin",
+    "Tifinagh"
+   ],
+   "explanation": null
+  },
+  {
+   "region": "ethiopia",
+   "topic": "culture",
+   "difficulty": "medium",
+   "question": "Which is the most widely spoken first language in Ethiopia?",
+   "answer": "Afaan Oromo",
+   "wrong": [
+    "Amharic",
+    "Tigrinya",
+    "Somali"
+   ],
+   "explanation": null
+  },
+  {
+   "region": "ethiopia",
+   "topic": "culture",
+   "difficulty": "easy",
+   "question": "In Ethiopian time, the day is counted from sunrise. What is 7:00 in the morning called?",
+   "answer": "1 o'clock",
+   "wrong": [
+    "7 o'clock",
+    "12 o'clock",
+    "6 o'clock"
+   ],
+   "explanation": null
+  },
+  {
+   "region": "ethiopia",
+   "topic": "culture",
+   "difficulty": "easy",
+   "question": "What are the three colours of the Ethiopian flag, from top to bottom?",
+   "answer": "Green, yellow, red",
+   "wrong": [
+    "Red, yellow, green",
+    "Green, white, red",
+    "Yellow, green, red"
+   ],
+   "explanation": null
+  },
+  {
+   "region": "ethiopia",
+   "topic": "culture",
+   "difficulty": "medium",
+   "question": "How many rock-hewn churches are there in Lalibela?",
+   "answer": "11",
+   "wrong": [
+    "7",
+    "13",
+    "24"
+   ],
+   "explanation": null
+  },
+  {
+   "region": "ethiopia",
+   "topic": "culture",
+   "difficulty": "medium",
+   "question": "Which Lalibela church is carved in the shape of a cross?",
+   "answer": "Bete Giyorgis",
+   "wrong": [
+    "Bete Medhane Alem",
+    "Bete Maryam",
+    "Bete Amanuel"
+   ],
+   "explanation": null
+  },
+  {
+   "region": "ethiopia",
+   "topic": "culture",
+   "difficulty": "medium",
+   "question": "The walled old town of Harar is known by what name?",
+   "answer": "Jugol",
+   "wrong": [
+    "Mercato",
+    "Piassa",
+    "Fasil Ghebbi"
+   ],
+   "explanation": null
+  },
+  {
+   "region": "ethiopia",
+   "topic": "culture",
+   "difficulty": "medium",
+   "question": "The royal enclosure of castles in Gondar is called what?",
+   "answer": "Fasil Ghebbi",
+   "wrong": [
+    "Jugol",
+    "Debre Berhan Selassie",
+    "Guzara"
+   ],
+   "explanation": null
+  },
+  {
+   "region": "ethiopia",
+   "topic": "culture",
+   "difficulty": "hard",
+   "question": "The Gada system, recognised by UNESCO, is the traditional governance system of which people?",
+   "answer": "Oromo",
+   "wrong": [
+    "Sidama",
+    "Konso",
+    "Afar"
+   ],
+   "explanation": null
+  },
+  {
+   "region": "ethiopia",
+   "topic": "culture",
+   "difficulty": "hard",
+   "question": "Irreecha is the thanksgiving festival of which people?",
+   "answer": "Oromo",
+   "wrong": [
+    "Sidama",
+    "Gurage",
+    "Wolayta"
+   ],
+   "explanation": null
+  },
+  {
+   "region": "ethiopia",
+   "topic": "culture",
+   "difficulty": "hard",
+   "question": "Fichee-Chambalaalla is the New Year festival of which people?",
+   "answer": "Sidama",
+   "wrong": [
+    "Oromo",
+    "Hadiya",
+    "Gedeo"
+   ],
+   "explanation": null
+  },
+  {
+   "region": "ethiopia",
+   "topic": "culture",
+   "difficulty": "medium",
+   "question": "Ashenda is a festival celebrated mainly by whom?",
+   "answer": "Girls and young women",
+   "wrong": [
+    "Farmers at harvest",
+    "Priests",
+    "Horse riders"
+   ],
+   "explanation": null
+  },
+  {
+   "region": "ethiopia",
+   "topic": "culture",
+   "difficulty": "medium",
+   "question": "Which market in Addis Ababa is often described as the largest open-air market in Africa?",
+   "answer": "Mercato",
+   "wrong": [
+    "Shola",
+    "Piassa",
+    "Bole"
+   ],
+   "explanation": null
+  },
+  {
+   "region": "ethiopia",
+   "topic": "culture",
+   "difficulty": "medium",
+   "question": "Who is known as the father of Ethio-jazz?",
+   "answer": "Mulatu Astatke",
+   "wrong": [
+    "Tilahun Gessesse",
+    "Mahmoud Ahmed",
+    "Alemayehu Eshete"
+   ],
+   "explanation": null
+  },
+  {
+   "region": "ethiopia",
+   "topic": "culture",
+   "difficulty": "hard",
+   "question": "Which Ethiopian saint is credited with creating the church's system of sacred music?",
+   "answer": "Saint Yared",
+   "wrong": [
+    "Saint Tekle Haymanot",
+    "Saint Frumentius",
+    "Saint Gebre Menfes Kidus"
+   ],
+   "explanation": null
+  },
+  {
+   "region": "ethiopia",
+   "topic": "culture",
+   "difficulty": "hard",
+   "question": "Which town in Oromia is home to a well-known Rastafari community?",
+   "answer": "Shashamane",
+   "wrong": [
+    "Bishoftu",
+    "Adama",
+    "Jimma"
+   ],
+   "explanation": null
+  },
+  {
+   "region": "ethiopia",
+   "topic": "sport",
+   "difficulty": "easy",
+   "question": "Who won the 1960 Olympic marathon in Rome running barefoot?",
+   "answer": "Abebe Bikila",
+   "wrong": [
+    "Mamo Wolde",
+    "Haile Gebrselassie",
+    "Miruts Yifter"
+   ],
+   "explanation": null
+  },
+  {
+   "region": "ethiopia",
+   "topic": "sport",
+   "difficulty": "medium",
+   "question": "In which city did Abebe Bikila win his second Olympic marathon gold in 1964?",
+   "answer": "Tokyo",
+   "wrong": [
+    "Rome",
+    "Mexico City",
+    "Munich"
+   ],
+   "explanation": null
+  },
+  {
+   "region": "ethiopia",
+   "topic": "sport",
+   "difficulty": "medium",
+   "question": "Who became the first Black African woman to win an Olympic gold medal, in 1992?",
+   "answer": "Derartu Tulu",
+   "wrong": [
+    "Fatuma Roba",
+    "Tirunesh Dibaba",
+    "Meseret Defar"
+   ],
+   "explanation": null
+  },
+  {
+   "region": "ethiopia",
+   "topic": "sport",
+   "difficulty": "medium",
+   "question": "In which event did Derartu Tulu win gold at the 1992 Barcelona Olympics?",
+   "answer": "10,000 metres",
+   "wrong": [
+    "Marathon",
+    "5,000 metres",
+    "1,500 metres"
+   ],
+   "explanation": null
+  },
+  {
+   "region": "ethiopia",
+   "topic": "sport",
+   "difficulty": "easy",
+   "question": "Haile Gebrselassie won Olympic gold in which event in both 1996 and 2000?",
+   "answer": "10,000 metres",
+   "wrong": [
+    "Marathon",
+    "5,000 metres",
+    "3,000 metres steeplechase"
+   ],
+   "explanation": null
+  },
+  {
+   "region": "ethiopia",
+   "topic": "sport",
+   "difficulty": "medium",
+   "question": "Who won both the 5,000 and 10,000 metres at the 2008 Beijing Olympics?",
+   "answer": "Kenenisa Bekele",
+   "wrong": [
+    "Haile Gebrselassie",
+    "Sileshi Sihine",
+    "Tariku Bekele"
+   ],
+   "explanation": null
+  },
+  {
+   "region": "ethiopia",
+   "topic": "sport",
+   "difficulty": "medium",
+   "question": "Which Ethiopian runner won the women's Olympic marathon in London in 2012?",
+   "answer": "Tiki Gelana",
+   "wrong": [
+    "Tirunesh Dibaba",
+    "Mare Dibaba",
+    "Fatuma Roba"
+   ],
+   "explanation": null
+  },
+  {
+   "region": "ethiopia",
+   "topic": "sport",
+   "difficulty": "hard",
+   "question": "Who was the first African woman to win an Olympic marathon, in Atlanta in 1996?",
+   "answer": "Fatuma Roba",
+   "wrong": [
+    "Derartu Tulu",
+    "Tiki Gelana",
+    "Gete Wami"
+   ],
+   "explanation": null
+  },
+  {
+   "region": "ethiopia",
+   "topic": "sport",
+   "difficulty": "easy",
+   "question": "What is the nickname of the Ethiopian men's national football team?",
+   "answer": "The Walias",
+   "wrong": [
+    "The Lions",
+    "The Eagles",
+    "The Stallions"
+   ],
+   "explanation": null
+  },
+  {
+   "region": "ethiopia",
+   "topic": "sport",
+   "difficulty": "hard",
+   "question": "In which year did Ethiopia win the Africa Cup of Nations?",
+   "answer": "1962",
+   "wrong": [
+    "1957",
+    "1968",
+    "1976"
+   ],
+   "explanation": null
+  },
+  {
+   "region": "ethiopia",
+   "topic": "sport",
+   "difficulty": "medium",
+   "question": "The Great Ethiopian Run, held each year in Addis Ababa, covers what distance?",
+   "answer": "10 kilometres",
+   "wrong": [
+    "5 kilometres",
+    "21 kilometres",
+    "42 kilometres"
+   ],
+   "explanation": null
+  },
+  {
+   "region": "ethiopia",
+   "topic": "sport",
+   "difficulty": "hard",
+   "question": "Miruts Yifter, winner of two golds at the 1980 Moscow Olympics, was known by what nickname?",
+   "answer": "Yifter the Shifter",
+   "wrong": [
+    "The Emperor",
+    "The Barefoot Runner",
+    "The Lion of Adwa"
+   ],
+   "explanation": null
+  },
+  {
+   "region": "africa",
+   "topic": "geography",
+   "difficulty": "easy",
+   "question": "How many countries are there in Africa?",
+   "answer": "54",
+   "wrong": [
+    "48",
+    "50",
+    "60"
+   ],
+   "explanation": null
+  },
+  {
+   "region": "africa",
+   "topic": "geography",
+   "difficulty": "easy",
+   "question": "Which is the largest country in Africa by area?",
+   "answer": "Algeria",
+   "wrong": [
+    "Sudan",
+    "Democratic Republic of the Congo",
+    "Libya"
+   ],
+   "explanation": null
+  },
+  {
+   "region": "africa",
+   "topic": "geography",
+   "difficulty": "easy",
+   "question": "Which is the most populous country in Africa?",
+   "answer": "Nigeria",
+   "wrong": [
+    "Ethiopia",
+    "Egypt",
+    "South Africa"
+   ],
+   "explanation": null
+  },
+  {
+   "region": "africa",
+   "topic": "geography",
+   "difficulty": "medium",
+   "question": "Which is the smallest country on the African mainland?",
+   "answer": "Gambia",
+   "wrong": [
+    "Djibouti",
+    "Eswatini",
+    "Rwanda"
+   ],
+   "explanation": null
+  },
+  {
+   "region": "africa",
+   "topic": "geography",
+   "difficulty": "medium",
+   "question": "Which is the smallest African country overall?",
+   "answer": "Seychelles",
+   "wrong": [
+    "Mauritius",
+    "Comoros",
+    "São Tomé and Príncipe"
+   ],
+   "explanation": null
+  },
+  {
+   "region": "africa",
+   "topic": "geography",
+   "difficulty": "easy",
+   "question": "What is the highest mountain in Africa?",
+   "answer": "Mount Kilimanjaro",
+   "wrong": [
+    "Mount Kenya",
+    "Ras Dashen",
+    "Mount Stanley"
+   ],
+   "explanation": null
+  },
+  {
+   "region": "africa",
+   "topic": "geography",
+   "difficulty": "easy",
+   "question": "In which country is Mount Kilimanjaro?",
+   "answer": "Tanzania",
+   "wrong": [
+    "Kenya",
+    "Uganda",
+    "Ethiopia"
+   ],
+   "explanation": null
+  },
+  {
+   "region": "africa",
+   "topic": "geography",
+   "difficulty": "medium",
+   "question": "What is the second-highest mountain in Africa?",
+   "answer": "Mount Kenya",
+   "wrong": [
+    "Mount Meru",
+    "Ras Dashen",
+    "Mount Elgon"
+   ],
+   "explanation": null
+  },
+  {
+   "region": "africa",
+   "topic": "geography",
+   "difficulty": "easy",
+   "question": "What is the largest lake in Africa?",
+   "answer": "Lake Victoria",
+   "wrong": [
+    "Lake Tanganyika",
+    "Lake Malawi",
+    "Lake Turkana"
+   ],
+   "explanation": null
+  },
+  {
+   "region": "africa",
+   "topic": "geography",
+   "difficulty": "medium",
+   "question": "Which three countries share Lake Victoria?",
+   "answer": "Kenya, Uganda and Tanzania",
+   "wrong": [
+    "Kenya, Ethiopia and Somalia",
+    "Uganda, Rwanda and Burundi",
+    "Tanzania, Malawi and Zambia"
+   ],
+   "explanation": null
+  },
+  {
+   "region": "africa",
+   "topic": "geography",
+   "difficulty": "medium",
+   "question": "Which is the deepest lake in Africa?",
+   "answer": "Lake Tanganyika",
+   "wrong": [
+    "Lake Victoria",
+    "Lake Malawi",
+    "Lake Kivu"
+   ],
+   "explanation": null
+  },
+  {
+   "region": "africa",
+   "topic": "geography",
+   "difficulty": "easy",
+   "question": "What is the largest hot desert in the world, covering much of North Africa?",
+   "answer": "Sahara",
+   "wrong": [
+    "Kalahari",
+    "Namib",
+    "Danakil"
+   ],
+   "explanation": null
+  },
+  {
+   "region": "africa",
+   "topic": "geography",
+   "difficulty": "medium",
+   "question": "The Kalahari Desert lies mostly in which country?",
+   "answer": "Botswana",
+   "wrong": [
+    "Kenya",
+    "Chad",
+    "Morocco"
+   ],
+   "explanation": null
+  },
+  {
+   "region": "africa",
+   "topic": "geography",
+   "difficulty": "medium",
+   "question": "The Namib Desert runs along the coast of which country?",
+   "answer": "Namibia",
+   "wrong": [
+    "Somalia",
+    "Egypt",
+    "Senegal"
+   ],
+   "explanation": null
+  },
+  {
+   "region": "africa",
+   "topic": "geography",
+   "difficulty": "easy",
+   "question": "Into which sea does the Nile flow?",
+   "answer": "Mediterranean Sea",
+   "wrong": [
+    "Red Sea",
+    "Arabian Sea",
+    "Black Sea"
+   ],
+   "explanation": null
+  },
+  {
+   "region": "africa",
+   "topic": "geography",
+   "difficulty": "medium",
+   "question": "In which city do the Blue Nile and the White Nile meet?",
+   "answer": "Khartoum",
+   "wrong": [
+    "Cairo",
+    "Juba",
+    "Aswan"
+   ],
+   "explanation": null
+  },
+  {
+   "region": "africa",
+   "topic": "geography",
+   "difficulty": "medium",
+   "question": "Victoria Falls lies on the border between which two countries?",
+   "answer": "Zambia and Zimbabwe",
+   "wrong": [
+    "Kenya and Tanzania",
+    "Uganda and Rwanda",
+    "Angola and Namibia"
+   ],
+   "explanation": null
+  },
+  {
+   "region": "africa",
+   "topic": "geography",
+   "difficulty": "medium",
+   "question": "Victoria Falls is on which river?",
+   "answer": "Zambezi",
+   "wrong": [
+    "Congo",
+    "Limpopo",
+    "Orange"
+   ],
+   "explanation": null
+  },
+  {
+   "region": "africa",
+   "topic": "geography",
+   "difficulty": "medium",
+   "question": "Into which ocean does the Zambezi River flow?",
+   "answer": "Indian Ocean",
+   "wrong": [
+    "Atlantic Ocean",
+    "Southern Ocean",
+    "Mediterranean Sea"
+   ],
+   "explanation": null
+  },
+  {
+   "region": "africa",
+   "topic": "geography",
+   "difficulty": "medium",
+   "question": "Into which ocean does the Congo River flow?",
+   "answer": "Atlantic Ocean",
+   "wrong": [
+    "Indian Ocean",
+    "Mediterranean Sea",
+    "Red Sea"
+   ],
+   "explanation": null
+  },
+  {
+   "region": "africa",
+   "topic": "geography",
+   "difficulty": "hard",
+   "question": "The Niger River empties into which body of water?",
+   "answer": "Gulf of Guinea",
+   "wrong": [
+    "Mediterranean Sea",
+    "Lake Chad",
+    "Red Sea"
+   ],
+   "explanation": null
+  },
+  {
+   "region": "africa",
+   "topic": "geography",
+   "difficulty": "easy",
+   "question": "What is the largest island in Africa?",
+   "answer": "Madagascar",
+   "wrong": [
+    "Zanzibar",
+    "Mauritius",
+    "Socotra"
+   ],
+   "explanation": null
+  },
+  {
+   "region": "africa",
+   "topic": "geography",
+   "difficulty": "medium",
+   "question": "The Suez Canal connects the Mediterranean Sea with which sea?",
+   "answer": "Red Sea",
+   "wrong": [
+    "Black Sea",
+    "Arabian Sea",
+    "Dead Sea"
+   ],
+   "explanation": null
+  },
+  {
+   "region": "africa",
+   "topic": "geography",
+   "difficulty": "easy",
+   "question": "In which country is the Suez Canal?",
+   "answer": "Egypt",
+   "wrong": [
+    "Sudan",
+    "Libya",
+    "Morocco"
+   ],
+   "explanation": null
+  },
+  {
+   "region": "africa",
+   "topic": "geography",
+   "difficulty": "medium",
+   "question": "The Strait of Gibraltar separates Morocco from which country?",
+   "answer": "Spain",
+   "wrong": [
+    "Portugal",
+    "Italy",
+    "France"
+   ],
+   "explanation": null
+  },
+  {
+   "region": "africa",
+   "topic": "geography",
+   "difficulty": "medium",
+   "question": "The Atlas Mountains are found in which part of Africa?",
+   "answer": "North-west Africa",
+   "wrong": [
+    "East Africa",
+    "Southern Africa",
+    "Central Africa"
+   ],
+   "explanation": null
+  },
+  {
+   "region": "africa",
+   "topic": "geography",
+   "difficulty": "medium",
+   "question": "The Serengeti National Park is in which country?",
+   "answer": "Tanzania",
+   "wrong": [
+    "Kenya",
+    "South Africa",
+    "Botswana"
+   ],
+   "explanation": null
+  },
+  {
+   "region": "africa",
+   "topic": "geography",
+   "difficulty": "medium",
+   "question": "The Maasai Mara reserve is in which country?",
+   "answer": "Kenya",
+   "wrong": [
+    "Tanzania",
+    "Uganda",
+    "Zambia"
+   ],
+   "explanation": null
+  },
+  {
+   "region": "africa",
+   "topic": "geography",
+   "difficulty": "hard",
+   "question": "The Okavango Delta is in which country?",
+   "answer": "Botswana",
+   "wrong": [
+    "Namibia",
+    "Zambia",
+    "Angola"
+   ],
+   "explanation": null
+  },
+  {
+   "region": "africa",
+   "topic": "geography",
+   "difficulty": "medium",
+   "question": "Table Mountain overlooks which city?",
+   "answer": "Cape Town",
+   "wrong": [
+    "Nairobi",
+    "Durban",
+    "Windhoek"
+   ],
+   "explanation": null
+  },
+  {
+   "region": "africa",
+   "topic": "geography",
+   "difficulty": "medium",
+   "question": "Zanzibar is part of which country?",
+   "answer": "Tanzania",
+   "wrong": [
+    "Kenya",
+    "Mozambique",
+    "Comoros"
+   ],
+   "explanation": null
+  },
+  {
+   "region": "africa",
+   "topic": "geography",
+   "difficulty": "hard",
+   "question": "Lake Assal, the lowest point in Africa, is in which country?",
+   "answer": "Djibouti",
+   "wrong": [
+    "Ethiopia",
+    "Eritrea",
+    "Egypt"
+   ],
+   "explanation": null
+  },
+  {
+   "region": "africa",
+   "topic": "geography",
+   "difficulty": "hard",
+   "question": "Lake Nasser was created by which dam?",
+   "answer": "Aswan High Dam",
+   "wrong": [
+    "Kariba Dam",
+    "Akosombo Dam",
+    "Inga Dam"
+   ],
+   "explanation": null
+  },
+  {
+   "region": "africa",
+   "topic": "geography",
+   "difficulty": "hard",
+   "question": "What is the name of the highest peak of Mount Kilimanjaro?",
+   "answer": "Uhuru Peak",
+   "wrong": [
+    "Batian",
+    "Margherita Peak",
+    "Point Lenana"
+   ],
+   "explanation": null
+  },
+  {
+   "region": "africa",
+   "topic": "geography",
+   "difficulty": "medium",
+   "question": "Which is the newest country in Africa, independent since 2011?",
+   "answer": "South Sudan",
+   "wrong": [
+    "Eritrea",
+    "Namibia",
+    "Somaliland"
+   ],
+   "explanation": null
+  },
+  {
+   "region": "africa",
+   "topic": "geography",
+   "difficulty": "hard",
+   "question": "Which of these countries does the equator pass through?",
+   "answer": "Gabon",
+   "wrong": [
+    "Nigeria",
+    "Ethiopia",
+    "Angola"
+   ],
+   "explanation": null
+  },
+  {
+   "region": "africa",
+   "topic": "geography",
+   "difficulty": "medium",
+   "question": "Africa is the world's second-largest continent. Which is the largest?",
+   "answer": "Asia",
+   "wrong": [
+    "North America",
+    "Europe",
+    "Antarctica"
+   ],
+   "explanation": null
+  },
+  {
+   "region": "africa",
+   "topic": "geography",
+   "difficulty": "medium",
+   "question": "The Horn of Africa includes Ethiopia, Eritrea, Djibouti and which other country?",
+   "answer": "Somalia",
+   "wrong": [
+    "Kenya",
+    "Sudan",
+    "Uganda"
+   ],
+   "explanation": null
+  },
+  {
+   "region": "africa",
+   "topic": "nature",
+   "difficulty": "easy",
+   "question": "Which is the tallest animal on Earth, native to African savannas?",
+   "answer": "Giraffe",
+   "wrong": [
+    "Elephant",
+    "Ostrich",
+    "Camel"
+   ],
+   "explanation": null
+  },
+  {
+   "region": "africa",
+   "topic": "nature",
+   "difficulty": "easy",
+   "question": "Which is the largest land animal, found in Africa?",
+   "answer": "African elephant",
+   "wrong": [
+    "Hippopotamus",
+    "White rhinoceros",
+    "Giraffe"
+   ],
+   "explanation": null
+  },
+  {
+   "region": "africa",
+   "topic": "nature",
+   "difficulty": "medium",
+   "question": "Mountain gorillas live in the wild in Rwanda, Uganda and which other country?",
+   "answer": "Democratic Republic of the Congo",
+   "wrong": [
+    "Kenya",
+    "Tanzania",
+    "Cameroon"
+   ],
+   "explanation": null
+  },
+  {
+   "region": "africa",
+   "topic": "nature",
+   "difficulty": "medium",
+   "question": "Which large African tree is known for its very thick trunk that stores water?",
+   "answer": "Baobab",
+   "wrong": [
+    "Acacia",
+    "Mahogany",
+    "Ebony"
+   ],
+   "explanation": null
+  },
+  {
+   "region": "africa",
+   "topic": "nature",
+   "difficulty": "medium",
+   "question": "Lemurs are found in the wild only on which island?",
+   "answer": "Madagascar",
+   "wrong": [
+    "Zanzibar",
+    "Mauritius",
+    "Bioko"
+   ],
+   "explanation": null
+  },
+  {
+   "region": "africa",
+   "topic": "history",
+   "difficulty": "easy",
+   "question": "Who became South Africa's first Black president in 1994?",
+   "answer": "Nelson Mandela",
+   "wrong": [
+    "Desmond Tutu",
+    "Thabo Mbeki",
+    "Oliver Tambo"
+   ],
+   "explanation": null
+  },
+  {
+   "region": "africa",
+   "topic": "history",
+   "difficulty": "medium",
+   "question": "On which island was Nelson Mandela imprisoned for 18 years?",
+   "answer": "Robben Island",
+   "wrong": [
+    "Gorée Island",
+    "Zanzibar",
+    "Saint Helena"
+   ],
+   "explanation": null
+  },
+  {
+   "region": "africa",
+   "topic": "history",
+   "difficulty": "medium",
+   "question": "What was the system of racial segregation in South Africa called?",
+   "answer": "Apartheid",
+   "wrong": [
+    "Ujamaa",
+    "Négritude",
+    "Harambee"
+   ],
+   "explanation": null
+  },
+  {
+   "region": "africa",
+   "topic": "history",
+   "difficulty": "medium",
+   "question": "Which country, led by Kwame Nkrumah, became independent in 1957?",
+   "answer": "Ghana",
+   "wrong": [
+    "Nigeria",
+    "Kenya",
+    "Senegal"
+   ],
+   "explanation": null
+  },
+  {
+   "region": "africa",
+   "topic": "history",
+   "difficulty": "medium",
+   "question": "Who was the first African woman to win the Nobel Peace Prize, in 2004?",
+   "answer": "Wangari Maathai",
+   "wrong": [
+    "Ellen Johnson Sirleaf",
+    "Leymah Gbowee",
+    "Graça Machel"
+   ],
+   "explanation": null
+  },
+  {
+   "region": "africa",
+   "topic": "history",
+   "difficulty": "medium",
+   "question": "Which Ghanaian served as Secretary-General of the United Nations from 1997 to 2006?",
+   "answer": "Kofi Annan",
+   "wrong": [
+    "Boutros Boutros-Ghali",
+    "Kwame Nkrumah",
+    "Jerry Rawlings"
+   ],
+   "explanation": null
+  },
+  {
+   "region": "africa",
+   "topic": "history",
+   "difficulty": "hard",
+   "question": "Ellen Johnson Sirleaf, Africa's first elected female head of state, led which country?",
+   "answer": "Liberia",
+   "wrong": [
+    "Malawi",
+    "Sierra Leone",
+    "Ghana"
+   ],
+   "explanation": null
+  },
+  {
+   "region": "africa",
+   "topic": "history",
+   "difficulty": "medium",
+   "question": "Which two African countries were never colonised by a European power?",
+   "answer": "Ethiopia and Liberia",
+   "wrong": [
+    "Egypt and Morocco",
+    "Ghana and Kenya",
+    "Sudan and Libya"
+   ],
+   "explanation": null
+  },
+  {
+   "region": "africa",
+   "topic": "history",
+   "difficulty": "medium",
+   "question": "The African Union replaced the Organisation of African Unity in which year?",
+   "answer": "2002",
+   "wrong": [
+    "1963",
+    "1994",
+    "2011"
+   ],
+   "explanation": null
+  },
+  {
+   "region": "africa",
+   "topic": "history",
+   "difficulty": "hard",
+   "question": "Mansa Musa, often called one of the richest people in history, ruled which empire?",
+   "answer": "Mali Empire",
+   "wrong": [
+    "Songhai Empire",
+    "Kingdom of Kush",
+    "Kingdom of Benin"
+   ],
+   "explanation": null
+  },
+  {
+   "region": "africa",
+   "topic": "history",
+   "difficulty": "hard",
+   "question": "The ancient city of Carthage stood in which modern country?",
+   "answer": "Tunisia",
+   "wrong": [
+    "Libya",
+    "Egypt",
+    "Morocco"
+   ],
+   "explanation": null
+  },
+  {
+   "region": "africa",
+   "topic": "history",
+   "difficulty": "hard",
+   "question": "The pyramids of Meroë, built by the Kingdom of Kush, are in which country?",
+   "answer": "Sudan",
+   "wrong": [
+    "Egypt",
+    "Ethiopia",
+    "Chad"
+   ],
+   "explanation": null
+  },
+  {
+   "region": "africa",
+   "topic": "history",
+   "difficulty": "medium",
+   "question": "The Great Pyramid of Giza is in which country?",
+   "answer": "Egypt",
+   "wrong": [
+    "Sudan",
+    "Libya",
+    "Tunisia"
+   ],
+   "explanation": null
+  },
+  {
+   "region": "africa",
+   "topic": "history",
+   "difficulty": "medium",
+   "question": "Timbuktu, a historic centre of learning, is in which country?",
+   "answer": "Mali",
+   "wrong": [
+    "Niger",
+    "Mauritania",
+    "Chad"
+   ],
+   "explanation": null
+  },
+  {
+   "region": "africa",
+   "topic": "culture",
+   "difficulty": "easy",
+   "question": "Which language is widely spoken across East Africa as a common language?",
+   "answer": "Swahili",
+   "wrong": [
+    "Hausa",
+    "Zulu",
+    "Wolof"
+   ],
+   "explanation": null
+  },
+  {
+   "region": "africa",
+   "topic": "culture",
+   "difficulty": "medium",
+   "question": "'Hakuna matata' comes from which language?",
+   "answer": "Swahili",
+   "wrong": [
+    "Amharic",
+    "Zulu",
+    "Yoruba"
+   ],
+   "explanation": null
+  },
+  {
+   "region": "africa",
+   "topic": "culture",
+   "difficulty": "hard",
+   "question": "Which country is the world's largest producer of cocoa?",
+   "answer": "Côte d'Ivoire",
+   "wrong": [
+    "Ghana",
+    "Nigeria",
+    "Cameroon"
+   ],
+   "explanation": null
+  },
+  {
+   "region": "africa",
+   "topic": "sport",
+   "difficulty": "medium",
+   "question": "Which country hosted the 2010 FIFA World Cup, the first held in Africa?",
+   "answer": "South Africa",
+   "wrong": [
+    "Egypt",
+    "Nigeria",
+    "Morocco"
+   ],
+   "explanation": null
+  },
+  {
+   "region": "africa",
+   "topic": "sport",
+   "difficulty": "medium",
+   "question": "Which country has won the Africa Cup of Nations the most times?",
+   "answer": "Egypt",
+   "wrong": [
+    "Cameroon",
+    "Ghana",
+    "Nigeria"
+   ],
+   "explanation": null
+  },
+  {
+   "region": "africa",
+   "topic": "sport",
+   "difficulty": "medium",
+   "question": "In 2022, which country became the first African team to reach a FIFA World Cup semi-final?",
+   "answer": "Morocco",
+   "wrong": [
+    "Senegal",
+    "Ghana",
+    "Cameroon"
+   ],
+   "explanation": null
+  },
+  {
+   "region": "africa",
+   "topic": "sport",
+   "difficulty": "hard",
+   "question": "Which Liberian footballer won the Ballon d'Or in 1995 and later became his country's president?",
+   "answer": "George Weah",
+   "wrong": [
+    "Samuel Eto'o",
+    "Didier Drogba",
+    "Roger Milla"
+   ],
+   "explanation": null
+  },
+  {
+   "region": "africa",
+   "topic": "sport",
+   "difficulty": "medium",
+   "question": "Eliud Kipchoge, the first person to run a marathon distance in under two hours, is from which country?",
+   "answer": "Kenya",
+   "wrong": [
+    "Ethiopia",
+    "Uganda",
+    "Tanzania"
+   ],
+   "explanation": null
+  },
+  {
+   "region": "world",
+   "topic": "geography",
+   "difficulty": "easy",
+   "question": "Which is the largest country in the world by area?",
+   "answer": "Russia",
+   "wrong": [
+    "Canada",
+    "China",
+    "United States"
+   ],
+   "explanation": null
+  },
+  {
+   "region": "world",
+   "topic": "geography",
+   "difficulty": "easy",
+   "question": "Which is the smallest country in the world?",
+   "answer": "Vatican City",
+   "wrong": [
+    "Monaco",
+    "San Marino",
+    "Malta"
+   ],
+   "explanation": null
+  },
+  {
+   "region": "world",
+   "topic": "geography",
+   "difficulty": "medium",
+   "question": "Which country has the largest population in the world?",
+   "answer": "India",
+   "wrong": [
+    "China",
+    "United States",
+    "Indonesia"
+   ],
+   "explanation": "India overtook China in 2023."
+  },
+  {
+   "region": "world",
+   "topic": "geography",
+   "difficulty": "easy",
+   "question": "What is the highest mountain in the world?",
+   "answer": "Mount Everest",
+   "wrong": [
+    "K2",
+    "Mount Kilimanjaro",
+    "Mont Blanc"
+   ],
+   "explanation": null
+  },
+  {
+   "region": "world",
+   "topic": "geography",
+   "difficulty": "easy",
+   "question": "Which is the largest ocean?",
+   "answer": "Pacific Ocean",
+   "wrong": [
+    "Atlantic Ocean",
+    "Indian Ocean",
+    "Arctic Ocean"
+   ],
+   "explanation": null
+  },
+  {
+   "region": "world",
+   "topic": "geography",
+   "difficulty": "medium",
+   "question": "Which is the smallest ocean?",
+   "answer": "Arctic Ocean",
+   "wrong": [
+    "Indian Ocean",
+    "Southern Ocean",
+    "Atlantic Ocean"
+   ],
+   "explanation": null
+  },
+  {
+   "region": "world",
+   "topic": "geography",
+   "difficulty": "easy",
+   "question": "How many continents are there?",
+   "answer": "Seven",
+   "wrong": [
+    "Five",
+    "Six",
+    "Eight"
+   ],
+   "explanation": null
+  },
+  {
+   "region": "world",
+   "topic": "geography",
+   "difficulty": "easy",
+   "question": "Which is the largest continent?",
+   "answer": "Asia",
+   "wrong": [
+    "Africa",
+    "North America",
+    "Europe"
+   ],
+   "explanation": null
+  },
+  {
+   "region": "world",
+   "topic": "geography",
+   "difficulty": "medium",
+   "question": "Which is the coldest continent?",
+   "answer": "Antarctica",
+   "wrong": [
+    "Europe",
+    "Asia",
+    "North America"
+   ],
+   "explanation": null
+  },
+  {
+   "region": "world",
+   "topic": "geography",
+   "difficulty": "medium",
+   "question": "What is the largest island in the world?",
+   "answer": "Greenland",
+   "wrong": [
+    "Madagascar",
+    "Borneo",
+    "New Guinea"
+   ],
+   "explanation": null
+  },
+  {
+   "region": "world",
+   "topic": "geography",
+   "difficulty": "medium",
+   "question": "What is the longest mountain range on land?",
+   "answer": "The Andes",
+   "wrong": [
+    "The Himalayas",
+    "The Rockies",
+    "The Alps"
+   ],
+   "explanation": null
+  },
+  {
+   "region": "world",
+   "topic": "geography",
+   "difficulty": "hard",
+   "question": "What is the highest waterfall in the world?",
+   "answer": "Angel Falls",
+   "wrong": [
+    "Victoria Falls",
+    "Niagara Falls",
+    "Iguazu Falls"
+   ],
+   "explanation": null
+  },
+  {
+   "region": "world",
+   "topic": "geography",
+   "difficulty": "hard",
+   "question": "In which country is Angel Falls?",
+   "answer": "Venezuela",
+   "wrong": [
+    "Brazil",
+    "Peru",
+    "Colombia"
+   ],
+   "explanation": null
+  },
+  {
+   "region": "world",
+   "topic": "geography",
+   "difficulty": "easy",
+   "question": "The Amazon rainforest is mostly in which country?",
+   "answer": "Brazil",
+   "wrong": [
+    "Peru",
+    "Colombia",
+    "Argentina"
+   ],
+   "explanation": null
+  },
+  {
+   "region": "world",
+   "topic": "geography",
+   "difficulty": "medium",
+   "question": "The Great Barrier Reef lies off the coast of which country?",
+   "answer": "Australia",
+   "wrong": [
+    "Indonesia",
+    "Philippines",
+    "New Zealand"
+   ],
+   "explanation": null
+  },
+  {
+   "region": "world",
+   "topic": "geography",
+   "difficulty": "hard",
+   "question": "What is the deepest lake in the world?",
+   "answer": "Lake Baikal",
+   "wrong": [
+    "Lake Tanganyika",
+    "Caspian Sea",
+    "Lake Superior"
+   ],
+   "explanation": null
+  },
+  {
+   "region": "world",
+   "topic": "geography",
+   "difficulty": "medium",
+   "question": "What is the largest lake in the world by area?",
+   "answer": "Caspian Sea",
+   "wrong": [
+    "Lake Superior",
+    "Lake Victoria",
+    "Lake Baikal"
+   ],
+   "explanation": null
+  },
+  {
+   "region": "world",
+   "topic": "geography",
+   "difficulty": "medium",
+   "question": "What is the deepest known point in the oceans?",
+   "answer": "Mariana Trench",
+   "wrong": [
+    "Puerto Rico Trench",
+    "Java Trench",
+    "Tonga Trench"
+   ],
+   "explanation": null
+  },
+  {
+   "region": "world",
+   "topic": "geography",
+   "difficulty": "medium",
+   "question": "The shore of which body of water is the lowest land point on Earth?",
+   "answer": "Dead Sea",
+   "wrong": [
+    "Caspian Sea",
+    "Lake Assal",
+    "Death Valley"
+   ],
+   "explanation": null
+  },
+  {
+   "region": "world",
+   "topic": "geography",
+   "difficulty": "medium",
+   "question": "The Panama Canal connects which two oceans?",
+   "answer": "Atlantic and Pacific",
+   "wrong": [
+    "Pacific and Indian",
+    "Atlantic and Indian",
+    "Arctic and Atlantic"
+   ],
+   "explanation": null
+  },
+  {
+   "region": "world",
+   "topic": "geography",
+   "difficulty": "medium",
+   "question": "The prime meridian, 0° longitude, passes through which place in London?",
+   "answer": "Greenwich",
+   "wrong": [
+    "Westminster",
+    "Wimbledon",
+    "Kensington"
+   ],
+   "explanation": null
+  },
+  {
+   "region": "world",
+   "topic": "geography",
+   "difficulty": "medium",
+   "question": "What is the imaginary line at 0° latitude called?",
+   "answer": "The Equator",
+   "wrong": [
+    "The Prime Meridian",
+    "The Tropic of Cancer",
+    "The Arctic Circle"
+   ],
+   "explanation": null
+  },
+  {
+   "region": "world",
+   "topic": "geography",
+   "difficulty": "medium",
+   "question": "Mount Fuji is the highest mountain in which country?",
+   "answer": "Japan",
+   "wrong": [
+    "China",
+    "South Korea",
+    "Nepal"
+   ],
+   "explanation": null
+  },
+  {
+   "region": "world",
+   "topic": "geography",
+   "difficulty": "medium",
+   "question": "The Himalayas include Mount Everest, on the border of Nepal and which country?",
+   "answer": "China",
+   "wrong": [
+    "India",
+    "Bhutan",
+    "Pakistan"
+   ],
+   "explanation": null
+  },
+  {
+   "region": "world",
+   "topic": "geography",
+   "difficulty": "medium",
+   "question": "Which river is the longest in Asia?",
+   "answer": "Yangtze",
+   "wrong": [
+    "Ganges",
+    "Mekong",
+    "Indus"
+   ],
+   "explanation": null
+  },
+  {
+   "region": "world",
+   "topic": "geography",
+   "difficulty": "medium",
+   "question": "Which river flows through Baghdad?",
+   "answer": "Tigris",
+   "wrong": [
+    "Euphrates",
+    "Jordan",
+    "Nile"
+   ],
+   "explanation": null
+  },
+  {
+   "region": "world",
+   "topic": "geography",
+   "difficulty": "medium",
+   "question": "Which city is spread across both Europe and Asia?",
+   "answer": "Istanbul",
+   "wrong": [
+    "Athens",
+    "Moscow",
+    "Cairo"
+   ],
+   "explanation": null
+  },
+  {
+   "region": "world",
+   "topic": "geography",
+   "difficulty": "easy",
+   "question": "Which country is also a continent?",
+   "answer": "Australia",
+   "wrong": [
+    "Greenland",
+    "India",
+    "Brazil"
+   ],
+   "explanation": null
+  },
+  {
+   "region": "world",
+   "topic": "geography",
+   "difficulty": "medium",
+   "question": "Which is the largest country in South America?",
+   "answer": "Brazil",
+   "wrong": [
+    "Argentina",
+    "Peru",
+    "Colombia"
+   ],
+   "explanation": null
+  },
+  {
+   "region": "world",
+   "topic": "geography",
+   "difficulty": "medium",
+   "question": "What is the main language of Brazil?",
+   "answer": "Portuguese",
+   "wrong": [
+    "Spanish",
+    "English",
+    "French"
+   ],
+   "explanation": null
+  },
+  {
+   "region": "world",
+   "topic": "geography",
+   "difficulty": "medium",
+   "question": "The Grand Canyon was carved by which river?",
+   "answer": "Colorado River",
+   "wrong": [
+    "Mississippi River",
+    "Rio Grande",
+    "Columbia River"
+   ],
+   "explanation": null
+  },
+  {
+   "region": "world",
+   "topic": "geography",
+   "difficulty": "hard",
+   "question": "The 'Ring of Fire', a zone of volcanoes and earthquakes, surrounds which ocean?",
+   "answer": "Pacific Ocean",
+   "wrong": [
+    "Atlantic Ocean",
+    "Indian Ocean",
+    "Arctic Ocean"
+   ],
+   "explanation": null
+  },
+  {
+   "region": "world",
+   "topic": "geography",
+   "difficulty": "medium",
+   "question": "Which country is known as the 'Land of the Rising Sun'?",
+   "answer": "Japan",
+   "wrong": [
+    "China",
+    "Thailand",
+    "South Korea"
+   ],
+   "explanation": null
+  },
+  {
+   "region": "world",
+   "topic": "culture",
+   "difficulty": "easy",
+   "question": "In which city is the Eiffel Tower?",
+   "answer": "Paris",
+   "wrong": [
+    "London",
+    "Rome",
+    "Berlin"
+   ],
+   "explanation": null
+  },
+  {
+   "region": "world",
+   "topic": "culture",
+   "difficulty": "easy",
+   "question": "In which country is the Taj Mahal?",
+   "answer": "India",
+   "wrong": [
+    "Pakistan",
+    "Iran",
+    "Bangladesh"
+   ],
+   "explanation": null
+  },
+  {
+   "region": "world",
+   "topic": "culture",
+   "difficulty": "medium",
+   "question": "In which city is the Colosseum?",
+   "answer": "Rome",
+   "wrong": [
+    "Athens",
+    "Istanbul",
+    "Madrid"
+   ],
+   "explanation": null
+  },
+  {
+   "region": "world",
+   "topic": "culture",
+   "difficulty": "medium",
+   "question": "Machu Picchu is an ancient city in which country?",
+   "answer": "Peru",
+   "wrong": [
+    "Mexico",
+    "Bolivia",
+    "Chile"
+   ],
+   "explanation": null
+  },
+  {
+   "region": "world",
+   "topic": "culture",
+   "difficulty": "hard",
+   "question": "The rock-cut city of Petra is in which country?",
+   "answer": "Jordan",
+   "wrong": [
+    "Egypt",
+    "Syria",
+    "Saudi Arabia"
+   ],
+   "explanation": null
+  },
+  {
+   "region": "world",
+   "topic": "culture",
+   "difficulty": "hard",
+   "question": "The temple complex of Angkor Wat is in which country?",
+   "answer": "Cambodia",
+   "wrong": [
+    "Thailand",
+    "Vietnam",
+    "Myanmar"
+   ],
+   "explanation": null
+  },
+  {
+   "region": "world",
+   "topic": "culture",
+   "difficulty": "medium",
+   "question": "Which country gave the Statue of Liberty to the United States?",
+   "answer": "France",
+   "wrong": [
+    "United Kingdom",
+    "Spain",
+    "Italy"
+   ],
+   "explanation": null
+  },
+  {
+   "region": "world",
+   "topic": "culture",
+   "difficulty": "medium",
+   "question": "The Burj Khalifa, the world's tallest building, is in which city?",
+   "answer": "Dubai",
+   "wrong": [
+    "Doha",
+    "Riyadh",
+    "Shanghai"
+   ],
+   "explanation": null
+  },
+  {
+   "region": "world",
+   "topic": "culture",
+   "difficulty": "medium",
+   "question": "Which language has the most native speakers in the world?",
+   "answer": "Mandarin Chinese",
+   "wrong": [
+    "English",
+    "Spanish",
+    "Hindi"
+   ],
+   "explanation": null
+  },
+  {
+   "region": "world",
+   "topic": "culture",
+   "difficulty": "medium",
+   "question": "Who painted the Mona Lisa?",
+   "answer": "Leonardo da Vinci",
+   "wrong": [
+    "Michelangelo",
+    "Pablo Picasso",
+    "Vincent van Gogh"
+   ],
+   "explanation": null
+  },
+  {
+   "region": "world",
+   "topic": "culture",
+   "difficulty": "medium",
+   "question": "In which city is the headquarters of the United Nations?",
+   "answer": "New York",
+   "wrong": [
+    "Geneva",
+    "Paris",
+    "Washington, D.C."
+   ],
+   "explanation": null
+  },
+  {
+   "region": "world",
+   "topic": "history",
+   "difficulty": "medium",
+   "question": "In which year did the Second World War end?",
+   "answer": "1945",
+   "wrong": [
+    "1918",
+    "1939",
+    "1950"
+   ],
+   "explanation": null
+  },
+  {
+   "region": "world",
+   "topic": "history",
+   "difficulty": "medium",
+   "question": "In which year did the First World War begin?",
+   "answer": "1914",
+   "wrong": [
+    "1905",
+    "1918",
+    "1939"
+   ],
+   "explanation": null
+  },
+  {
+   "region": "world",
+   "topic": "history",
+   "difficulty": "medium",
+   "question": "In which year was the United Nations founded?",
+   "answer": "1945",
+   "wrong": [
+    "1919",
+    "1955",
+    "1963"
+   ],
+   "explanation": null
+  },
+  {
+   "region": "world",
+   "topic": "history",
+   "difficulty": "hard",
+   "question": "In which year did the Berlin Wall fall?",
+   "answer": "1989",
+   "wrong": [
+    "1961",
+    "1979",
+    "1991"
+   ],
+   "explanation": null
+  },
+  {
+   "region": "world",
+   "topic": "history",
+   "difficulty": "medium",
+   "question": "Who was the first person to walk on the Moon?",
+   "answer": "Neil Armstrong",
+   "wrong": [
+    "Yuri Gagarin",
+    "Buzz Aldrin",
+    "John Glenn"
+   ],
+   "explanation": null
+  },
+  {
+   "region": "world",
+   "topic": "history",
+   "difficulty": "medium",
+   "question": "In which year did humans first land on the Moon?",
+   "answer": "1969",
+   "wrong": [
+    "1957",
+    "1961",
+    "1975"
+   ],
+   "explanation": null
+  },
+  {
+   "region": "world",
+   "topic": "history",
+   "difficulty": "hard",
+   "question": "Who was the first human to travel into space?",
+   "answer": "Yuri Gagarin",
+   "wrong": [
+    "Neil Armstrong",
+    "Alan Shepard",
+    "Valentina Tereshkova"
+   ],
+   "explanation": null
+  },
+  {
+   "region": "world",
+   "topic": "history",
+   "difficulty": "medium",
+   "question": "Christopher Columbus first reached the Americas in which year?",
+   "answer": "1492",
+   "wrong": [
+    "1392",
+    "1592",
+    "1776"
+   ],
+   "explanation": null
+  },
+  {
+   "region": "world",
+   "topic": "history",
+   "difficulty": "hard",
+   "question": "Who is credited with inventing the printing press with movable type in Europe?",
+   "answer": "Johannes Gutenberg",
+   "wrong": [
+    "Isaac Newton",
+    "Galileo Galilei",
+    "Benjamin Franklin"
+   ],
+   "explanation": null
+  },
+  {
+   "region": "world",
+   "topic": "history",
+   "difficulty": "medium",
+   "question": "Who is credited with inventing the telephone?",
+   "answer": "Alexander Graham Bell",
+   "wrong": [
+    "Thomas Edison",
+    "Nikola Tesla",
+    "Guglielmo Marconi"
+   ],
+   "explanation": null
+  },
+  {
+   "region": "world",
+   "topic": "history",
+   "difficulty": "medium",
+   "question": "Cleopatra was a ruler of which ancient land?",
+   "answer": "Egypt",
+   "wrong": [
+    "Greece",
+    "Persia",
+    "Rome"
+   ],
+   "explanation": null
+  },
+  {
+   "region": "world",
+   "topic": "history",
+   "difficulty": "medium",
+   "question": "The Great Wall was built to protect which country?",
+   "answer": "China",
+   "wrong": [
+    "Japan",
+    "Mongolia",
+    "India"
+   ],
+   "explanation": null
+  },
+  {
+   "region": "world",
+   "topic": "science",
+   "difficulty": "easy",
+   "question": "Which is the largest planet in our solar system?",
+   "answer": "Jupiter",
+   "wrong": [
+    "Saturn",
+    "Earth",
+    "Neptune"
+   ],
+   "explanation": null
+  },
+  {
+   "region": "world",
+   "topic": "science",
+   "difficulty": "easy",
+   "question": "Which planet is closest to the Sun?",
+   "answer": "Mercury",
+   "wrong": [
+    "Venus",
+    "Mars",
+    "Earth"
+   ],
+   "explanation": null
+  },
+  {
+   "region": "world",
+   "topic": "science",
+   "difficulty": "easy",
+   "question": "Which planet is known as the Red Planet?",
+   "answer": "Mars",
+   "wrong": [
+    "Venus",
+    "Jupiter",
+    "Mercury"
+   ],
+   "explanation": null
+  },
+  {
+   "region": "world",
+   "topic": "science",
+   "difficulty": "medium",
+   "question": "Which planet is famous for its large rings?",
+   "answer": "Saturn",
+   "wrong": [
+    "Mars",
+    "Mercury",
+    "Venus"
+   ],
+   "explanation": null
+  },
+  {
+   "region": "world",
+   "topic": "science",
+   "difficulty": "easy",
+   "question": "What is the chemical formula for water?",
+   "answer": "H2O",
+   "wrong": [
+    "CO2",
+    "O2",
+    "NaCl"
+   ],
+   "explanation": null
+  },
+  {
+   "region": "world",
+   "topic": "science",
+   "difficulty": "medium",
+   "question": "Which gas do plants take in from the air to make food?",
+   "answer": "Carbon dioxide",
+   "wrong": [
+    "Oxygen",
+    "Nitrogen",
+    "Hydrogen"
+   ],
+   "explanation": null
+  },
+  {
+   "region": "world",
+   "topic": "science",
+   "difficulty": "medium",
+   "question": "How many bones are in the adult human body?",
+   "answer": "206",
+   "wrong": [
+    "106",
+    "186",
+    "306"
+   ],
+   "explanation": null
+  },
+  {
+   "region": "world",
+   "topic": "science",
+   "difficulty": "easy",
+   "question": "How many chambers does the human heart have?",
+   "answer": "Four",
+   "wrong": [
+    "Two",
+    "Three",
+    "Five"
+   ],
+   "explanation": null
+  },
+  {
+   "region": "world",
+   "topic": "science",
+   "difficulty": "medium",
+   "question": "At sea level, water boils at what temperature?",
+   "answer": "100 °C",
+   "wrong": [
+    "50 °C",
+    "90 °C",
+    "120 °C"
+   ],
+   "explanation": null
+  },
+  {
+   "region": "world",
+   "topic": "science",
+   "difficulty": "medium",
+   "question": "Which scientist is famous for describing the law of gravity?",
+   "answer": "Isaac Newton",
+   "wrong": [
+    "Albert Einstein",
+    "Charles Darwin",
+    "Marie Curie"
+   ],
+   "explanation": null
+  },
+  {
+   "region": "world",
+   "topic": "science",
+   "difficulty": "medium",
+   "question": "What is the hardest natural substance?",
+   "answer": "Diamond",
+   "wrong": [
+    "Gold",
+    "Iron",
+    "Quartz"
+   ],
+   "explanation": null
+  },
+  {
+   "region": "world",
+   "topic": "science",
+   "difficulty": "hard",
+   "question": "What is the most abundant gas in Earth's atmosphere?",
+   "answer": "Nitrogen",
+   "wrong": [
+    "Oxygen",
+    "Carbon dioxide",
+    "Argon"
+   ],
+   "explanation": null
+  },
+  {
+   "region": "world",
+   "topic": "science",
+   "difficulty": "medium",
+   "question": "Which organ pumps blood around the human body?",
+   "answer": "The heart",
+   "wrong": [
+    "The lungs",
+    "The liver",
+    "The kidneys"
+   ],
+   "explanation": null
+  },
+  {
+   "region": "world",
+   "topic": "nature",
+   "difficulty": "easy",
+   "question": "Which is the largest animal on Earth?",
+   "answer": "Blue whale",
+   "wrong": [
+    "African elephant",
+    "Giraffe",
+    "Great white shark"
+   ],
+   "explanation": null
+  },
+  {
+   "region": "world",
+   "topic": "nature",
+   "difficulty": "easy",
+   "question": "Which is the fastest land animal?",
+   "answer": "Cheetah",
+   "wrong": [
+    "Lion",
+    "Horse",
+    "Antelope"
+   ],
+   "explanation": null
+  },
+  {
+   "region": "world",
+   "topic": "nature",
+   "difficulty": "medium",
+   "question": "Which is the largest living bird?",
+   "answer": "Ostrich",
+   "wrong": [
+    "Eagle",
+    "Albatross",
+    "Emu"
+   ],
+   "explanation": null
+  },
+  {
+   "region": "world",
+   "topic": "nature",
+   "difficulty": "medium",
+   "question": "In the wild, penguins live almost entirely in which hemisphere?",
+   "answer": "Southern Hemisphere",
+   "wrong": [
+    "Northern Hemisphere",
+    "Both equally",
+    "Only at the North Pole"
+   ],
+   "explanation": null
+  },
+  {
+   "region": "world",
+   "topic": "nature",
+   "difficulty": "medium",
+   "question": "Kangaroos are native to which country?",
+   "answer": "Australia",
+   "wrong": [
+    "South Africa",
+    "Brazil",
+    "India"
+   ],
+   "explanation": null
+  },
+  {
+   "region": "world",
+   "topic": "nature",
+   "difficulty": "medium",
+   "question": "Giant pandas are native to which country?",
+   "answer": "China",
+   "wrong": [
+    "Japan",
+    "India",
+    "Thailand"
+   ],
+   "explanation": null
+  },
+  {
+   "region": "world",
+   "topic": "sport",
+   "difficulty": "medium",
+   "question": "Which country has won the men's FIFA World Cup the most times?",
+   "answer": "Brazil",
+   "wrong": [
+    "Germany",
+    "Italy",
+    "Argentina"
+   ],
+   "explanation": null
+  },
+  {
+   "region": "world",
+   "topic": "sport",
+   "difficulty": "medium",
+   "question": "Which country won the 2022 FIFA World Cup?",
+   "answer": "Argentina",
+   "wrong": [
+    "France",
+    "Brazil",
+    "Croatia"
+   ],
+   "explanation": null
+  },
+  {
+   "region": "world",
+   "topic": "sport",
+   "difficulty": "medium",
+   "question": "Which country hosted the 2022 FIFA World Cup?",
+   "answer": "Qatar",
+   "wrong": [
+    "Russia",
+    "Saudi Arabia",
+    "United Arab Emirates"
+   ],
+   "explanation": null
+  },
+  {
+   "region": "world",
+   "topic": "sport",
+   "difficulty": "medium",
+   "question": "In which country did the Olympic Games begin in ancient times?",
+   "answer": "Greece",
+   "wrong": [
+    "Italy",
+    "Egypt",
+    "China"
+   ],
+   "explanation": null
+  },
+  {
+   "region": "world",
+   "topic": "sport",
+   "difficulty": "hard",
+   "question": "In which city were the first modern Olympic Games held in 1896?",
+   "answer": "Athens",
+   "wrong": [
+    "Paris",
+    "London",
+    "Rome"
+   ],
+   "explanation": null
+  },
+  {
+   "region": "world",
+   "topic": "sport",
+   "difficulty": "medium",
+   "question": "How many players does a football team have on the pitch at kick-off?",
+   "answer": "11",
+   "wrong": [
+    "9",
+    "10",
+    "12"
+   ],
+   "explanation": null
+  },
+  {
+   "region": "world",
+   "topic": "sport",
+   "difficulty": "medium",
+   "question": "The Olympic rings have how many rings?",
+   "answer": "Five",
+   "wrong": [
+    "Four",
+    "Six",
+    "Seven"
+   ],
+   "explanation": null
+  },
+  {
+   "region": "world",
+   "topic": "sport",
+   "difficulty": "hard",
+   "question": "A marathon is approximately how long?",
+   "answer": "42 kilometres",
+   "wrong": [
+    "21 kilometres",
+    "36 kilometres",
+    "50 kilometres"
+   ],
+   "explanation": null
+  }
+ ]
+}

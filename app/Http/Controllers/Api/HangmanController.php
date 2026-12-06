@@ -81,7 +81,7 @@ class HangmanController extends Controller
                         'message' => 'Continuing active round',
                         'data' => [
                             'round_id' => $activeRound->id,
-                            'seed' => $activeRound->seed,
+                            'seed' => \App\Support\RoundSeed::commitment($activeRound->seed),
                             'time_limit' => $timeLimit,
                             'started_at' => $activeRound->started_at,
                             'time_remaining' => $timeLimit - $activeRound->created_at->diffInSeconds(now()),
@@ -182,7 +182,7 @@ class HangmanController extends Controller
                 'message' => 'Hangman round started successfully',
                 'data' => [
                     'round_id' => $round->id,
-                    'seed' => $seed,
+                    'seed' => \App\Support\RoundSeed::commitment($seed),
                     'time_limit' => $timeLimit,
                     'started_at' => $round->started_at,
                     'user_tokens' => $user->fresh()->tokens_balance,
@@ -722,6 +722,15 @@ class HangmanController extends Controller
         }
 
         $gameData = $round->game_data;
+
+        // One hint per round. Unlimited free hints would solve every word.
+        if (($gameData['hints_used'] ?? 0) >= 1) {
+            return response()->json([
+                'success' => false,
+                'message' => 'No hints available'
+            ], 422);
+        }
+
         $hint = $this->hangmanService->getHint($gameData);
 
         if (!$hint) {
@@ -730,6 +739,9 @@ class HangmanController extends Controller
                 'message' => 'No hints available'
             ], 422);
         }
+
+        $gameData['hints_used'] = ($gameData['hints_used'] ?? 0) + 1;
+        $round->update(['game_data' => $gameData]);
 
         return response()->json([
             'success' => true,

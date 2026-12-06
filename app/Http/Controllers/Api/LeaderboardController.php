@@ -5,6 +5,7 @@ namespace App\Http\Controllers\Api;
 use App\Http\Controllers\Controller;
 use App\Models\Game;
 use App\Models\Leaderboard;
+use App\Models\User;
 use App\Models\YearlyLeaderboard;
 use App\Models\GamePeriodStats;
 use App\Services\HistoricalLeaderboardService;
@@ -34,7 +35,7 @@ class LeaderboardController extends Controller
         
         $cacheKey = "leaderboards_v2:all:limit:{$limit}";
         
-        $leaderboards = Cache::remember($cacheKey, 300, function () use ($limit) {
+        $leaderboards = Cache::remember($cacheKey, HistoricalLeaderboardService::BOARD_CACHE_SECONDS, function () use ($limit) {
             // Get top players by total score across all games (sum of best scores)
             $entries = Leaderboard::current()
                 ->selectRaw('
@@ -43,13 +44,16 @@ class LeaderboardController extends Controller
                     SUM(total_plays) as total_plays,
                     SUM(best_score) as total_score,
                     AVG(best_score) as average_best_score,
-                    MAX(best_score) as highest_score
+                    MAX(best_score) as highest_score,
+                    MAX(last_played_at) as latest_played_at
                 ')
                 ->with('user')
                 ->groupBy('user_id')
                 ->orderBy('total_score', 'desc')
                 ->limit($limit)
-                ->get();
+                ->get()
+                ->filter(fn ($entry) => $entry->user !== null)
+                ->values();
                 
             // Get badges for all users
             $users = $entries->map(fn($entry) => $entry->user)->unique('id')->values();
@@ -70,16 +74,12 @@ class LeaderboardController extends Controller
                     'total_score' => $entry->total_score,
                     'average_best_score' => round($entry->average_best_score, 2),
                     'highest_score' => $entry->highest_score,
-                    'last_played_at' => $entry->user->leaderboards()
-                        ->current()
-                        ->orderBy('last_played_at', 'desc')
-                        ->first()
-                        ->last_played_at ?? null
+                    'last_played_at' => $entry->latest_played_at
                 ];
             })->toArray();
         });
 
-        $totalPlayers = Cache::remember('leaderboards:total_players', 300, function () {
+        $totalPlayers = Cache::remember('leaderboards:total_players', HistoricalLeaderboardService::BOARD_CACHE_SECONDS, function () {
             return Leaderboard::current()->distinct('user_id')->count();
         });
 
@@ -105,7 +105,7 @@ class LeaderboardController extends Controller
 
         $cacheKey = "leaderboards_v2:game:{$game->id}:{$period}:{$periodKey}:limit:{$limit}";
 
-        $leaderboard = Cache::remember($cacheKey, 300, function () use ($game, $period, $periodKey, $limit) {
+        $leaderboard = Cache::remember($cacheKey, HistoricalLeaderboardService::BOARD_CACHE_SECONDS, function () use ($game, $period, $periodKey, $limit) {
             if ($period === 'monthly' && $periodKey) {
                 return $this->historicalService->getMonthlyLeaderboard($game, $periodKey, $limit);
             } elseif ($period === 'yearly' && $periodKey) {
@@ -117,8 +117,11 @@ class LeaderboardController extends Controller
                     ->where('game_id', $game->id)
                     ->with('user')
                     ->orderBy('best_score', 'desc')
+                    ->orderBy('last_played_at', 'asc')
                     ->limit($limit)
-                    ->get();
+                    ->get()
+                    ->filter(fn ($entry) => $entry->user !== null)
+                    ->values();
                     
                 // Get badges for all users in this game context
                 $users = $entries->map(fn($entry) => $entry->user)->unique('id')->values();
@@ -144,7 +147,20 @@ class LeaderboardController extends Controller
             }
         });
 
-        $totalPlayers = count($leaderboard);
+        // Everyone on this board, not just the rows returned on this page.
+        $totalPlayers = Cache::remember(
+            "leaderboards_v2:game_players:{$game->id}:{$period}:{$periodKey}",
+            HistoricalLeaderboardService::BOARD_CACHE_SECONDS,
+            function () use ($game, $period, $periodKey) {
+                if ($period === 'yearly' && $periodKey) {
+                    return YearlyLeaderboard::where('game_id', $game->id)->where('year', (int) $periodKey)->count();
+                }
+
+                $query = Leaderboard::where('game_id', $game->id);
+
+                return ($period === 'monthly' && $periodKey ? $query->monthly($periodKey) : $query->current())->count();
+            }
+        );
         
         $periodLabel = match($period) {
             'monthly' => $periodKey ? Carbon::createFromFormat('Ym', $periodKey)->format('F Y') : 'This Month',
@@ -205,7 +221,7 @@ class LeaderboardController extends Controller
 
         $cacheKey = "leaderboards_v2:top_players:{$period}:limit:{$limit}";
 
-        $players = Cache::remember($cacheKey, 600, function () use ($period, $limit) {
+        $players = Cache::remember($cacheKey, HistoricalLeaderboardService::BOARD_CACHE_SECONDS, function () use ($period, $limit) {
             if ($period === 'current') {
                 // Get top players by total score across all games (sum of best scores)
                 $players = Leaderboard::current()
@@ -276,30 +292,38 @@ class LeaderboardController extends Controller
         $cacheKey = "leaderboards_v2:rank:user:{$user->id}:game:{$game->id}:{$period}:{$periodKey}";
 
         $rankData = Cache::remember($cacheKey, 60, function () use ($user, $game, $period, $periodKey) {
-            $query = Leaderboard::where('game_id', $game->id);
+            // A fresh query per question: builders are mutable, so reusing one
+            // would carry the user filter into the rank and player counts.
+            $board = function () use ($game, $period, $periodKey) {
+                $query = Leaderboard::where('game_id', $game->id);
 
-            if ($period === 'monthly' && $periodKey) {
-                $query->monthly($periodKey);
-            } elseif ($period === 'yearly' && $periodKey) {
-                $query->yearly($periodKey);
-            } else {
-                $query->current();
-            }
+                if ($period === 'monthly' && $periodKey) {
+                    return $query->monthly($periodKey);
+                }
 
-            $userEntry = $query->where('user_id', $user->id)->first();
+                if ($period === 'yearly' && $periodKey) {
+                    return $query->yearly($periodKey);
+                }
+
+                return $query->current();
+            };
+
+            $userEntry = $board()->where('user_id', $user->id)->first();
+            $totalPlayers = $board()->count();
 
             if (!$userEntry) {
                 return [
                     'user_entry' => null,
                     'rank' => null,
-                    'total_players' => $query->distinct('user_id')->count(),
+                    'total_players' => $totalPlayers,
                     'percentile' => null
                 ];
             }
 
-            $rank = $query->where('best_score', '>', $userEntry->best_score)->count() + 1;
-            $totalPlayers = $query->distinct('user_id')->count();
-            $percentile = round((($totalPlayers - $rank) / $totalPlayers) * 100, 1);
+            $rank = $board()->where('best_score', '>', $userEntry->best_score)->count() + 1;
+            $percentile = $totalPlayers > 0
+                ? round((($totalPlayers - $rank) / $totalPlayers) * 100, 1)
+                : null;
 
             return [
                 'user_entry' => [
@@ -328,7 +352,7 @@ class LeaderboardController extends Controller
     {
         $userId = $request->get('player_id');
         if ($userId) {
-            $user = \App\Models\User::find($userId);
+            $user = User::find($userId);
             if (!$user) {
                 return response()->json([
                     'success' => false,
@@ -341,7 +365,7 @@ class LeaderboardController extends Controller
 
         $cacheKey = "leaderboards:stats:user:{$user->id}";
 
-        $stats = Cache::remember($cacheKey, 1800, function () use ($user) {
+        $stats = Cache::remember($cacheKey, 300, function () use ($user) {
             // Current stats
             $currentStats = Leaderboard::current()
                 ->where('user_id', $user->id)
@@ -410,42 +434,6 @@ class LeaderboardController extends Controller
     }
 
     /**
-     * Clear leaderboard cache (admin function)
-     */
-    public function clearCache(Request $request): JsonResponse
-    {
-        $user = $request->user();
-        
-        // In production, add admin middleware
-        // For now, allowing any authenticated user
-        
-        $tags = [
-            'leaderboards:*',
-            'leaderboards:all:*',
-            'leaderboards:game:*',
-            'leaderboards:periods:*',
-            'leaderboards:top_players:*',
-            'leaderboards:rank:*',
-            'leaderboards:stats:*'
-        ];
-
-        foreach ($tags as $tag) {
-            Cache::forget($tag);
-        }
-
-        // Clear all cache keys that start with leaderboards
-        $keys = Cache::getRedis()->keys('*leaderboards*');
-        if (!empty($keys)) {
-            Cache::getRedis()->del($keys);
-        }
-
-        return response()->json([
-            'success' => true,
-            'message' => 'Leaderboard cache cleared successfully'
-        ]);
-    }
-
-    /**
      * Get public player statistics for sharing (no authentication required)
      */
     public function shareStats(Request $request, $userId): JsonResponse
@@ -462,7 +450,7 @@ class LeaderboardController extends Controller
 
             $cacheKey = "leaderboards:share:user:{$userId}";
 
-            $shareData = Cache::remember($cacheKey, 1800, function () use ($user) {
+            $shareData = Cache::remember($cacheKey, 300, function () use ($user) {
                 // Current stats
                 $currentStats = Leaderboard::current()
                     ->where('user_id', $user->id)

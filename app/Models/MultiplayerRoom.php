@@ -20,6 +20,11 @@ class MultiplayerRoom extends Model
         'room_code',
         'host_user_id',
         'game_id',
+        'game_duration',
+        'duration_minutes',
+        'has_active_bets',
+        'total_bet_pool',
+        'abandonment_log',
         'room_name',
         'description',
         'status',
@@ -39,10 +44,31 @@ class MultiplayerRoom extends Model
         'game_config' => 'array',
         'game_state' => 'array',
         'final_scores' => 'array',
+        'abandonment_log' => 'array',
+        'has_active_bets' => 'boolean',
         'is_private' => 'boolean',
         'started_at' => 'datetime',
         'completed_at' => 'datetime',
     ];
+
+    /**
+     * Never serialise live game state (hands, deck order, secret codes) into
+     * generic room responses. Only the lobby's bet proposal is public; each
+     * game controller builds its own per-player view from \$room->game_state.
+     */
+    public function attributesToArray()
+    {
+        $attributes = parent::attributesToArray();
+
+        if (array_key_exists('game_state', $attributes)) {
+            $state = $attributes['game_state'];
+            $attributes['game_state'] = is_array($state) && isset($state['bet_proposal'])
+                ? ['bet_proposal' => $state['bet_proposal']]
+                : null;
+        }
+
+        return $attributes;
+    }
 
     protected static function boot()
     {
@@ -53,6 +79,44 @@ class MultiplayerRoom extends Model
                 $room->room_code = static::generateUniqueRoomCode();
             }
         });
+
+        // Keep the turn clock of turn-based games in one place: whichever code
+        // path saves the state, the deadline always matches whose turn it is.
+        static::saving(function ($room) {
+            if ($room->isDirty('game_state')) {
+                $room->stampTurnClock();
+            }
+        });
+    }
+
+    /**
+     * (Re)start the turn timer when the turn passes or a card is played.
+     * Other saves by the same player only guarantee a short follow-up window.
+     */
+    protected function stampTurnClock(): void
+    {
+        $state = $this->game_state;
+
+        if (!is_array($state) || !isset($state['players'], $state['current_player']) || ($state['phase'] ?? null) !== 'playing') {
+            return;
+        }
+
+        $previous = json_decode((string) $this->getRawOriginal('game_state'), true);
+        $turnOf = fn ($s) => is_array($s) && isset($s['players'][$s['current_player'] ?? -1])
+            ? [$s['players'][$s['current_player']]['user_id'] ?? null, $s['turn_count'] ?? 0]
+            : null;
+
+        $turnSeconds = (int) config('games.games.crazy.turn_seconds', 30);
+        $now = now();
+
+        if (empty($state['turn_deadline']) || $turnOf($state) !== $turnOf($previous)) {
+            $state['turn_started_at'] = $now->toISOString();
+            $state['turn_deadline'] = $now->copy()->addSeconds($turnSeconds)->toISOString();
+        } elseif ($now->copy()->addSeconds(12)->gt(\Carbon\Carbon::parse($state['turn_deadline']))) {
+            $state['turn_deadline'] = $now->copy()->addSeconds(12)->toISOString();
+        }
+
+        $this->game_state = $state;
     }
 
     // Relationships
@@ -179,7 +243,9 @@ class MultiplayerRoom extends Model
 
     public function startGame(): bool
     {
-        if ($this->status !== 'waiting' || $this->current_players < 2) {
+        $players = $this->participants()->where('status', '!=', 'invited')->count();
+
+        if ($this->status !== 'waiting' || $players < 2) {
             return false;
         }
 
@@ -188,8 +254,8 @@ class MultiplayerRoom extends Model
             'started_at' => now(),
         ]);
 
-        // Update all participants to playing status
-        $this->participants()->update(['status' => 'playing']);
+        // Everyone who joined is now playing; pending invitations are not players.
+        $this->participants()->where('status', '!=', 'invited')->update(['status' => 'playing']);
 
         return true;
     }

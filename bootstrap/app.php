@@ -15,6 +15,7 @@ return Application::configure(basePath: dirname(__DIR__))
         $middleware->alias([
             'active.subscription' => \App\Http\Middleware\EnsureActiveSubscription::class,
             'sanctum.access' => \App\Http\Middleware\EnsureSanctumAccessToken::class,
+            'room.lock' => \App\Http\Middleware\SerializeRoomActions::class,
         ]);
 
         $middleware->redirectGuestsTo(function ($request) {

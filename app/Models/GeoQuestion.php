@@ -19,14 +19,51 @@ class GeoQuestion extends Model
         'explanation',
         'points',
         'is_active',
+        'topic',
+        'source',
+        'text_hash',
+        'question_am',
+        'options_am',
+        'explanation_am',
     ];
 
     protected $casts = [
         'options' => 'array',
+        'options_am' => 'array',
         'correct_answer' => 'integer',
         'points' => 'integer',
         'is_active' => 'boolean',
     ];
+
+    /**
+     * Fingerprint of a question's wording: case, spacing and punctuation are
+     * ignored so near-identical copies collide.
+     */
+    public static function fingerprint(string $question): string
+    {
+        $normalised = preg_replace('/[^\p{L}\p{N}]+/u', ' ', mb_strtolower($question));
+
+        return sha1(trim((string) $normalised));
+    }
+
+    /**
+     * What a player may see before answering: never the answer itself.
+     * Falls back to English wherever an Amharic translation is missing.
+     */
+    public function forPlayer(string $locale = 'en'): array
+    {
+        $amharic = $locale === 'am' && $this->question_am && is_array($this->options_am) && count($this->options_am) === 4;
+
+        return [
+            'id' => $this->question_id,
+            'question' => $amharic ? $this->question_am : $this->question,
+            'options' => $amharic ? $this->options_am : $this->options,
+            'category' => $this->category,
+            'topic' => $this->topic,
+            'difficulty' => $this->difficulty,
+            'points' => $this->points,
+        ];
+    }
 
     /**
      * Scope for active questions only

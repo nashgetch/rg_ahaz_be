@@ -1,0 +1,2254 @@
+{
+ "_about": "Hand-written questions about Africa outside Ethiopia (region 'africa'): geography, history, culture, sport, nature and science.",
+ "questions": [
+  {
+   "region": "africa",
+   "topic": "geography",
+   "difficulty": "easy",
+   "question": "Which is the longest river in Africa?",
+   "answer": "Nile",
+   "wrong": [
+    "Congo",
+    "Niger",
+    "Zambezi"
+   ],
+   "explanation": "The Nile runs about 6,650 km from East Africa to the Mediterranean."
+  },
+  {
+   "region": "africa",
+   "topic": "geography",
+   "difficulty": "easy",
+   "question": "Which ocean lies along the east coast of Africa?",
+   "answer": "Indian Ocean",
+   "wrong": [
+    "Atlantic Ocean",
+    "Pacific Ocean",
+    "Arctic Ocean"
+   ],
+   "explanation": "The Indian Ocean washes the coast from Somalia down to South Africa."
+  },
+  {
+   "region": "africa",
+   "topic": "geography",
+   "difficulty": "easy",
+   "question": "Which ocean lies along the west coast of Africa?",
+   "answer": "Atlantic Ocean",
+   "wrong": [
+    "Indian Ocean",
+    "Pacific Ocean",
+    "Arctic Ocean"
+   ],
+   "explanation": "The Atlantic borders Africa from Morocco to South Africa."
+  },
+  {
+   "region": "africa",
+   "topic": "geography",
+   "difficulty": "easy",
+   "question": "Which sea lies between North Africa and Europe?",
+   "answer": "Mediterranean Sea",
+   "wrong": [
+    "Red Sea",
+    "Black Sea",
+    "Caspian Sea"
+   ],
+   "explanation": "The Mediterranean separates North Africa from southern Europe."
+  },
+  {
+   "region": "africa",
+   "topic": "geography",
+   "difficulty": "easy",
+   "question": "Lagos is the biggest city of which country?",
+   "answer": "Nigeria",
+   "wrong": [
+    "Ghana",
+    "Kenya",
+    "Senegal"
+   ],
+   "explanation": "Lagos was Nigeria's capital until Abuja replaced it in 1991."
+  },
+  {
+   "region": "africa",
+   "topic": "geography",
+   "difficulty": "easy",
+   "question": "Casablanca is a famous port city in which country?",
+   "answer": "Morocco",
+   "wrong": [
+    "Egypt",
+    "Tunisia",
+    "Senegal"
+   ],
+   "explanation": "Casablanca is Morocco's largest city and main port."
+  },
+  {
+   "region": "africa",
+   "topic": "geography",
+   "difficulty": "easy",
+   "question": "Johannesburg is the largest city of which country?",
+   "answer": "South Africa",
+   "wrong": [
+    "Zimbabwe",
+    "Namibia",
+    "Zambia"
+   ],
+   "explanation": "Johannesburg grew up around the gold mines of the Witwatersrand."
+  },
+  {
+   "region": "africa",
+   "topic": "geography",
+   "difficulty": "easy",
+   "question": "The port city of Mombasa is in which country?",
+   "answer": "Kenya",
+   "wrong": [
+    "Tanzania",
+    "Somalia",
+    "Mozambique"
+   ],
+   "explanation": "Mombasa is Kenya's main port on the Indian Ocean."
+  },
+  {
+   "region": "africa",
+   "topic": "geography",
+   "difficulty": "easy",
+   "question": "Which river flows through Cairo?",
+   "answer": "Nile",
+   "wrong": [
+    "Niger",
+    "Congo",
+    "Orange"
+   ],
+   "explanation": "Cairo sits on the Nile just before the river spreads into its delta."
+  },
+  {
+   "region": "africa",
+   "topic": "geography",
+   "difficulty": "hard",
+   "question": "What is the southernmost point of the African mainland?",
+   "answer": "Cape Agulhas",
+   "wrong": [
+    "Cape of Good Hope",
+    "Cape Point",
+    "Cape Bon"
+   ],
+   "explanation": "Cape Agulhas, not the Cape of Good Hope, is Africa's true southern tip."
+  },
+  {
+   "region": "africa",
+   "topic": "geography",
+   "difficulty": "easy",
+   "question": "Which two oceans meet off the southern tip of Africa?",
+   "answer": "Atlantic and Indian",
+   "wrong": [
+    "Atlantic and Pacific",
+    "Indian and Pacific",
+    "Atlantic and Arctic"
+   ],
+   "explanation": "The Atlantic and Indian Oceans meet off South Africa's coast."
+  },
+  {
+   "region": "africa",
+   "topic": "geography",
+   "difficulty": "easy",
+   "question": "Which of these countries is landlocked?",
+   "answer": "Uganda",
+   "wrong": [
+    "Kenya",
+    "Tanzania",
+    "Somalia"
+   ],
+   "explanation": "Uganda has no sea coast, though it has a long shore on Lake Victoria."
+  },
+  {
+   "region": "africa",
+   "topic": "geography",
+   "difficulty": "medium",
+   "question": "Which of these countries has no sea coast?",
+   "answer": "Zambia",
+   "wrong": [
+    "Angola",
+    "Mozambique",
+    "Namibia"
+   ],
+   "explanation": "Zambia is surrounded by eight other countries."
+  },
+  {
+   "region": "africa",
+   "topic": "geography",
+   "difficulty": "medium",
+   "question": "Which of these West African countries is landlocked?",
+   "answer": "Mali",
+   "wrong": [
+    "Senegal",
+    "Ghana",
+    "Nigeria"
+   ],
+   "explanation": "Mali lies deep inland, reaching north into the Sahara."
+  },
+  {
+   "region": "africa",
+   "topic": "geography",
+   "difficulty": "medium",
+   "question": "Lesotho is completely surrounded by which country?",
+   "answer": "South Africa",
+   "wrong": [
+    "Botswana",
+    "Zimbabwe",
+    "Mozambique"
+   ],
+   "explanation": "Lesotho is a mountain kingdom lying entirely inside South Africa."
+  },
+  {
+   "region": "africa",
+   "topic": "geography",
+   "difficulty": "medium",
+   "question": "Which is the second-longest river in Africa?",
+   "answer": "Congo",
+   "wrong": [
+    "Niger",
+    "Zambezi",
+    "Orange"
+   ],
+   "explanation": "The Congo is about 4,700 km long and carries more water than any other African river."
+  },
+  {
+   "region": "africa",
+   "topic": "geography",
+   "difficulty": "medium",
+   "question": "Which is the longest river in West Africa?",
+   "answer": "Niger",
+   "wrong": [
+    "Volta",
+    "Senegal",
+    "Gambia"
+   ],
+   "explanation": "The Niger flows about 4,180 km through Guinea, Mali, Niger and Nigeria."
+  },
+  {
+   "region": "africa",
+   "topic": "geography",
+   "difficulty": "easy",
+   "question": "The Sahel is the dry belt just south of which desert?",
+   "answer": "Sahara",
+   "wrong": [
+    "Kalahari",
+    "Namib",
+    "Karoo"
+   ],
+   "explanation": "The Sahel stretches across Africa between the Sahara and the wetter savannas."
+  },
+  {
+   "region": "africa",
+   "topic": "geography",
+   "difficulty": "hard",
+   "question": "Mount Kenya stands very close to which imaginary line?",
+   "answer": "The Equator",
+   "wrong": [
+    "The Tropic of Cancer",
+    "The Tropic of Capricorn",
+    "The Prime Meridian"
+   ],
+   "explanation": "Mount Kenya lies just south of the Equator yet has ice near its top."
+  },
+  {
+   "region": "africa",
+   "topic": "geography",
+   "difficulty": "medium",
+   "question": "Which channel separates Madagascar from the African mainland?",
+   "answer": "Mozambique Channel",
+   "wrong": [
+    "English Channel",
+    "Strait of Gibraltar",
+    "Strait of Hormuz"
+   ],
+   "explanation": "The Mozambique Channel is about 400 km wide at its narrowest."
+  },
+  {
+   "region": "africa",
+   "topic": "geography",
+   "difficulty": "hard",
+   "question": "The Bab-el-Mandeb strait links the Red Sea with which gulf?",
+   "answer": "Gulf of Aden",
+   "wrong": [
+    "Gulf of Guinea",
+    "Persian Gulf",
+    "Gulf of Mexico"
+   ],
+   "explanation": "Bab-el-Mandeb lies between Djibouti and Yemen."
+  },
+  {
+   "region": "africa",
+   "topic": "geography",
+   "difficulty": "medium",
+   "question": "Which island nation lies off the west coast of Africa?",
+   "answer": "Cape Verde",
+   "wrong": [
+    "Seychelles",
+    "Mauritius",
+    "Comoros"
+   ],
+   "explanation": "Cape Verde is a group of volcanic islands in the Atlantic, west of Senegal."
+  },
+  {
+   "region": "africa",
+   "topic": "geography",
+   "difficulty": "easy",
+   "question": "Mauritius is an island country in which ocean?",
+   "answer": "Indian Ocean",
+   "wrong": [
+    "Atlantic Ocean",
+    "Pacific Ocean",
+    "Arctic Ocean"
+   ],
+   "explanation": "Mauritius lies east of Madagascar in the Indian Ocean."
+  },
+  {
+   "region": "africa",
+   "topic": "geography",
+   "difficulty": "hard",
+   "question": "The Canary Islands, off north-west Africa, belong to which country?",
+   "answer": "Spain",
+   "wrong": [
+    "Portugal",
+    "France",
+    "Italy"
+   ],
+   "explanation": "The Canary Islands are a region of Spain about 100 km from Morocco."
+  },
+  {
+   "region": "africa",
+   "topic": "geography",
+   "difficulty": "medium",
+   "question": "The White Nile flows out of which great lake?",
+   "answer": "Lake Victoria",
+   "wrong": [
+    "Lake Tanganyika",
+    "Lake Malawi",
+    "Lake Chad"
+   ],
+   "explanation": "The White Nile leaves Lake Victoria at Jinja in Uganda."
+  },
+  {
+   "region": "africa",
+   "topic": "geography",
+   "difficulty": "hard",
+   "question": "Lake Tanganyika is shared by Tanzania, DR Congo, Zambia and which country?",
+   "answer": "Burundi",
+   "wrong": [
+    "Rwanda",
+    "Uganda",
+    "Malawi"
+   ],
+   "explanation": "Burundi's largest city, Bujumbura, lies on Lake Tanganyika."
+  },
+  {
+   "region": "africa",
+   "topic": "geography",
+   "difficulty": "hard",
+   "question": "Lake Kariba, a huge man-made lake, is on which river?",
+   "answer": "Zambezi",
+   "wrong": [
+    "Limpopo",
+    "Congo",
+    "Orange"
+   ],
+   "explanation": "Lake Kariba was formed by the Kariba Dam between Zambia and Zimbabwe."
+  },
+  {
+   "region": "africa",
+   "topic": "geography",
+   "difficulty": "medium",
+   "question": "The Sinai Peninsula belongs to which country?",
+   "answer": "Egypt",
+   "wrong": [
+    "Libya",
+    "Sudan",
+    "Tunisia"
+   ],
+   "explanation": "Sinai is the part of Egypt that lies in Asia, east of the Suez Canal."
+  },
+  {
+   "region": "africa",
+   "topic": "geography",
+   "difficulty": "medium",
+   "question": "The Great Sphinx stands beside the pyramids at which place in Egypt?",
+   "answer": "Giza",
+   "wrong": [
+    "Luxor",
+    "Aswan",
+    "Alexandria"
+   ],
+   "explanation": "The Sphinx has a lion's body and a human head carved from rock."
+  },
+  {
+   "region": "africa",
+   "topic": "geography",
+   "difficulty": "medium",
+   "question": "Ngorongoro Crater is in which country?",
+   "answer": "Tanzania",
+   "wrong": [
+    "Kenya",
+    "Uganda",
+    "Zambia"
+   ],
+   "explanation": "Ngorongoro is a huge collapsed volcano full of wildlife."
+  },
+  {
+   "region": "africa",
+   "topic": "geography",
+   "difficulty": "medium",
+   "question": "Which country is known as the 'Land of a Thousand Hills'?",
+   "answer": "Rwanda",
+   "wrong": [
+    "Chad",
+    "Botswana",
+    "Niger"
+   ],
+   "explanation": "Rwanda's landscape is almost entirely hills and mountains."
+  },
+  {
+   "region": "africa",
+   "topic": "geography",
+   "difficulty": "medium",
+   "question": "Which country is nicknamed the 'Pearl of Africa'?",
+   "answer": "Uganda",
+   "wrong": [
+    "Libya",
+    "Mauritania",
+    "Namibia"
+   ],
+   "explanation": "Winston Churchill made the nickname famous in a book about his travels."
+  },
+  {
+   "region": "africa",
+   "topic": "history",
+   "difficulty": "easy",
+   "question": "What were the rulers of ancient Egypt called?",
+   "answer": "Pharaohs",
+   "wrong": [
+    "Emperors",
+    "Sultans",
+    "Caesars"
+   ],
+   "explanation": "Pharaohs were seen as both kings and living gods."
+  },
+  {
+   "region": "africa",
+   "topic": "history",
+   "difficulty": "easy",
+   "question": "What is the picture writing of ancient Egypt called?",
+   "answer": "Hieroglyphs",
+   "wrong": [
+    "Cuneiform",
+    "Runes",
+    "Braille"
+   ],
+   "explanation": "Hieroglyphs used hundreds of picture signs for sounds and words."
+  },
+  {
+   "region": "africa",
+   "topic": "history",
+   "difficulty": "easy",
+   "question": "What do we call the preserved, wrapped bodies of ancient Egypt?",
+   "answer": "Mummies",
+   "wrong": [
+    "Statues",
+    "Scrolls",
+    "Obelisks"
+   ],
+   "explanation": "Egyptians preserved bodies because they believed in life after death."
+  },
+  {
+   "region": "africa",
+   "topic": "history",
+   "difficulty": "easy",
+   "question": "The pyramids of Egypt were built mainly as what?",
+   "answer": "Tombs",
+   "wrong": [
+    "Markets",
+    "Forts",
+    "Schools"
+   ],
+   "explanation": "Pyramids were royal tombs for pharaohs."
+  },
+  {
+   "region": "africa",
+   "topic": "history",
+   "difficulty": "easy",
+   "question": "Ancient Egyptians made a paper-like writing sheet from which plant?",
+   "answer": "Papyrus",
+   "wrong": [
+    "Bamboo",
+    "Cotton",
+    "Baobab"
+   ],
+   "explanation": "Papyrus reeds grew along the Nile; the word 'paper' comes from it."
+  },
+  {
+   "region": "africa",
+   "topic": "history",
+   "difficulty": "medium",
+   "question": "Which stone helped scholars learn to read Egyptian hieroglyphs?",
+   "answer": "Rosetta Stone",
+   "wrong": [
+    "Black Stone",
+    "Blarney Stone",
+    "Stone of Scone"
+   ],
+   "explanation": "The Rosetta Stone carries the same text in three scripts."
+  },
+  {
+   "region": "africa",
+   "topic": "history",
+   "difficulty": "medium",
+   "question": "Which pharaoh's tomb was found almost untouched in 1922?",
+   "answer": "Tutankhamun",
+   "wrong": [
+    "Ramses II",
+    "Khufu",
+    "Akhenaten"
+   ],
+   "explanation": "Howard Carter found Tutankhamun's tomb in the Valley of the Kings."
+  },
+  {
+   "region": "africa",
+   "topic": "history",
+   "difficulty": "hard",
+   "question": "The Great Pyramid of Giza was built for which pharaoh?",
+   "answer": "Khufu",
+   "wrong": [
+    "Ramses II",
+    "Tutankhamun",
+    "Akhenaten"
+   ],
+   "explanation": "Khufu, also called Cheops, ruled about 4,500 years ago."
+  },
+  {
+   "region": "africa",
+   "topic": "history",
+   "difficulty": "easy",
+   "question": "The ancient city of Alexandria was founded by which conqueror?",
+   "answer": "Alexander the Great",
+   "wrong": [
+    "Julius Caesar",
+    "Hannibal",
+    "Napoleon"
+   ],
+   "explanation": "Alexander founded the city in 331 BC and it became a centre of learning."
+  },
+  {
+   "region": "africa",
+   "topic": "history",
+   "difficulty": "medium",
+   "question": "Mansa Musa is famous for a lavish 1324 pilgrimage to which city?",
+   "answer": "Mecca",
+   "wrong": [
+    "Jerusalem",
+    "Rome",
+    "Baghdad"
+   ],
+   "explanation": "He gave away so much gold on the way that prices in Cairo were upset for years."
+  },
+  {
+   "region": "africa",
+   "topic": "history",
+   "difficulty": "medium",
+   "question": "West African gold was traded across the Sahara mainly for which good?",
+   "answer": "Salt",
+   "wrong": [
+    "Tea",
+    "Rubber",
+    "Coal"
+   ],
+   "explanation": "Salt from Saharan mines was so valued that it was traded for gold."
+  },
+  {
+   "region": "africa",
+   "topic": "history",
+   "difficulty": "hard",
+   "question": "The name 'Zimbabwe' comes from Shona words meaning what?",
+   "answer": "Houses of stone",
+   "wrong": [
+    "Land of gold",
+    "River of smoke",
+    "Home of lions"
+   ],
+   "explanation": "The name refers to the stone-walled city of Great Zimbabwe."
+  },
+  {
+   "region": "africa",
+   "topic": "history",
+   "difficulty": "medium",
+   "question": "Which Carthaginian general crossed the Alps with war elephants?",
+   "answer": "Hannibal",
+   "wrong": [
+    "Scipio",
+    "Spartacus",
+    "Attila"
+   ],
+   "explanation": "Hannibal invaded Italy across the Alps in 218 BC."
+  },
+  {
+   "region": "africa",
+   "topic": "history",
+   "difficulty": "medium",
+   "question": "Carthage fought the Punic Wars against which power?",
+   "answer": "Rome",
+   "wrong": [
+    "Persia",
+    "Athens",
+    "Babylon"
+   ],
+   "explanation": "Rome destroyed Carthage in 146 BC after three wars."
+  },
+  {
+   "region": "africa",
+   "topic": "history",
+   "difficulty": "hard",
+   "question": "The kingdom of Benin, famous for its bronzes, was in which modern country?",
+   "answer": "Nigeria",
+   "wrong": [
+    "Benin",
+    "Togo",
+    "Ghana"
+   ],
+   "explanation": "Benin City is in southern Nigeria, not in the modern country of Benin."
+  },
+  {
+   "region": "africa",
+   "topic": "history",
+   "difficulty": "medium",
+   "question": "The Ashanti (Asante) Empire was in which modern country?",
+   "answer": "Ghana",
+   "wrong": [
+    "Nigeria",
+    "Mali",
+    "Senegal"
+   ],
+   "explanation": "The Asante kingdom was centred on the city of Kumasi."
+  },
+  {
+   "region": "africa",
+   "topic": "history",
+   "difficulty": "medium",
+   "question": "Shaka was a famous 19th-century king of which people?",
+   "answer": "Zulu",
+   "wrong": [
+    "Maasai",
+    "Yoruba",
+    "Hausa"
+   ],
+   "explanation": "Shaka built the Zulu kingdom into a strong military power."
+  },
+  {
+   "region": "africa",
+   "topic": "history",
+   "difficulty": "medium",
+   "question": "European powers divided up Africa at an 1884-85 conference in which city?",
+   "answer": "Berlin",
+   "wrong": [
+    "Paris",
+    "London",
+    "Vienna"
+   ],
+   "explanation": "The Berlin Conference set rules for the European 'Scramble for Africa'."
+  },
+  {
+   "region": "africa",
+   "topic": "history",
+   "difficulty": "hard",
+   "question": "The Suez Canal opened in which year?",
+   "answer": "1869",
+   "wrong": [
+    "1799",
+    "1914",
+    "1956"
+   ],
+   "explanation": "The canal took ten years to dig and opened in November 1869."
+  },
+  {
+   "region": "africa",
+   "topic": "history",
+   "difficulty": "medium",
+   "question": "Which West African country was called the Gold Coast in colonial times?",
+   "answer": "Ghana",
+   "wrong": [
+    "Nigeria",
+    "Liberia",
+    "Gambia"
+   ],
+   "explanation": "The Gold Coast took the name Ghana at independence."
+  },
+  {
+   "region": "africa",
+   "topic": "history",
+   "difficulty": "medium",
+   "question": "Zimbabwe was known by which name before 1980?",
+   "answer": "Rhodesia",
+   "wrong": [
+    "Nyasaland",
+    "Tanganyika",
+    "Bechuanaland"
+   ],
+   "explanation": "It was named Rhodesia after the colonialist Cecil Rhodes."
+  },
+  {
+   "region": "africa",
+   "topic": "history",
+   "difficulty": "medium",
+   "question": "Which country was called Zaire from 1971 to 1997?",
+   "answer": "DR Congo",
+   "wrong": [
+    "Angola",
+    "Zambia",
+    "Cameroon"
+   ],
+   "explanation": "Zaire returned to the name Democratic Republic of the Congo in 1997."
+  },
+  {
+   "region": "africa",
+   "topic": "history",
+   "difficulty": "medium",
+   "question": "Tanzania was formed in 1964 when Tanganyika united with which island?",
+   "answer": "Zanzibar",
+   "wrong": [
+    "Madagascar",
+    "Mauritius",
+    "Comoros"
+   ],
+   "explanation": "The name Tanzania blends Tanganyika and Zanzibar."
+  },
+  {
+   "region": "africa",
+   "topic": "history",
+   "difficulty": "easy",
+   "question": "Nigeria became independent in 1960 from which country?",
+   "answer": "United Kingdom",
+   "wrong": [
+    "France",
+    "Portugal",
+    "Belgium"
+   ],
+   "explanation": "Nigeria's independence day is 1 October 1960."
+  },
+  {
+   "region": "africa",
+   "topic": "history",
+   "difficulty": "medium",
+   "question": "Angola and Mozambique became independent in 1975 from which country?",
+   "answer": "Portugal",
+   "wrong": [
+    "Spain",
+    "France",
+    "Netherlands"
+   ],
+   "explanation": "Portugal was among the last European powers to leave Africa."
+  },
+  {
+   "region": "africa",
+   "topic": "history",
+   "difficulty": "medium",
+   "question": "Who was the first president of Kenya?",
+   "answer": "Jomo Kenyatta",
+   "wrong": [
+    "Julius Nyerere",
+    "Kwame Nkrumah",
+    "Kenneth Kaunda"
+   ],
+   "explanation": "Kenyatta led Kenya from independence in 1963 until 1978."
+  },
+  {
+   "region": "africa",
+   "topic": "history",
+   "difficulty": "medium",
+   "question": "Who was the first president of Tanzania?",
+   "answer": "Julius Nyerere",
+   "wrong": [
+    "Jomo Kenyatta",
+    "Kenneth Kaunda",
+    "Milton Obote"
+   ],
+   "explanation": "Nyerere led the country from independence until 1985."
+  },
+  {
+   "region": "africa",
+   "topic": "history",
+   "difficulty": "hard",
+   "question": "Liberia's capital, Monrovia, is named after which US president?",
+   "answer": "James Monroe",
+   "wrong": [
+    "George Washington",
+    "Abraham Lincoln",
+    "Thomas Jefferson"
+   ],
+   "explanation": "Liberia was founded as a home for freed slaves from the United States."
+  },
+  {
+   "region": "africa",
+   "topic": "history",
+   "difficulty": "medium",
+   "question": "In which year was Nelson Mandela released from prison?",
+   "answer": "1990",
+   "wrong": [
+    "1980",
+    "1985",
+    "1994"
+   ],
+   "explanation": "Mandela walked free on 11 February 1990."
+  },
+  {
+   "region": "africa",
+   "topic": "history",
+   "difficulty": "medium",
+   "question": "How many years did Nelson Mandela spend in prison in total?",
+   "answer": "27",
+   "wrong": [
+    "7",
+    "17",
+    "37"
+   ],
+   "explanation": "He was held from 1962 until his release in 1990."
+  },
+  {
+   "region": "africa",
+   "topic": "history",
+   "difficulty": "medium",
+   "question": "By which clan name was Nelson Mandela fondly known?",
+   "answer": "Madiba",
+   "wrong": [
+    "Mwalimu",
+    "Mzee",
+    "Baba"
+   ],
+   "explanation": "Madiba is the name of the Thembu clan to which Mandela belonged."
+  },
+  {
+   "region": "africa",
+   "topic": "history",
+   "difficulty": "hard",
+   "question": "With whom did Nelson Mandela share the 1993 Nobel Peace Prize?",
+   "answer": "F. W. de Klerk",
+   "wrong": [
+    "Desmond Tutu",
+    "Kofi Annan",
+    "Albert Luthuli"
+   ],
+   "explanation": "They were honoured for ending apartheid peacefully."
+  },
+  {
+   "region": "africa",
+   "topic": "history",
+   "difficulty": "medium",
+   "question": "Which explorer named Victoria Falls after the British queen?",
+   "answer": "David Livingstone",
+   "wrong": [
+    "Henry Stanley",
+    "Vasco da Gama",
+    "Mungo Park"
+   ],
+   "explanation": "Livingstone reached the falls in 1855."
+  },
+  {
+   "region": "africa",
+   "topic": "history",
+   "difficulty": "hard",
+   "question": "Which Portuguese sailor first sailed around Africa to reach India, in 1498?",
+   "answer": "Vasco da Gama",
+   "wrong": [
+    "Christopher Columbus",
+    "Ferdinand Magellan",
+    "Marco Polo"
+   ],
+   "explanation": "Da Gama rounded the Cape of Good Hope and crossed the Indian Ocean."
+  },
+  {
+   "region": "africa",
+   "topic": "culture",
+   "difficulty": "easy",
+   "question": "Which language is the most widely spoken in Egypt?",
+   "answer": "Arabic",
+   "wrong": [
+    "Swahili",
+    "French",
+    "Hausa"
+   ],
+   "explanation": "Arabic is the main language across North Africa."
+  },
+  {
+   "region": "africa",
+   "topic": "culture",
+   "difficulty": "easy",
+   "question": "Which of these languages is spoken mainly in South Africa?",
+   "answer": "Zulu",
+   "wrong": [
+    "Hausa",
+    "Wolof",
+    "Yoruba"
+   ],
+   "explanation": "Zulu is the most common home language in South Africa."
+  },
+  {
+   "region": "africa",
+   "topic": "culture",
+   "difficulty": "easy",
+   "question": "Which of these is a major language of northern Nigeria?",
+   "answer": "Hausa",
+   "wrong": [
+    "Zulu",
+    "Swahili",
+    "Shona"
+   ],
+   "explanation": "Hausa is spoken by tens of millions across Nigeria and Niger."
+  },
+  {
+   "region": "africa",
+   "topic": "culture",
+   "difficulty": "medium",
+   "question": "Afrikaans grew mainly out of which European language?",
+   "answer": "Dutch",
+   "wrong": [
+    "Portuguese",
+    "French",
+    "Italian"
+   ],
+   "explanation": "Afrikaans developed from the Dutch of settlers at the Cape."
+  },
+  {
+   "region": "africa",
+   "topic": "culture",
+   "difficulty": "medium",
+   "question": "Which European language is official in both Angola and Mozambique?",
+   "answer": "Portuguese",
+   "wrong": [
+    "French",
+    "Spanish",
+    "German"
+   ],
+   "explanation": "Both countries were Portuguese colonies until 1975."
+  },
+  {
+   "region": "africa",
+   "topic": "culture",
+   "difficulty": "easy",
+   "question": "What does the Swahili word 'simba' mean?",
+   "answer": "Lion",
+   "wrong": [
+    "Elephant",
+    "Friend",
+    "Mountain"
+   ],
+   "explanation": "The hero of 'The Lion King' takes his name from this Swahili word."
+  },
+  {
+   "region": "africa",
+   "topic": "culture",
+   "difficulty": "easy",
+   "question": "What does the Swahili word 'rafiki' mean?",
+   "answer": "Friend",
+   "wrong": [
+    "Lion",
+    "Water",
+    "Teacher"
+   ],
+   "explanation": "Rafiki is the Swahili word for friend."
+  },
+  {
+   "region": "africa",
+   "topic": "culture",
+   "difficulty": "easy",
+   "question": "What does 'asante' mean in Swahili?",
+   "answer": "Thank you",
+   "wrong": [
+    "Goodbye",
+    "Welcome",
+    "Good morning"
+   ],
+   "explanation": "'Asante sana' means 'thank you very much'."
+  },
+  {
+   "region": "africa",
+   "topic": "culture",
+   "difficulty": "medium",
+   "question": "What does the Swahili word 'uhuru' mean?",
+   "answer": "Freedom",
+   "wrong": [
+    "Peace",
+    "Unity",
+    "Mountain"
+   ],
+   "explanation": "Uhuru became a rallying cry of East African independence movements."
+  },
+  {
+   "region": "africa",
+   "topic": "culture",
+   "difficulty": "easy",
+   "question": "The word 'safari' comes from Swahili. What does it mean?",
+   "answer": "Journey",
+   "wrong": [
+    "Animal",
+    "Forest",
+    "Hunter"
+   ],
+   "explanation": "Any trip is a 'safari' in Swahili, not only one to see wildlife."
+  },
+  {
+   "region": "africa",
+   "topic": "culture",
+   "difficulty": "easy",
+   "question": "Jollof, a famous West African dish, is made mainly with what?",
+   "answer": "Rice",
+   "wrong": [
+    "Potatoes",
+    "Pasta",
+    "Bread"
+   ],
+   "explanation": "Jollof rice is cooked in a spicy tomato sauce."
+  },
+  {
+   "region": "africa",
+   "topic": "culture",
+   "difficulty": "easy",
+   "question": "Ugali, a staple in East Africa, is usually made from what?",
+   "answer": "Maize flour",
+   "wrong": [
+    "Rice",
+    "Potatoes",
+    "Lentils"
+   ],
+   "explanation": "Ugali is a stiff porridge of maize flour and water."
+  },
+  {
+   "region": "africa",
+   "topic": "culture",
+   "difficulty": "medium",
+   "question": "Fufu is a staple food in which part of Africa?",
+   "answer": "West Africa",
+   "wrong": [
+    "North Africa",
+    "Southern Africa",
+    "The Horn of Africa"
+   ],
+   "explanation": "Fufu is pounded from cassava, yam or plantain and eaten with soup."
+  },
+  {
+   "region": "africa",
+   "topic": "culture",
+   "difficulty": "medium",
+   "question": "Couscous, a staple of North Africa, is made from which grain?",
+   "answer": "Wheat",
+   "wrong": [
+    "Rice",
+    "Maize",
+    "Sorghum"
+   ],
+   "explanation": "Couscous is tiny steamed granules of durum wheat semolina."
+  },
+  {
+   "region": "africa",
+   "topic": "culture",
+   "difficulty": "medium",
+   "question": "The tagine, a slow-cooked stew in a cone-lidded pot, is best known from which country?",
+   "answer": "Morocco",
+   "wrong": [
+    "Kenya",
+    "Nigeria",
+    "South Africa"
+   ],
+   "explanation": "The dish takes its name from the clay pot it is cooked in."
+  },
+  {
+   "region": "africa",
+   "topic": "culture",
+   "difficulty": "easy",
+   "question": "Nollywood is the film industry of which country?",
+   "answer": "Nigeria",
+   "wrong": [
+    "Kenya",
+    "South Africa",
+    "Egypt"
+   ],
+   "explanation": "Nollywood makes thousands of films every year."
+  },
+  {
+   "region": "africa",
+   "topic": "culture",
+   "difficulty": "easy",
+   "question": "Which Nigerian musician is known as the pioneer of Afrobeat?",
+   "answer": "Fela Kuti",
+   "wrong": [
+    "Youssou N'Dour",
+    "Hugh Masekela",
+    "Salif Keita"
+   ],
+   "explanation": "Fela Kuti mixed jazz, funk and Yoruba rhythms in the 1970s."
+  },
+  {
+   "region": "africa",
+   "topic": "culture",
+   "difficulty": "medium",
+   "question": "Highlife music first developed in which country?",
+   "answer": "Ghana",
+   "wrong": [
+    "Kenya",
+    "Egypt",
+    "Zimbabwe"
+   ],
+   "explanation": "Highlife blends local rhythms with brass bands and guitars."
+  },
+  {
+   "region": "africa",
+   "topic": "culture",
+   "difficulty": "medium",
+   "question": "Amapiano music comes from which country?",
+   "answer": "South Africa",
+   "wrong": [
+    "Nigeria",
+    "Kenya",
+    "Morocco"
+   ],
+   "explanation": "Amapiano grew out of South African townships in the 2010s."
+  },
+  {
+   "region": "africa",
+   "topic": "culture",
+   "difficulty": "medium",
+   "question": "Which South African singer was known as 'Mama Africa'?",
+   "answer": "Miriam Makeba",
+   "wrong": [
+    "Brenda Fassie",
+    "Angélique Kidjo",
+    "Cesária Évora"
+   ],
+   "explanation": "Makeba's songs include 'Pata Pata' and 'The Click Song'."
+  },
+  {
+   "region": "africa",
+   "topic": "culture",
+   "difficulty": "easy",
+   "question": "Who wrote the novel 'Things Fall Apart'?",
+   "answer": "Chinua Achebe",
+   "wrong": [
+    "Wole Soyinka",
+    "Ngũgĩ wa Thiong'o",
+    "Ben Okri"
+   ],
+   "explanation": "Achebe's 1958 novel is set among the Igbo people of Nigeria."
+  },
+  {
+   "region": "africa",
+   "topic": "culture",
+   "difficulty": "medium",
+   "question": "Which Nigerian writer won the Nobel Prize in Literature in 1986?",
+   "answer": "Wole Soyinka",
+   "wrong": [
+    "Chinua Achebe",
+    "Ben Okri",
+    "Chimamanda Adichie"
+   ],
+   "explanation": "Soyinka is a playwright, poet and essayist."
+  },
+  {
+   "region": "africa",
+   "topic": "culture",
+   "difficulty": "medium",
+   "question": "The writer Ngũgĩ wa Thiong'o came from which country?",
+   "answer": "Kenya",
+   "wrong": [
+    "Nigeria",
+    "Ghana",
+    "South Africa"
+   ],
+   "explanation": "Ngũgĩ chose to write in his own language, Gikuyu."
+  },
+  {
+   "region": "africa",
+   "topic": "culture",
+   "difficulty": "hard",
+   "question": "Who wrote the novel 'Weep Not, Child'?",
+   "answer": "Ngũgĩ wa Thiong'o",
+   "wrong": [
+    "Chinua Achebe",
+    "Wole Soyinka",
+    "Naguib Mahfouz"
+   ],
+   "explanation": "Published in 1964, it was one of the first East African novels in English."
+  },
+  {
+   "region": "africa",
+   "topic": "culture",
+   "difficulty": "medium",
+   "question": "Who wrote the novel 'Half of a Yellow Sun'?",
+   "answer": "Chimamanda Adichie",
+   "wrong": [
+    "Chinua Achebe",
+    "Wole Soyinka",
+    "Nadine Gordimer"
+   ],
+   "explanation": "Adichie's 2006 novel is set in 1960s Nigeria."
+  },
+  {
+   "region": "africa",
+   "topic": "culture",
+   "difficulty": "easy",
+   "question": "'Long Walk to Freedom' is the autobiography of which leader?",
+   "answer": "Nelson Mandela",
+   "wrong": [
+    "Kwame Nkrumah",
+    "Jomo Kenyatta",
+    "Julius Nyerere"
+   ],
+   "explanation": "Mandela wrote part of it secretly while in prison."
+  },
+  {
+   "region": "africa",
+   "topic": "culture",
+   "difficulty": "medium",
+   "question": "Kente, a brightly woven cloth, comes from which country?",
+   "answer": "Ghana",
+   "wrong": [
+    "Kenya",
+    "Egypt",
+    "Zambia"
+   ],
+   "explanation": "Kente was first woven for Asante royalty."
+  },
+  {
+   "region": "africa",
+   "topic": "culture",
+   "difficulty": "medium",
+   "question": "The Maasai people live mainly in Kenya and which other country?",
+   "answer": "Tanzania",
+   "wrong": [
+    "Nigeria",
+    "Sudan",
+    "Zambia"
+   ],
+   "explanation": "The Maasai are known for herding cattle and for their red robes."
+  },
+  {
+   "region": "africa",
+   "topic": "culture",
+   "difficulty": "easy",
+   "question": "The djembe of West Africa is what kind of instrument?",
+   "answer": "Drum",
+   "wrong": [
+    "Flute",
+    "Harp",
+    "Trumpet"
+   ],
+   "explanation": "A djembe is a goblet-shaped drum played with bare hands."
+  },
+  {
+   "region": "africa",
+   "topic": "culture",
+   "difficulty": "hard",
+   "question": "The kora of West Africa is what kind of instrument?",
+   "answer": "String instrument",
+   "wrong": [
+    "Drum",
+    "Flute",
+    "Rattle"
+   ],
+   "explanation": "The kora has 21 strings and is played by griots, or praise singers."
+  },
+  {
+   "region": "africa",
+   "topic": "culture",
+   "difficulty": "hard",
+   "question": "The mbira, or 'thumb piano', is most closely tied to which country?",
+   "answer": "Zimbabwe",
+   "wrong": [
+    "Egypt",
+    "Senegal",
+    "Morocco"
+   ],
+   "explanation": "The mbira is central to the music of the Shona people."
+  },
+  {
+   "region": "africa",
+   "topic": "culture",
+   "difficulty": "easy",
+   "question": "Which country is called the 'Rainbow Nation'?",
+   "answer": "South Africa",
+   "wrong": [
+    "Nigeria",
+    "Kenya",
+    "Egypt"
+   ],
+   "explanation": "Desmond Tutu used the phrase for South Africa's many peoples and cultures."
+  },
+  {
+   "region": "africa",
+   "topic": "culture",
+   "difficulty": "hard",
+   "question": "The Great Mosque of Djenné, built of mud brick, is in which country?",
+   "answer": "Mali",
+   "wrong": [
+    "Morocco",
+    "Egypt",
+    "Sudan"
+   ],
+   "explanation": "It is the largest mud-brick building in the world."
+  },
+  {
+   "region": "africa",
+   "topic": "sport",
+   "difficulty": "easy",
+   "question": "Which country won the 2010 FIFA World Cup in South Africa?",
+   "answer": "Spain",
+   "wrong": [
+    "Netherlands",
+    "Germany",
+    "Brazil"
+   ],
+   "explanation": "Spain beat the Netherlands 1-0 for their first World Cup title."
+  },
+  {
+   "region": "africa",
+   "topic": "sport",
+   "difficulty": "medium",
+   "question": "In which city was the 2010 FIFA World Cup final played?",
+   "answer": "Johannesburg",
+   "wrong": [
+    "Cape Town",
+    "Durban",
+    "Pretoria"
+   ],
+   "explanation": "The final was played at Soccer City stadium."
+  },
+  {
+   "region": "africa",
+   "topic": "sport",
+   "difficulty": "easy",
+   "question": "Which singer performed 'Waka Waka', the official song of the 2010 World Cup?",
+   "answer": "Shakira",
+   "wrong": [
+    "Beyoncé",
+    "Rihanna",
+    "Angélique Kidjo"
+   ],
+   "explanation": "'Waka Waka (This Time for Africa)' was sung with the South African band Freshlyground."
+  },
+  {
+   "region": "africa",
+   "topic": "sport",
+   "difficulty": "easy",
+   "question": "The vuvuzela, the sound of the 2010 World Cup, is a kind of what?",
+   "answer": "Horn",
+   "wrong": [
+    "Drum",
+    "Whistle",
+    "Flag"
+   ],
+   "explanation": "The long plastic horn makes a loud buzzing note."
+  },
+  {
+   "region": "africa",
+   "topic": "sport",
+   "difficulty": "medium",
+   "question": "Which African team reached the quarter-finals of the 2010 World Cup?",
+   "answer": "Ghana",
+   "wrong": [
+    "Nigeria",
+    "Cameroon",
+    "South Africa"
+   ],
+   "explanation": "Ghana lost to Uruguay on penalties."
+  },
+  {
+   "region": "africa",
+   "topic": "sport",
+   "difficulty": "easy",
+   "question": "Which national football team is called the 'Super Eagles'?",
+   "answer": "Nigeria",
+   "wrong": [
+    "Ghana",
+    "Cameroon",
+    "Egypt"
+   ],
+   "explanation": "Nigeria's women's team is called the Super Falcons."
+  },
+  {
+   "region": "africa",
+   "topic": "sport",
+   "difficulty": "easy",
+   "question": "What is the nickname of South Africa's national football team?",
+   "answer": "Bafana Bafana",
+   "wrong": [
+    "Super Eagles",
+    "Black Stars",
+    "Harambee Stars"
+   ],
+   "explanation": "Bafana Bafana means 'the boys, the boys' in Zulu."
+  },
+  {
+   "region": "africa",
+   "topic": "sport",
+   "difficulty": "easy",
+   "question": "Which national football team is called the 'Black Stars'?",
+   "answer": "Ghana",
+   "wrong": [
+    "Nigeria",
+    "Senegal",
+    "Kenya"
+   ],
+   "explanation": "The name comes from the black star on Ghana's flag."
+  },
+  {
+   "region": "africa",
+   "topic": "sport",
+   "difficulty": "medium",
+   "question": "Which national football team is called the 'Indomitable Lions'?",
+   "answer": "Cameroon",
+   "wrong": [
+    "Senegal",
+    "Morocco",
+    "Nigeria"
+   ],
+   "explanation": "Cameroon reached the World Cup quarter-finals in 1990."
+  },
+  {
+   "region": "africa",
+   "topic": "sport",
+   "difficulty": "easy",
+   "question": "What is the nickname of Egypt's national football team?",
+   "answer": "The Pharaohs",
+   "wrong": [
+    "The Elephants",
+    "The Atlas Lions",
+    "The Black Stars"
+   ],
+   "explanation": "The name recalls the rulers of ancient Egypt."
+  },
+  {
+   "region": "africa",
+   "topic": "sport",
+   "difficulty": "medium",
+   "question": "Which national football team is nicknamed 'The Elephants'?",
+   "answer": "Côte d'Ivoire",
+   "wrong": [
+    "Kenya",
+    "Egypt",
+    "Algeria"
+   ],
+   "explanation": "The elephant is also the national symbol of Côte d'Ivoire."
+  },
+  {
+   "region": "africa",
+   "topic": "sport",
+   "difficulty": "easy",
+   "question": "Didier Drogba starred for which national team?",
+   "answer": "Côte d'Ivoire",
+   "wrong": [
+    "Cameroon",
+    "Ghana",
+    "Nigeria"
+   ],
+   "explanation": "Drogba also won the Champions League with Chelsea in 2012."
+  },
+  {
+   "region": "africa",
+   "topic": "sport",
+   "difficulty": "easy",
+   "question": "Which of these retired strikers played for Cameroon?",
+   "answer": "Samuel Eto'o",
+   "wrong": [
+    "Didier Drogba",
+    "Jay-Jay Okocha",
+    "Michael Essien"
+   ],
+   "explanation": "Eto'o won the Champions League with Barcelona and Inter Milan."
+  },
+  {
+   "region": "africa",
+   "topic": "sport",
+   "difficulty": "medium",
+   "question": "Roger Milla, famous for dancing at the corner flag, played for which country?",
+   "answer": "Cameroon",
+   "wrong": [
+    "Nigeria",
+    "Ghana",
+    "Senegal"
+   ],
+   "explanation": "Milla scored at the 1994 World Cup at the age of 42."
+  },
+  {
+   "region": "africa",
+   "topic": "sport",
+   "difficulty": "medium",
+   "question": "Which African country won Olympic football gold in 1996?",
+   "answer": "Nigeria",
+   "wrong": [
+    "Cameroon",
+    "Ghana",
+    "Egypt"
+   ],
+   "explanation": "Nigeria beat Argentina in the final in Atlanta."
+  },
+  {
+   "region": "africa",
+   "topic": "sport",
+   "difficulty": "hard",
+   "question": "The first Africa Cup of Nations, in 1957, was held in which country?",
+   "answer": "Sudan",
+   "wrong": [
+    "Egypt",
+    "Ghana",
+    "Nigeria"
+   ],
+   "explanation": "Only three teams played and Egypt won."
+  },
+  {
+   "region": "africa",
+   "topic": "sport",
+   "difficulty": "hard",
+   "question": "Which country won its first Africa Cup of Nations title in 2012?",
+   "answer": "Zambia",
+   "wrong": [
+    "Mali",
+    "Burkina Faso",
+    "Uganda"
+   ],
+   "explanation": "Zambia beat Côte d'Ivoire on penalties in the final."
+  },
+  {
+   "region": "africa",
+   "topic": "sport",
+   "difficulty": "easy",
+   "question": "Which body runs football across Africa?",
+   "answer": "CAF",
+   "wrong": [
+    "UEFA",
+    "CONMEBOL",
+    "AFC"
+   ],
+   "explanation": "CAF is the Confederation of African Football."
+  },
+  {
+   "region": "africa",
+   "topic": "sport",
+   "difficulty": "medium",
+   "question": "Which country hosted and won the 1995 Rugby World Cup?",
+   "answer": "South Africa",
+   "wrong": [
+    "New Zealand",
+    "Australia",
+    "England"
+   ],
+   "explanation": "Nelson Mandela handed over the trophy wearing a team jersey."
+  },
+  {
+   "region": "africa",
+   "topic": "sport",
+   "difficulty": "medium",
+   "question": "What is South Africa's national rugby team called?",
+   "answer": "Springboks",
+   "wrong": [
+    "All Blacks",
+    "Wallabies",
+    "Pumas"
+   ],
+   "explanation": "The springbok is a small antelope of southern Africa."
+  },
+  {
+   "region": "africa",
+   "topic": "sport",
+   "difficulty": "hard",
+   "question": "Maria Mutola, Olympic 800 m champion in 2000, ran for which country?",
+   "answer": "Mozambique",
+   "wrong": [
+    "Kenya",
+    "South Africa",
+    "Nigeria"
+   ],
+   "explanation": "Mutola won Mozambique's first Olympic gold medal."
+  },
+  {
+   "region": "africa",
+   "topic": "sport",
+   "difficulty": "hard",
+   "question": "Hicham El Guerrouj, a great 1500 m runner, is from which country?",
+   "answer": "Morocco",
+   "wrong": [
+    "Kenya",
+    "Algeria",
+    "Egypt"
+   ],
+   "explanation": "El Guerrouj won the 1500 m and 5000 m at the 2004 Olympics."
+  },
+  {
+   "region": "africa",
+   "topic": "sport",
+   "difficulty": "medium",
+   "question": "NBA legend Hakeem Olajuwon was born in which country?",
+   "answer": "Nigeria",
+   "wrong": [
+    "Senegal",
+    "Sudan",
+    "Cameroon"
+   ],
+   "explanation": "Olajuwon grew up in Lagos and won two NBA titles with Houston."
+  },
+  {
+   "region": "africa",
+   "topic": "sport",
+   "difficulty": "medium",
+   "question": "The Safari Rally is a famous motor race held in which country?",
+   "answer": "Kenya",
+   "wrong": [
+    "South Africa",
+    "Morocco",
+    "Egypt"
+   ],
+   "explanation": "The rally was first run in 1953."
+  },
+  {
+   "region": "africa",
+   "topic": "sport",
+   "difficulty": "hard",
+   "question": "The 1974 'Rumble in the Jungle' boxing match was held in which city?",
+   "answer": "Kinshasa",
+   "wrong": [
+    "Lagos",
+    "Nairobi",
+    "Johannesburg"
+   ],
+   "explanation": "Muhammad Ali beat George Foreman there."
+  },
+  {
+   "region": "africa",
+   "topic": "nature",
+   "difficulty": "easy",
+   "question": "Which of these animals is one of Africa's 'Big Five'?",
+   "answer": "Buffalo",
+   "wrong": [
+    "Giraffe",
+    "Zebra",
+    "Hippopotamus"
+   ],
+   "explanation": "The Big Five are lion, leopard, elephant, rhino and buffalo."
+  },
+  {
+   "region": "africa",
+   "topic": "nature",
+   "difficulty": "easy",
+   "question": "Which spotted cat is one of Africa's 'Big Five'?",
+   "answer": "Leopard",
+   "wrong": [
+    "Cheetah",
+    "Jaguar",
+    "Serval"
+   ],
+   "explanation": "Leopards are strong climbers that drag their prey up trees."
+  },
+  {
+   "region": "africa",
+   "topic": "nature",
+   "difficulty": "easy",
+   "question": "Which animal makes up most of the Serengeti's great migration?",
+   "answer": "Wildebeest",
+   "wrong": [
+    "Elephant",
+    "Giraffe",
+    "Buffalo"
+   ],
+   "explanation": "More than a million wildebeest follow the rains each year."
+  },
+  {
+   "region": "africa",
+   "topic": "nature",
+   "difficulty": "hard",
+   "question": "Which river do migrating herds famously cross between the Serengeti and Kenya?",
+   "answer": "Mara River",
+   "wrong": [
+    "Zambezi River",
+    "Tana River",
+    "Limpopo River"
+   ],
+   "explanation": "Crocodiles wait for the herds at the Mara crossings."
+  },
+  {
+   "region": "africa",
+   "topic": "nature",
+   "difficulty": "hard",
+   "question": "The Okavango River never reaches the sea. In which desert does it end?",
+   "answer": "Kalahari",
+   "wrong": [
+    "Sahara",
+    "Namib",
+    "Nubian Desert"
+   ],
+   "explanation": "Its waters spread into a huge inland delta and evaporate."
+  },
+  {
+   "region": "africa",
+   "topic": "nature",
+   "difficulty": "easy",
+   "question": "Which animal is called the 'ship of the desert'?",
+   "answer": "Camel",
+   "wrong": [
+    "Donkey",
+    "Horse",
+    "Ostrich"
+   ],
+   "explanation": "Camels can go for days without water."
+  },
+  {
+   "region": "africa",
+   "topic": "nature",
+   "difficulty": "easy",
+   "question": "What is a green place with water in the middle of a desert called?",
+   "answer": "Oasis",
+   "wrong": [
+    "Delta",
+    "Lagoon",
+    "Savanna"
+   ],
+   "explanation": "Oases form where underground water reaches the surface."
+  },
+  {
+   "region": "africa",
+   "topic": "nature",
+   "difficulty": "easy",
+   "question": "What is a wide grassland with scattered trees, common in Africa, called?",
+   "answer": "Savanna",
+   "wrong": [
+    "Tundra",
+    "Rainforest",
+    "Mangrove"
+   ],
+   "explanation": "The Serengeti and the Maasai Mara are famous savannas."
+  },
+  {
+   "region": "africa",
+   "topic": "nature",
+   "difficulty": "easy",
+   "question": "The Congo Basin holds the world's second-largest what?",
+   "answer": "Rainforest",
+   "wrong": [
+    "Desert",
+    "Lake",
+    "Coral reef"
+   ],
+   "explanation": "Only the Amazon rainforest is bigger."
+  },
+  {
+   "region": "africa",
+   "topic": "nature",
+   "difficulty": "medium",
+   "question": "What does 'Mosi-oa-Tunya', the local name of Victoria Falls, mean?",
+   "answer": "The Smoke That Thunders",
+   "wrong": [
+    "The Water That Sings",
+    "The River of Gold",
+    "The Rain That Never Ends"
+   ],
+   "explanation": "The spray from the falls rises like smoke and can be seen from far away."
+  },
+  {
+   "region": "africa",
+   "topic": "nature",
+   "difficulty": "easy",
+   "question": "Mount Kilimanjaro is what kind of mountain?",
+   "answer": "A dormant volcano",
+   "wrong": [
+    "A coral island",
+    "A giant sand dune",
+    "A meteor crater"
+   ],
+   "explanation": "Kilimanjaro has three volcanic cones: Kibo, Mawenzi and Shira."
+  },
+  {
+   "region": "africa",
+   "topic": "nature",
+   "difficulty": "hard",
+   "question": "What nickname is often given to the baobab because of its root-like branches?",
+   "answer": "Upside-down tree",
+   "wrong": [
+    "Sausage tree",
+    "Rain tree",
+    "Flame tree"
+   ],
+   "explanation": "When bare, its branches look like roots sticking up in the air."
+  },
+  {
+   "region": "africa",
+   "topic": "nature",
+   "difficulty": "easy",
+   "question": "Which large African animal spends most of the day resting in rivers and lakes?",
+   "answer": "Hippopotamus",
+   "wrong": [
+    "Rhinoceros",
+    "Giraffe",
+    "Warthog"
+   ],
+   "explanation": "Hippos stay in water to keep cool and come out at night to graze."
+  },
+  {
+   "region": "africa",
+   "topic": "nature",
+   "difficulty": "easy",
+   "question": "Which African animal is known for its black-and-white stripes?",
+   "answer": "Zebra",
+   "wrong": [
+    "Giraffe",
+    "Leopard",
+    "Hyena"
+   ],
+   "explanation": "Every zebra has its own stripe pattern."
+  },
+  {
+   "region": "africa",
+   "topic": "nature",
+   "difficulty": "easy",
+   "question": "Which big cat has a mane?",
+   "answer": "Lion",
+   "wrong": [
+    "Leopard",
+    "Cheetah",
+    "Tiger"
+   ],
+   "explanation": "Only male lions grow a mane."
+  },
+  {
+   "region": "africa",
+   "topic": "nature",
+   "difficulty": "easy",
+   "question": "What is a group of lions called?",
+   "answer": "A pride",
+   "wrong": [
+    "A pack",
+    "A herd",
+    "A flock"
+   ],
+   "explanation": "A pride is made up of related females, their cubs and a few males."
+  },
+  {
+   "region": "africa",
+   "topic": "nature",
+   "difficulty": "easy",
+   "question": "An elephant's tusks are made of what?",
+   "answer": "Ivory",
+   "wrong": [
+    "Horn",
+    "Coral",
+    "Stone"
+   ],
+   "explanation": "Tusks are very long teeth, and the ivory trade has put elephants in danger."
+  },
+  {
+   "region": "africa",
+   "topic": "nature",
+   "difficulty": "medium",
+   "question": "How many species of rhinoceros live in Africa?",
+   "answer": "Two",
+   "wrong": [
+    "One",
+    "Four",
+    "Six"
+   ],
+   "explanation": "They are the black rhino and the white rhino."
+  },
+  {
+   "region": "africa",
+   "topic": "nature",
+   "difficulty": "easy",
+   "question": "Which is the largest living primate?",
+   "answer": "Gorilla",
+   "wrong": [
+    "Chimpanzee",
+    "Baboon",
+    "Orangutan"
+   ],
+   "explanation": "A large male gorilla can weigh more than 180 kg."
+  },
+  {
+   "region": "africa",
+   "topic": "nature",
+   "difficulty": "medium",
+   "question": "Which is the largest reptile in Africa?",
+   "answer": "Nile crocodile",
+   "wrong": [
+    "Rock python",
+    "Monitor lizard",
+    "Leopard tortoise"
+   ],
+   "explanation": "A big Nile crocodile can be more than five metres long."
+  },
+  {
+   "region": "africa",
+   "topic": "nature",
+   "difficulty": "easy",
+   "question": "Which big African bird cannot fly but can run very fast?",
+   "answer": "Ostrich",
+   "wrong": [
+    "Flamingo",
+    "Eagle",
+    "Stork"
+   ],
+   "explanation": "An ostrich can run at about 70 km an hour."
+  },
+  {
+   "region": "africa",
+   "topic": "nature",
+   "difficulty": "medium",
+   "question": "Meerkats live in the wild in which part of Africa?",
+   "answer": "Southern Africa",
+   "wrong": [
+    "North Africa",
+    "West Africa",
+    "The Horn of Africa"
+   ],
+   "explanation": "Meerkats live in groups in the Kalahari and nearby dry lands."
+  },
+  {
+   "region": "africa",
+   "topic": "nature",
+   "difficulty": "hard",
+   "question": "The okapi, found only in DR Congo, is the closest relative of which animal?",
+   "answer": "Giraffe",
+   "wrong": [
+    "Zebra",
+    "Horse",
+    "Antelope"
+   ],
+   "explanation": "The okapi has striped legs like a zebra but is a forest giraffe."
+  },
+  {
+   "region": "africa",
+   "topic": "nature",
+   "difficulty": "hard",
+   "question": "Which is the largest antelope in Africa?",
+   "answer": "Eland",
+   "wrong": [
+    "Kudu",
+    "Impala",
+    "Springbok"
+   ],
+   "explanation": "A large eland bull can weigh close to a tonne."
+  },
+  {
+   "region": "africa",
+   "topic": "nature",
+   "difficulty": "easy",
+   "question": "The chameleon is best known for being able to do what?",
+   "answer": "Change colour",
+   "wrong": [
+    "Fly",
+    "Glow in the dark",
+    "Spit venom"
+   ],
+   "explanation": "About half of all chameleon species live in Madagascar."
+  },
+  {
+   "region": "africa",
+   "topic": "nature",
+   "difficulty": "easy",
+   "question": "Tanzanite, a blue gemstone, is mined in only one country. Which one?",
+   "answer": "Tanzania",
+   "wrong": [
+    "Kenya",
+    "Zambia",
+    "South Africa"
+   ],
+   "explanation": "Tanzanite is found only near Mount Kilimanjaro."
+  },
+  {
+   "region": "africa",
+   "topic": "science",
+   "difficulty": "easy",
+   "question": "Scientists believe modern humans first evolved on which continent?",
+   "answer": "Africa",
+   "wrong": [
+    "Asia",
+    "Europe",
+    "Australia"
+   ],
+   "explanation": "The oldest fossils of our species have all been found in Africa."
+  },
+  {
+   "region": "africa",
+   "topic": "science",
+   "difficulty": "medium",
+   "question": "Olduvai Gorge, famous for early human fossils, is in which country?",
+   "answer": "Tanzania",
+   "wrong": [
+    "Kenya",
+    "South Africa",
+    "Egypt"
+   ],
+   "explanation": "Olduvai holds stone tools nearly two million years old."
+  },
+  {
+   "region": "africa",
+   "topic": "science",
+   "difficulty": "hard",
+   "question": "Which family of scientists made famous fossil finds at Olduvai Gorge?",
+   "answer": "The Leakeys",
+   "wrong": [
+    "The Curies",
+    "The Darwins",
+    "The Huxleys"
+   ],
+   "explanation": "Louis and Mary Leakey worked at Olduvai for decades."
+  },
+  {
+   "region": "africa",
+   "topic": "science",
+   "difficulty": "medium",
+   "question": "The 'Cradle of Humankind' fossil caves are in which country?",
+   "answer": "South Africa",
+   "wrong": [
+    "Egypt",
+    "Nigeria",
+    "Morocco"
+   ],
+   "explanation": "The caves near Johannesburg have given up thousands of early human fossils."
+  },
+  {
+   "region": "africa",
+   "topic": "science",
+   "difficulty": "hard",
+   "question": "Jane Goodall studied wild chimpanzees at Gombe in which country?",
+   "answer": "Tanzania",
+   "wrong": [
+    "Uganda",
+    "Rwanda",
+    "Gabon"
+   ],
+   "explanation": "Goodall began her study at Gombe in 1960."
+  },
+  {
+   "region": "africa",
+   "topic": "science",
+   "difficulty": "hard",
+   "question": "The world's first human heart transplant, in 1967, was done in which city?",
+   "answer": "Cape Town",
+   "wrong": [
+    "Cairo",
+    "Nairobi",
+    "Lagos"
+   ],
+   "explanation": "It was performed at Groote Schuur Hospital."
+  },
+  {
+   "region": "africa",
+   "topic": "science",
+   "difficulty": "easy",
+   "question": "Wangari Maathai's Green Belt Movement is famous for planting what?",
+   "answer": "Trees",
+   "wrong": [
+    "Coffee",
+    "Cotton",
+    "Flowers"
+   ],
+   "explanation": "The movement has planted tens of millions of trees in Kenya."
+  },
+  {
+   "region": "africa",
+   "topic": "science",
+   "difficulty": "easy",
+   "question": "Which insect spreads malaria?",
+   "answer": "Mosquito",
+   "wrong": [
+    "Housefly",
+    "Bee",
+    "Locust"
+   ],
+   "explanation": "Malaria parasites are passed on by the bite of female Anopheles mosquitoes."
+  },
+  {
+   "region": "africa",
+   "topic": "science",
+   "difficulty": "medium",
+   "question": "Which fly spreads sleeping sickness in parts of Africa?",
+   "answer": "Tsetse fly",
+   "wrong": [
+    "Housefly",
+    "Fruit fly",
+    "Dragonfly"
+   ],
+   "explanation": "The tsetse fly passes on a parasite when it bites."
+  },
+  {
+   "region": "africa",
+   "topic": "science",
+   "difficulty": "hard",
+   "question": "The Ebola virus is named after a river in which country?",
+   "answer": "DR Congo",
+   "wrong": [
+    "Nigeria",
+    "Kenya",
+    "Sudan"
+   ],
+   "explanation": "The virus was first identified in 1976 near the Ebola River."
+  },
+  {
+   "region": "africa",
+   "topic": "science",
+   "difficulty": "medium",
+   "question": "The ancient Egyptian calendar had how many days in a year?",
+   "answer": "365",
+   "wrong": [
+    "300",
+    "354",
+    "400"
+   ],
+   "explanation": "It had twelve months of 30 days plus five extra days."
+  },
+  {
+   "region": "africa",
+   "topic": "science",
+   "difficulty": "medium",
+   "question": "What did the Nile's yearly flood leave on Egypt's fields that helped crops grow?",
+   "answer": "Fertile silt",
+   "wrong": [
+    "Salt",
+    "Gravel",
+    "Ash"
+   ],
+   "explanation": "The dark mud made the land along the river rich for farming."
+  },
+  {
+   "region": "africa",
+   "topic": "science",
+   "difficulty": "easy",
+   "question": "The Aswan High Dam makes electricity using the power of what?",
+   "answer": "Flowing water",
+   "wrong": [
+    "Wind",
+    "Coal",
+    "Sunlight"
+   ],
+   "explanation": "Water from Lake Nasser turns the dam's turbines."
+  },
+  {
+   "region": "africa",
+   "topic": "science",
+   "difficulty": "medium",
+   "question": "The 'Big Hole' at Kimberley in South Africa was dug to mine what?",
+   "answer": "Diamonds",
+   "wrong": [
+    "Gold",
+    "Coal",
+    "Copper"
+   ],
+   "explanation": "Miners dug the Big Hole by hand in the late 1800s."
+  },
+  {
+   "region": "africa",
+   "topic": "science",
+   "difficulty": "easy",
+   "question": "Johannesburg grew up after the 1886 discovery of which metal?",
+   "answer": "Gold",
+   "wrong": [
+    "Copper",
+    "Iron",
+    "Tin"
+   ],
+   "explanation": "Its Zulu name, eGoli, means 'place of gold'."
+  },
+  {
+   "region": "africa",
+   "topic": "science",
+   "difficulty": "medium",
+   "question": "Zambia is best known for mining which metal?",
+   "answer": "Copper",
+   "wrong": [
+    "Gold",
+    "Silver",
+    "Tin"
+   ],
+   "explanation": "Zambia's mining region is called the Copperbelt."
+  },
+  {
+   "region": "africa",
+   "topic": "science",
+   "difficulty": "medium",
+   "question": "East Africa's Great Rift Valley was formed by what?",
+   "answer": "Plates pulling apart",
+   "wrong": [
+    "A meteorite impact",
+    "River erosion",
+    "Melting glaciers"
+   ],
+   "explanation": "The African continent is slowly splitting along the rift."
+  },
+  {
+   "region": "africa",
+   "topic": "science",
+   "difficulty": "easy",
+   "question": "When it is summer in Europe, what season is it in South Africa?",
+   "answer": "Winter",
+   "wrong": [
+    "Summer",
+    "Spring",
+    "Autumn"
+   ],
+   "explanation": "Seasons are reversed in the Southern Hemisphere."
+  },
+  {
+   "region": "africa",
+   "topic": "science",
+   "difficulty": "medium",
+   "question": "On the equator, about how long is daylight all year round?",
+   "answer": "12 hours",
+   "wrong": [
+    "6 hours",
+    "18 hours",
+    "24 hours"
+   ],
+   "explanation": "Day and night stay nearly equal at the equator in every season."
+  },
+  {
+   "region": "africa",
+   "topic": "science",
+   "difficulty": "hard",
+   "question": "What is the dry, dusty wind that blows from the Sahara over West Africa called?",
+   "answer": "Harmattan",
+   "wrong": [
+    "Monsoon",
+    "Sirocco",
+    "Typhoon"
+   ],
+   "explanation": "The Harmattan blows between about November and March."
+  },
+  {
+   "region": "africa",
+   "topic": "science",
+   "difficulty": "hard",
+   "question": "Ahmed Zewail, winner of the 1999 Nobel Prize in Chemistry, was born in which country?",
+   "answer": "Egypt",
+   "wrong": [
+    "Nigeria",
+    "South Africa",
+    "Morocco"
+   ],
+   "explanation": "Zewail used ultra-fast lasers to watch chemical reactions happen."
+  },
+  {
+   "region": "africa",
+   "topic": "science",
+   "difficulty": "easy",
+   "question": "M-Pesa, the mobile money service, was launched in 2007 in which country?",
+   "answer": "Kenya",
+   "wrong": [
+    "Nigeria",
+    "South Africa",
+    "Egypt"
+   ],
+   "explanation": "M-Pesa lets people send money by phone; 'pesa' means money in Swahili."
+  },
+  {
+   "region": "africa",
+   "topic": "science",
+   "difficulty": "hard",
+   "question": "The huge Noor Ouarzazate solar power complex is in which country?",
+   "answer": "Morocco",
+   "wrong": [
+    "Egypt",
+    "Kenya",
+    "South Africa"
+   ],
+   "explanation": "It stands on the edge of the Sahara."
+  }
+ ]
+}

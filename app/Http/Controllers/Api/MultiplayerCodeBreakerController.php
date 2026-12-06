@@ -82,11 +82,12 @@ class MultiplayerCodeBreakerController extends Controller
             'participant_status' => $participant->status
         ]);
 
-        if ($room->status !== 'starting' && $room->status !== 'in_progress' && $room->status !== 'waiting') {
+        // The lobby's host-only start (ready check + entry fees) must come first.
+        if ($room->status !== 'starting' && $room->status !== 'in_progress') {
             Log::warning('Game not ready to start', [
                 'room_code' => $roomCode,
                 'room_status' => $room->status,
-                'allowed_statuses' => ['starting', 'in_progress', 'waiting']
+                'allowed_statuses' => ['starting', 'in_progress']
             ]);
             return response()->json([
                 'success' => false,
@@ -117,21 +118,19 @@ class MultiplayerCodeBreakerController extends Controller
             ]);
         }
 
-        // Initialize participant's game progress
-        $participant->updateProgress([
-            'attempts' => 0,
-            'guesses' => [],
-            'hints_used' => 0,
-            'started_at' => now()->toISOString()
-        ]);
+        // Initialise this player's progress once. Calling start again (reload,
+        // reconnect) must never reset attempts or guess history.
+        if (!isset(($participant->game_progress ?? [])['attempts'])) {
+            $participant->updateProgress([
+                'attempts' => 0,
+                'guesses' => [],
+                'hints_used' => 0,
+                'started_at' => now()->toISOString()
+            ]);
+        }
 
-        $totalPot = $room->participants()->sum('bet_amount');
+        $room->refresh();
 
-        Log::info('Game started successfully', [
-            'room_code' => $roomCode,
-            'user_id' => Auth::id(),
-            'total_pot' => $totalPot
-        ]);
 
         return response()->json([
             'success' => true,
@@ -139,8 +138,15 @@ class MultiplayerCodeBreakerController extends Controller
             'data' => [
                 'room_code' => $room->room_code,
                 'max_attempts' => 7,
-                'hints_available' => 2,
-                'total_pot' => $totalPot,
+                'hints_available' => max(0, 2 - (int) ($room->game_state['hints_used'] ?? 0)),
+                'total_pot' => $this->calculateTotalPot($room),
+                'started_at' => $room->game_state['started_at'] ?? null,
+                'duration_seconds' => ((int) ($room->duration_minutes ?: 5)) * 60,
+                'server_time' => now()->toISOString(),
+                'room_status' => $room->status,
+                'leaderboard' => $this->getRoomLeaderboard($room),
+                'your_progress' => $this->getUserProgress($participant->fresh()),
+                'shared_hints' => $room->game_state['hints'] ?? [],
                 'participants' => $room->participants()
                     ->with('user:id,name')
                     ->get()
@@ -193,6 +199,13 @@ class MultiplayerCodeBreakerController extends Controller
             ], 400);
         }
 
+        if ($this->enforceTimeouts($room)) {
+            return response()->json([
+                'success' => false,
+                'message' => 'Time is up'
+            ], 400);
+        }
+
         $gameProgress = $participant->game_progress ?? [];
         $attempts = $gameProgress['attempts'] ?? 0;
         $guesses = $gameProgress['guesses'] ?? [];
@@ -206,8 +219,9 @@ class MultiplayerCodeBreakerController extends Controller
 
         $guess = $request->guess;
         $secretCode = $room->game_state['secret_code'];
-        $timeTaken = $request->time_taken ?? 0;
-        
+        // Elapsed time is measured on the server; the client's clock is not trusted.
+        $timeTaken = $this->elapsedSeconds($room);
+
         // Calculate feedback
         $feedback = $this->calculateFeedback($guess, $secretCode);
         $isCorrect = $feedback['correct_positions'] === 4;
@@ -296,49 +310,6 @@ class MultiplayerCodeBreakerController extends Controller
                 ]);
             }
             
-            // ✅ ADD: Handle betting when player finishes
-            $bettingResult = null;
-            if ($room->has_active_bets) {
-                try {
-                    $bettingResult = $this->bettingService->handleGameCompletion($room, $participant, $score);
-                    
-                    Log::info('Betting service result for completed player', [
-                        'room_code' => $room->room_code,
-                        'user_id' => Auth::id(),
-                        'betting_completed' => $bettingResult['completed'],
-                        'has_winner' => !is_null($bettingResult['winner']),
-                        'total_winnings' => $bettingResult['total_winnings']
-                    ]);
-                    
-                    // Update participant progress with betting results
-                    $currentProgress = $participant->game_progress ?? [];
-                    $currentProgress['betting_results'] = [
-                        'game_completed' => $bettingResult['completed'],
-                        'total_pot' => $room->total_bet_pool ?? 0,
-                        'tokens_won' => 0,
-                        'tokens_lost' => 0
-                    ];
-                    
-                    // If this player is the winner, record their winnings
-                    if ($bettingResult['winner'] && $bettingResult['winner']->user_id === Auth::id()) {
-                        $currentProgress['betting_results']['tokens_won'] = $bettingResult['total_winnings'];
-                    } else {
-                        // This player lost their bet - use locked_tokens not bet_amount
-                        $currentProgress['betting_results']['tokens_lost'] = $participant->locked_tokens ?? 0;
-                    }
-                    
-                    $participant->update(['game_progress' => $currentProgress]);
-                    
-                } catch (\Exception $e) {
-                    Log::error('Error handling codebreaker betting completion', [
-                        'room_code' => $room->room_code,
-                        'user_id' => Auth::id(),
-                        'error' => $e->getMessage(),
-                        'trace' => $e->getTraceAsString()
-                    ]);
-                }
-            }
-
             // Check if all participants have finished
             Log::info('Triggering game completion check', [
                 'room_code' => $room->room_code,
@@ -359,12 +330,9 @@ class MultiplayerCodeBreakerController extends Controller
                 'guess_made',
                 Auth::id(),
                 [
-                    'guess' => $guess,
-                    'feedback' => $feedback,
+                    // Guess digits and feedback stay private to the guesser.
                     'is_correct' => $isCorrect,
-                    'attempts_remaining' => 7 - $attempts,
                     'attempt' => $attempts,
-                    'score' => $score,
                     'game_finished' => $isCorrect || $attempts >= 7,
                     'leaderboard' => $this->getRoomLeaderboard($room)
                 ]
@@ -397,12 +365,9 @@ class MultiplayerCodeBreakerController extends Controller
                 'guess_made',
                 Auth::id(),
                 [
-                    'guess' => $guess,
-                    'feedback' => $feedback,
+                    // Guess digits and feedback stay private to the guesser.
                     'is_correct' => $isCorrect,
-                    'attempts_remaining' => 7 - $attempts,
                     'attempt' => $attempts,
-                    'score' => $score,
                     'game_finished' => $isCorrect || $attempts >= 7,
                     'leaderboard' => $this->getRoomLeaderboard($room)
                 ]
@@ -449,7 +414,7 @@ class MultiplayerCodeBreakerController extends Controller
 
         $gameProgress = $participant->game_progress ?? [];
         $attempts = $gameProgress['attempts'] ?? 0;
-        $timeTaken = $gameProgress['current_time'] ?? 0;
+        $timeTaken = $this->elapsedSeconds($room);
 
         // Mark as finished with current score (likely 0 or very low)
         $score = max(0, 25 - ($attempts * 3)); // Small score based on attempts made
@@ -471,41 +436,6 @@ class MultiplayerCodeBreakerController extends Controller
             'attempts_made' => $attempts,
             'final_score' => $score
         ]);
-
-        // ✅ ADD: Handle betting when player forfeits
-        $bettingResult = null;
-        if ($room->has_active_bets) {
-            try {
-                $bettingResult = $this->bettingService->handleGameCompletion($room, $participant, $score);
-                
-                Log::info('Betting service result for forfeited player', [
-                    'room_code' => $room->room_code,
-                    'user_id' => Auth::id(),
-                    'betting_completed' => $bettingResult['completed'],
-                    'has_winner' => !is_null($bettingResult['winner']),
-                    'total_winnings' => $bettingResult['total_winnings']
-                ]);
-                
-                // Update participant progress with betting results
-                $currentProgress = $participant->game_progress ?? [];
-                $currentProgress['betting_results'] = [
-                    'game_completed' => $bettingResult['completed'],
-                    'total_pot' => $room->total_bet_pool ?? 0,
-                    'tokens_won' => 0,
-                    'tokens_lost' => $participant->locked_tokens ?? 0 // Forfeited players lose their bet
-                ];
-                
-                $participant->update(['game_progress' => $currentProgress]);
-                
-            } catch (\Exception $e) {
-                Log::error('Error handling codebreaker betting forfeit', [
-                    'room_code' => $room->room_code,
-                    'user_id' => Auth::id(),
-                    'error' => $e->getMessage(),
-                    'trace' => $e->getTraceAsString()
-                ]);
-            }
-        }
 
         // Check if all participants have finished
         $this->checkGameCompletion($room);
@@ -598,15 +528,28 @@ class MultiplayerCodeBreakerController extends Controller
                 ->with(['participants.user', 'game'])
                 ->firstOrFail();
 
+            if ($this->timeHasExpired($room)) {
+                \App\Support\RoomLock::attempt($roomCode, function () use ($room) {
+                    $room->refresh();
+                    $this->enforceTimeouts($room);
+                });
+                $room->refresh();
+                $room->load(['participants.user', 'game']);
+            }
+
+            $participant = $room->participants->firstWhere('user_id', Auth::id());
+            if (!$participant) {
+                return response()->json([
+                    'success' => false,
+                    'message' => 'You are not in this room'
+                ], 403);
+            }
+
             // Get room leaderboard
             $leaderboard = $this->getRoomLeaderboard($room);
 
             // Get current user's progress
-            $userProgress = null;
-            $participant = $room->participants()->where('user_id', Auth::id())->first();
-            if ($participant) {
-                $userProgress = $this->getUserProgress($participant);
-            }
+            $userProgress = $this->getUserProgress($participant);
 
             // Get shared hints from room game state (not individual participants)
             $gameState = $room->game_state ?? [];
@@ -622,7 +565,10 @@ class MultiplayerCodeBreakerController extends Controller
                 'your_progress' => $userProgress,
                 'shared_hints' => $sharedHints,
                 'hints_remaining' => $hintsRemaining,
-                'total_pot' => $this->calculateTotalPot($room)
+                'total_pot' => $this->calculateTotalPot($room),
+                'started_at' => $gameState['started_at'] ?? null,
+                'duration_seconds' => ((int) ($room->duration_minutes ?: 5)) * 60,
+                'server_time' => now()->toISOString()
             ];
 
             // Add winner and battle history if game is completed
@@ -845,33 +791,41 @@ class MultiplayerCodeBreakerController extends Controller
     }
 
     /**
-     * Check if all participants have finished and handle game completion
+     * Complete the game once every player has finished: rank, settle bets,
+     * store the result and announce it. Runs under the room lock, and the
+     * status re-check inside the transaction makes it settle exactly once.
      */
-    private function checkGameCompletion(MultiplayerRoom $room)
+    private function checkGameCompletion(MultiplayerRoom $room): void
     {
-        // Refresh room data to check current status
-        $room = $room->fresh();
-        
-        // If betting service already completed the game, just handle broadcasting
-        if ($room->status === 'completed') {
-            Log::info('Room already completed by betting service', [
-                'room_code' => $room->room_code,
-                'room_status' => $room->status
-            ]);
-            
-            // Get final leaderboard
-            $finalLeaderboard = $this->getRoomLeaderboard($room);
-            $leaderboard = collect($finalLeaderboard);
-            
-            // Determine winner (highest ranked player)
-            $winner = $leaderboard->isNotEmpty() ? $leaderboard->first() : null;
+        $result = DB::transaction(function () use ($room) {
+            $room = MultiplayerRoom::whereKey($room->id)->lockForUpdate()->first();
 
-            if (!$room->has_active_bets && $winner && !empty($winner['user_id'])) {
-                $winnerUser = User::find($winner['user_id']);
-                $tokensAwarded = min(5, ((int) ($winner['score'] ?? 0)) / 100);
-                if ($winnerUser && $tokensAwarded > 0) {
-                    $winnerUser->awardTokens(
-                        (int) $tokensAwarded,
+            if (!$room || $room->status !== 'in_progress') {
+                return null;
+            }
+
+            $participants = $room->participants()
+                ->where('status', '!=', 'invited')
+                ->with('user:id,name')
+                ->get();
+
+            if ($participants->isEmpty() || $participants->contains(fn ($p) => $p->status !== 'finished')) {
+                return null;
+            }
+
+            // Highest score wins; the earlier finisher breaks a tie.
+            $ranked = $participants->sortBy([['score', 'desc'], ['finished_at', 'asc']])->values();
+            $winner = $ranked->first();
+
+            $settlement = $this->bettingService->settleWinnerTakesAll($room, $ranked, $winner, 'CodeBreaker');
+            $pot = $settlement['pot'];
+
+            // Without a pot the winner earns a small score-based prize.
+            if ($pot === 0) {
+                $prize = (int) min(5, floor(((int) $winner->score) / 100));
+                if ($prize > 0) {
+                    User::find($winner->user_id)?->awardTokens(
+                        $prize,
                         'prize',
                         "Multiplayer CodeBreaker winner from room {$room->room_code}",
                         ['room_code' => $room->room_code]
@@ -879,128 +833,100 @@ class MultiplayerCodeBreakerController extends Controller
                 }
             }
 
-            // Generate battle history
-            $battleHistory = $this->generateBattleHistory($room, $leaderboard);
+            $finalScores = $ranked->map(function ($participant, $index) use ($winner, $settlement, $pot) {
+                $progress = $participant->game_progress ?? [];
+                $stake = $settlement['stakes'][$participant->user_id] ?? 0;
+                $isWinner = $participant->id === $winner->id;
+                $tokensChange = $isWinner ? $pot - $stake : -$stake;
 
-            // Calculate total pot
-            $totalPot = $this->calculateTotalPot($room);
-
-            // Broadcast game completion
-            broadcast(new CodebreakerGameUpdated(
-                $room->room_code,
-                'game_completed',
-                null,
-                [
-                    'game_completed' => true,
-                    'room_status' => 'completed',
-                    'winner' => $winner ? [
-                        'username' => $winner['username'],
-                        'user_id' => $winner['user_id'] ?? null,
-                        'score' => $winner['score'],
-                        'rank' => $winner['rank'],
-                        'is_solved' => $winner['is_solved'],
-                        'completion_time' => $winner['time_taken']
-                    ] : null,
-                    'final_leaderboard' => $leaderboard->toArray(),
-                    'battle_history' => $battleHistory,
-                    'total_pot' => $totalPot
-                ]
-            ));
-
-            Log::info('Game completion broadcast sent for betting-completed room', [
-                'room_code' => $room->room_code,
-                'winner' => $winner ? $winner['username'] : 'None',
-                'total_pot' => $totalPot
-            ]);
-            
-            return; // Exit early since betting service handled completion
-        }
-        
-        // Original logic for non-betting games or if betting service hasn't completed yet
-        $participants = $room->participants()->where('status', '!=', 'invited')->get();
-        $totalParticipants = $participants->count();
-        $finishedCount = $participants->where('status', 'finished')->count();
-        
-        Log::info('Checking game completion', [
-            'room_code' => $room->room_code,
-            'total_participants' => $totalParticipants,
-            'finished_participants' => $finishedCount,
-            'participants_status' => $participants->pluck('status', 'user_id')->toArray(),
-            'has_active_bets' => $room->has_active_bets ?? false
-        ]);
-
-        if ($finishedCount === $totalParticipants) {
-            Log::info('All participants finished, completing game', [
-                'room_code' => $room->room_code,
-                'total_participants' => $totalParticipants,
-                'finished_participants' => $finishedCount
-            ]);
-
-            // Get final leaderboard before updating room status
-            $finalLeaderboard = $this->getRoomLeaderboard($room);
-            
-            // ✅ FIX: Update room status FIRST, then broadcast (only for non-betting games)
-            if (!$room->has_active_bets) {
-                $room->update([
-                    'status' => 'completed',
-                    'final_scores' => $finalLeaderboard
+                $participant->update([
+                    'final_rank' => $index + 1,
+                    'completed_game' => true,
+                    'game_progress' => array_merge($progress, [
+                        'betting_results' => [
+                            'game_completed' => true,
+                            'total_pot' => $pot,
+                            'tokens_won' => $isWinner ? $pot : 0,
+                            'tokens_lost' => $isWinner ? 0 : $stake,
+                        ],
+                    ]),
                 ]);
-                
-                // Refresh room instance to ensure status is updated
-                $room = $room->fresh();
-            }
 
-            // Convert to collection for consistent data handling
-            $leaderboard = collect($finalLeaderboard);
-            
-            // Determine winner (highest ranked player)
-            $winner = $leaderboard->isNotEmpty() ? $leaderboard->first() : null;
+                return [
+                    'rank' => $index + 1,
+                    'user_id' => $participant->user_id,
+                    'username' => $participant->user ? $participant->user->name : 'Unknown User',
+                    'score' => $participant->score,
+                    'attempts' => $progress['attempts'] ?? 0,
+                    'status' => $participant->status,
+                    'is_solved' => $progress['is_solved'] ?? false,
+                    'bet_amount' => $stake,
+                    'tokens_change' => $tokensChange,
+                    'time_taken' => $this->formatTime((int) ($progress['completion_time'] ?? 0)),
+                    'finished_at' => $participant->finished_at?->toISOString(),
+                ];
+            })->all();
 
-            // Generate battle history
-            $battleHistory = $this->generateBattleHistory($room, $leaderboard);
-
-            // Calculate total pot
-            $totalPot = $this->calculateTotalPot($room);
-
-            // ✅ FIX: Broadcast game completion AFTER room status is updated
-            broadcast(new CodebreakerGameUpdated(
-                $room->room_code,
-                'game_completed',
-                null,
-                [
-                    'game_completed' => true,
-                    'room_status' => $room->status,
-                    'winner' => $winner ? [
-                        'username' => $winner['username'],
-                        'user_id' => $winner['user_id'] ?? null,
-                        'score' => $winner['score'],
-                        'rank' => $winner['rank'],
-                        'is_solved' => $winner['is_solved'],
-                        'completion_time' => $winner['time_taken']
-                    ] : null,
-                    'final_leaderboard' => $leaderboard->toArray(),
-                    'battle_history' => $battleHistory,
-                    'total_pot' => $totalPot
-                ]
-            ));
-
-            Log::info('Game completion broadcast sent', [
-                'room_code' => $room->room_code,
-                'room_status' => $room->status,
-                'winner' => $winner ? $winner['username'] : 'None',
-                'leaderboard_count' => $leaderboard->count(),
-                'battle_history_count' => is_array($battleHistory) ? count($battleHistory) : 0,
-                'total_pot' => $totalPot,
-                'handled_by_betting_service' => $room->has_active_bets ?? false
+            $room->update([
+                'status' => 'completed',
+                'completed_at' => now(),
+                'winner_user_id' => $winner->user_id,
+                'final_scores' => $finalScores,
+                'has_active_bets' => false,
+                'total_bet_pool' => $pot,
             ]);
-        } else {
-            Log::info('Game still in progress', [
-                'room_code' => $room->room_code,
-                'finished' => $finishedCount,
-                'total' => $totalParticipants,
-                'waiting_for' => $totalParticipants - $finishedCount . ' more players'
-            ]);
+
+            return ['room' => $room, 'final_scores' => $finalScores, 'pot' => $pot];
+        });
+
+        if ($result === null) {
+            return;
         }
+
+        $winner = $result['final_scores'][0] ?? null;
+
+        // Announce only after the result is committed.
+        broadcast(new CodebreakerGameUpdated(
+            $result['room']->room_code,
+            'game_completed',
+            null,
+            [
+                'game_completed' => true,
+                'room_status' => 'completed',
+                'winner' => $winner ? [
+                    'username' => $winner['username'],
+                    'user_id' => $winner['user_id'],
+                    'score' => $winner['score'],
+                    'rank' => $winner['rank'],
+                    'is_solved' => $winner['is_solved'],
+                    'completion_time' => $winner['time_taken'],
+                    'tokens_change' => $winner['tokens_change'],
+                ] : null,
+                'final_leaderboard' => $result['final_scores'],
+                'battle_history' => $this->generateBattleHistory($result['room'], $result['final_scores']),
+                'total_pot' => $result['pot'],
+            ]
+        ));
+
+        Log::info('CodeBreaker game completed', [
+            'room_code' => $result['room']->room_code,
+            'winner_id' => $winner['user_id'] ?? null,
+            'pot' => $result['pot'],
+        ]);
+    }
+
+    /**
+     * Seconds since this room's game started, by the server clock.
+     */
+    private function elapsedSeconds(MultiplayerRoom $room): int
+    {
+        $startedAt = $room->game_state['started_at'] ?? null;
+
+        if (!$startedAt) {
+            return 0;
+        }
+
+        return max(0, (int) \Carbon\Carbon::parse($startedAt)->diffInSeconds(now()));
     }
 
     /**
@@ -1008,56 +934,87 @@ class MultiplayerCodeBreakerController extends Controller
      */
     private function calculateTotalPot(MultiplayerRoom $room)
     {
-        $participants = $room->participants;
-        return $participants->sum('locked_tokens') + ($participants->count() * $room->entry_fee);
+        if ($room->status === 'completed') {
+            return (int) round((float) $room->total_bet_pool);
+        }
+
+        return (int) round((float) $room->participants()->sum('locked_tokens'));
     }
 
-    private function checkForInactivePlayers(MultiplayerRoom $room): void
+    /**
+     * Has this room's game clock run out? (Small grace for latency.)
+     */
+    private function timeHasExpired(MultiplayerRoom $room): bool
     {
-        $inactivityTimeout = 300; // 5 minutes in seconds
-        $gameStartTime = $room->started_at;
-        
-        if (!$gameStartTime || $gameStartTime->diffInSeconds(now()) < $inactivityTimeout) {
-            return; // Don't timeout in first 5 minutes
+        if ($room->status !== 'in_progress' || empty($room->game_state['started_at'])) {
+            return false;
         }
 
-        $participants = $room->participants()->where('status', 'playing')->get();
-        
-        foreach ($participants as $participant) {
-            $gameProgress = $participant->game_progress ?? [];
-            $lastActivity = $participant->updated_at;
-            
-            // Check if player has been inactive for too long
-            if ($lastActivity->diffInSeconds(now()) >= $inactivityTimeout) {
-                $attempts = $gameProgress['attempts'] ?? 0;
-                $timeTaken = $gameProgress['current_time'] ?? 0;
-                
-                // Mark as finished with timeout
-                $score = max(0, 10 - ($attempts * 2)); // Very small score for timeout
-                $participant->markFinished($score);
-                
-                $participant->updateProgress([
-                    'attempts' => $attempts,
-                    'guesses' => $gameProgress['guesses'] ?? [],
-                    'is_solved' => false,
-                    'final_score' => $score,
-                    'completion_time' => $timeTaken,
-                    'finished_at' => now()->toISOString(),
-                    'timed_out' => true
-                ]);
+        $limit = ((int) ($room->duration_minutes ?: 5)) * 60;
 
-                Log::info("Player timed out due to inactivity", [
-                    'room_code' => $room->room_code,
-                    'user_id' => $participant->user_id,
-                    'attempts_made' => $attempts,
-                    'final_score' => $score,
-                    'inactive_time' => $lastActivity->diffInSeconds(now())
-                ]);
-            }
+        return $this->elapsedSeconds($room) > $limit + 3;
+    }
+
+    /**
+     * When the clock runs out, everyone still playing is finished by the
+     * server, so the game always ends and the pot is always settled.
+     * The caller must hold the room lock. Returns true if anything changed.
+     */
+    public function enforceTimeouts(MultiplayerRoom $room): bool
+    {
+        if (!$this->timeHasExpired($room)) {
+            return false;
         }
-        
-        // Check if all participants have finished after timeout processing
+
+        $unfinished = $room->participants()
+            ->whereNotIn('status', ['invited', 'finished'])
+            ->get();
+
+        foreach ($unfinished as $participant) {
+            $this->finishWithoutSolving($room, $participant, ['timed_out' => true]);
+        }
+
         $this->checkGameCompletion($room);
+
+        return true;
+    }
+
+    /**
+     * A player leaves a running game: they are finished with no score and
+     * their stake stays in the pot. The caller must hold the room lock.
+     */
+    public function abandon(MultiplayerRoom $room, int $userId): void
+    {
+        if ($room->status !== 'in_progress') {
+            return;
+        }
+
+        $participant = $room->participants()->where('user_id', $userId)->first();
+        if (!$participant || in_array($participant->status, ['invited', 'finished'], true)) {
+            return;
+        }
+
+        $this->finishWithoutSolving($room, $participant, ['forfeited' => true, 'left_game' => true], 0);
+        $participant->update(['abandoned_game' => true, 'abandoned_at' => now()]);
+
+        $this->checkGameCompletion($room);
+    }
+
+    private function finishWithoutSolving(MultiplayerRoom $room, MultiplayerParticipant $participant, array $flags, ?int $score = null): void
+    {
+        $progress = $participant->game_progress ?? [];
+        $attempts = $progress['attempts'] ?? 0;
+        $score ??= max(0, 10 - ($attempts * 2));
+
+        $participant->markFinished($score);
+        $participant->updateProgress(array_merge([
+            'attempts' => $attempts,
+            'guesses' => $progress['guesses'] ?? [],
+            'is_solved' => false,
+            'final_score' => $score,
+            'completion_time' => $this->elapsedSeconds($room),
+            'finished_at' => now()->toISOString(),
+        ], $flags));
     }
 
     private function formatTime(int $seconds): string

@@ -7,6 +7,7 @@ use App\Models\MultiplayerRoom;
 use App\Models\MultiplayerParticipant;
 use App\Services\Games\CrazyService;
 use App\Services\StrictBettingService;
+use App\Support\RoomLock;
 use App\Events\CrazyGameUpdated;
 use App\Events\MultiplayerRoomUpdated;
 use App\Events\TurnAdvanced;
@@ -71,7 +72,11 @@ class MultiplayerCrazyController extends Controller
 
         // Initialize the game if not already started
         if (!isset($room->game_state['phase'])) {
+            // Pending invitations are not players: never deal them a hand.
             $participants = $room->participants()
+                ->where('status', '!=', 'invited')
+                ->orderBy('created_at')
+                ->orderBy('id')
                 ->with('user:id,name')
                 ->get()
                 ->map(function ($p) {
@@ -80,7 +85,15 @@ class MultiplayerCrazyController extends Controller
                         'username' => $p->user->name
                     ];
                 })
+                ->values()
                 ->toArray();
+
+            if (count($participants) < 2) {
+                return response()->json([
+                    'success' => false,
+                    'message' => 'At least 2 players are needed to start'
+                ], 400);
+            }
 
             $gameState = $this->crazyService->initializeGame($participants);
             
@@ -142,8 +155,8 @@ class MultiplayerCrazyController extends Controller
     public function playCard(Request $request, string $roomCode): JsonResponse
     {
         $validator = Validator::make($request->all(), [
-            'cards' => 'required|array|min:1',
-            'cards.*.id' => 'required|string',
+            'cards' => 'required|array|min:1|max:26',
+            'cards.*.id' => 'required|string|max:40|distinct',
             'new_suit' => 'nullable|string|in:hearts,diamonds,clubs,spades'
         ]);
 
@@ -191,7 +204,20 @@ class MultiplayerCrazyController extends Controller
             ], 400);
         }
 
-        $cardsToPlay = $request->cards;
+        // Never trust card data from the client: resolve every submitted id to
+        // the real card in this player's hand and play only those.
+        $cardsToPlay = $this->resolveCardsFromHand(
+            $gameState['players'][$playerIndex]['hand'],
+            array_column($request->cards, 'id')
+        );
+
+        if ($cardsToPlay === null) {
+            return response()->json([
+                'success' => false,
+                'message' => 'Card not found in your hand'
+            ], 400);
+        }
+
         $newSuit = $request->new_suit;
 
         // Process the card play
@@ -224,6 +250,9 @@ class MultiplayerCrazyController extends Controller
 
         // Update the game state
         $gameState = $result['game_state'];
+        if (isset($gameState['players'][$playerIndex])) {
+            $gameState['players'][$playerIndex]['missed_turns'] = 0;
+        }
         $room->update(['game_state' => $gameState]);
 
         // Update participant progress
@@ -363,6 +392,7 @@ class MultiplayerCrazyController extends Controller
         
         // Mark that player has drawn (allows Yelegnm)
         $gameState['players'][$playerIndex]['has_drawn'] = true;
+        $gameState['players'][$playerIndex]['missed_turns'] = 0;
 
         // Don't automatically move to next player - let them play or pass
         $room->update(['game_state' => $gameState]);
@@ -866,10 +896,33 @@ class MultiplayerCrazyController extends Controller
             ], 404);
         }
 
-        // Check for game completion in case it was missed
+        if (!$room->participants->contains('user_id', Auth::id())) {
+            return response()->json([
+                'success' => false,
+                'message' => 'You are not in this room'
+            ], 403);
+        }
+
+        // A turn that ran out is resolved by whoever notices first (any client's
+        // refresh, or the sweeper). Skipped if an action is already in flight.
+        if ($this->turnHasExpired($room)) {
+            RoomLock::attempt($roomCode, function () use ($room) {
+                $room->refresh();
+                $this->enforceTimeouts($room);
+            });
+            $room->refresh();
+            $room->load('participants.user:id,name');
+        }
+
+        // Settle a finished game whose completion was missed. Only when no
+        // action is in flight for this room, and always from fresh state.
         if ($room->game_state && isset($room->game_state['phase']) && $room->game_state['phase'] === 'finished' && $room->status !== 'completed') {
-            $this->checkGameCompletion($room);
-            $room->refresh(); // Reload room data after potential completion
+            RoomLock::attempt($roomCode, function () use ($room) {
+                $room->refresh();
+                $this->checkGameCompletion($room);
+            });
+            $room->refresh();
+            $room->load('participants.user:id,name');
         }
 
         // Calculate total pot - preserve original bet amount even after completion
@@ -884,14 +937,10 @@ class MultiplayerCrazyController extends Controller
         if ($room->game_state && isset($room->game_state['players']) && is_array($room->game_state['players'])) {
             $roomGameState = $room->game_state;
             
-            // Clear old notifications to prevent redundant alerts
+            // Drop stale notifications from this response only. A read must never
+            // write game state back: it would overwrite moves made in the meantime.
             $this->clearOldNotifications($roomGameState);
-            
-            // Update room with cleaned game state if notifications were cleared
-            if ($roomGameState !== $room->game_state) {
-                $room->update(['game_state' => $roomGameState]);
-            }
-            
+
             $gameState = $this->getPlayerGameState($roomGameState, Auth::id());
         }
 
@@ -972,6 +1021,7 @@ class MultiplayerCrazyController extends Controller
             'winner_user_id' => null,
             'final_scores' => null,
             'total_bet_pool' => 0,
+            'has_active_bets' => false,
             'current_players' => 1
         ]);
 
@@ -1016,6 +1066,218 @@ class MultiplayerCrazyController extends Controller
     }
 
     /**
+     * Has the current player's turn timer run out? (Small grace for latency.)
+     */
+    private function turnHasExpired(MultiplayerRoom $room): bool
+    {
+        $state = $room->game_state;
+
+        return $room->status === 'in_progress'
+            && is_array($state)
+            && ($state['phase'] ?? null) === 'playing'
+            && !empty($state['turn_deadline'])
+            && now()->subSeconds(2)->gt(\Carbon\Carbon::parse($state['turn_deadline']));
+    }
+
+    /**
+     * Resolve an expired turn so one absent player can never freeze the room.
+     * The caller must hold the room lock. Returns true if anything changed.
+     */
+    public function enforceTimeouts(MultiplayerRoom $room): bool
+    {
+        if (!$this->turnHasExpired($room)) {
+            return false;
+        }
+
+        $gameState = $this->applyTurnTimeout($room->game_state);
+        $room->update(['game_state' => $gameState]);
+        $this->releaseUnseatedPlayers($room, $gameState);
+        $this->checkGameCompletion($room);
+
+        $this->announce($room, 'turn_timeout', $gameState['last_notification'] ?? null);
+
+        return true;
+    }
+
+    /**
+     * A player leaves a running game: they forfeit, the game goes on without
+     * them, and their stake stays in the pot. The caller must hold the room lock.
+     */
+    public function abandon(MultiplayerRoom $room, int $userId): void
+    {
+        $gameState = $room->game_state;
+
+        if ($room->status !== 'in_progress' || !is_array($gameState) || ($gameState['phase'] ?? null) !== 'playing') {
+            return;
+        }
+
+        $playerIndex = $this->getPlayerIndex($gameState, $userId);
+        if ($playerIndex === -1) {
+            return;
+        }
+
+        $gameState = $this->removePlayerFromGame($gameState, $playerIndex, 'left the game');
+        $room->update(['game_state' => $gameState]);
+        $this->releaseUnseatedPlayers($room, $gameState);
+        $this->checkGameCompletion($room);
+
+        $this->announce($room, 'player_left', $gameState['last_notification'] ?? null);
+    }
+
+    /**
+     * The server plays an expired turn: take any pending penalty, otherwise
+     * draw one card, then pass. Missing several turns in a row forfeits.
+     */
+    private function applyTurnTimeout(array $gameState): array
+    {
+        $index = $gameState['current_player'];
+        $missed = ($gameState['players'][$index]['missed_turns'] ?? 0) + 1;
+        $gameState['players'][$index]['missed_turns'] = $missed;
+        $name = $gameState['players'][$index]['username'];
+
+        if ($missed >= (int) config('games.games.crazy.max_missed_turns', 3)) {
+            return $this->removePlayerFromGame($gameState, $index, 'missed too many turns');
+        }
+
+        $this->refillDeckIfEmpty($gameState);
+
+        $isPenaltyTarget = ($gameState['penalty_chain'] ?? 0) > 0 && ($gameState['penalty_target'] ?? null) === $index;
+        $cardsToDraw = $isPenaltyTarget
+            ? (int) $gameState['penalty_chain']
+            : (empty($gameState['players'][$index]['has_drawn']) ? 1 : 0);
+
+        for ($i = 0; $i < $cardsToDraw; $i++) {
+            $this->refillDeckIfEmpty($gameState);
+            if (empty($gameState['deck'])) {
+                break;
+            }
+            $gameState['players'][$index]['hand'][] = array_shift($gameState['deck']);
+        }
+
+        if ($isPenaltyTarget) {
+            $gameState['players'][$index]['penalties'] += $cardsToDraw;
+            $gameState['penalty_chain'] = 0;
+            $gameState['penalty_target'] = null;
+        }
+
+        $gameState['players'][$index]['has_drawn'] = false;
+        $gameState['current_player'] = $this->crazyService->getNextPlayer(
+            $index,
+            count($gameState['players']),
+            !$gameState['direction']
+        );
+
+        $gameState['last_notification'] = [
+            'id' => 'timeout-' . uniqid(),
+            'type' => 'timeout',
+            'message' => "{$name} ran out of time",
+            'player_index' => $index,
+            'timestamp' => now()->toISOString(),
+        ];
+
+        return $gameState;
+    }
+
+    /**
+     * Take a player out of a running game. Their cards go under the deck and
+     * every stored seat number is re-pointed, because seats shift down.
+     * If one player is left, that player wins.
+     */
+    private function removePlayerFromGame(array $gameState, int $index, string $reason): array
+    {
+        $players = $gameState['players'];
+        $leaver = $players[$index];
+        $userIdAt = fn ($seat) => $seat !== null && isset($players[$seat]) ? $players[$seat]['user_id'] : null;
+
+        // Decide whose turn it is by user, before the seats move.
+        $turnSeat = $gameState['current_player'] === $index
+            ? $this->crazyService->getNextPlayer($index, count($players), !$gameState['direction'])
+            : $gameState['current_player'];
+        $turnUserId = $userIdAt($turnSeat);
+
+        $penaltySeat = $gameState['penalty_target'] ?? null;
+        $penaltyUserId = $penaltySeat === $index ? null : $userIdAt($penaltySeat);
+        if ($penaltySeat === $index) {
+            $gameState['penalty_chain'] = 0; // the penalty leaves with them
+        }
+
+        $gameState['deck'] = array_merge($gameState['deck'] ?? [], $leaver['hand'] ?? []);
+        array_splice($gameState['players'], $index, 1);
+
+        $seatOf = function ($userId) use (&$gameState) {
+            foreach ($gameState['players'] as $seat => $player) {
+                if ($player['user_id'] === $userId) {
+                    return $seat;
+                }
+            }
+            return null;
+        };
+
+        $gameState['current_player'] = $seatOf($turnUserId) ?? 0;
+        $gameState['penalty_target'] = $penaltyUserId !== null ? $seatOf($penaltyUserId) : null;
+        unset($gameState['last_suit_change']); // it referred to seats that have moved
+
+        if (isset($gameState['players'][$gameState['current_player']])) {
+            $gameState['players'][$gameState['current_player']]['has_drawn'] = false;
+        }
+
+        $gameState['forfeited'][] = [
+            'user_id' => $leaver['user_id'],
+            'username' => $leaver['username'],
+            'reason' => $reason,
+        ];
+
+        $gameState['last_notification'] = [
+            'id' => 'forfeit-' . uniqid(),
+            'type' => 'forfeit',
+            'message' => "{$leaver['username']} {$reason} and is out of the game",
+            'timestamp' => now()->toISOString(),
+        ];
+
+        if (count($gameState['players']) === 1) {
+            $gameState['phase'] = 'finished';
+            $gameState['winner'] = 0;
+            $gameState['winner_name'] = $gameState['players'][0]['username'];
+            $gameState['winning_cards'] = [];
+            $gameState['winning_card_count'] = 0;
+            $gameState['won_by_forfeit'] = true;
+        }
+
+        return $gameState;
+    }
+
+    /**
+     * Anyone no longer seated in the game is done playing: mark them finished
+     * now so they are free to join another room while this one plays on.
+     */
+    private function releaseUnseatedPlayers(MultiplayerRoom $room, array $gameState): void
+    {
+        $seated = array_column($gameState['players'] ?? [], 'user_id');
+
+        $room->participants()
+            ->whereNotIn('status', ['invited', 'finished'])
+            ->whereNotIn('user_id', $seated)
+            ->update([
+                'status' => 'finished',
+                'abandoned_game' => true,
+                'abandoned_at' => now(),
+                'finished_at' => now(),
+            ]);
+    }
+
+    /**
+     * Tell the room to refresh. Never fails the action that triggered it.
+     */
+    private function announce(MultiplayerRoom $room, string $action, ?array $notification = null): void
+    {
+        try {
+            broadcast(new CrazyGameUpdated($room->room_code, [], $action, null, null, $notification));
+        } catch (\Throwable $e) {
+            report($e);
+        }
+    }
+
+    /**
      * Get player index by user ID
      */
     private function getPlayerIndex(array $gameState, int $userId): int
@@ -1033,6 +1295,29 @@ class MultiplayerCrazyController extends Controller
     }
 
     /**
+     * Map submitted card ids to the real cards in the player's hand.
+     * Returns null if any id is missing from the hand or repeated.
+     */
+    private function resolveCardsFromHand(array $hand, array $cardIds): ?array
+    {
+        $byId = [];
+        foreach ($hand as $handCard) {
+            $byId[$handCard['id']] = $handCard;
+        }
+
+        $resolved = [];
+        foreach ($cardIds as $cardId) {
+            if (!is_string($cardId) || !isset($byId[$cardId])) {
+                return null;
+            }
+            $resolved[] = $byId[$cardId];
+            unset($byId[$cardId]); // each physical card can be played once
+        }
+
+        return $resolved;
+    }
+
+    /**
      * Get game state for a specific player (hide other players' cards)
      */
     private function getPlayerGameState(array $gameState, int $userId): array
@@ -1047,6 +1332,13 @@ class MultiplayerCrazyController extends Controller
                 $player['hand'] = array_fill(0, $cardCount, ['hidden' => true]);
             }
         }
+        unset($player);
+
+        // The draw pile is face down: expose how many cards remain, never which.
+        $deckCount = count($playerGameState['deck'] ?? []);
+        $playerGameState['deck_count'] = $deckCount;
+        $playerGameState['server_time'] = now()->toISOString();
+        $playerGameState['deck'] = array_fill(0, $deckCount, ['hidden' => true]);
 
         return $playerGameState;
     }
@@ -1135,6 +1427,12 @@ class MultiplayerCrazyController extends Controller
             }
             
             DB::transaction(function () use ($room, $gameState) {
+                // Settle exactly once: take the row lock and re-check the stored status.
+                $locked = MultiplayerRoom::whereKey($room->id)->lockForUpdate()->first();
+                if (!$locked || $locked->status === 'completed') {
+                    return;
+                }
+
                 $participants = $room->participants()->with('user')->get();
                 
                 // Find winner participant
@@ -1168,115 +1466,24 @@ class MultiplayerCrazyController extends Controller
                     }
                 }
                 
-                // Handle betting correctly (fixed implementation)
-                // IMPORTANT: Token locking works as follows:
-                // 1. When bet is placed: tokens stay in balance, but amount goes to locked_bet_tokens
-                // 2. When game ends: 
-                //    - Winner: gets OTHER players' bets added to balance, locked tokens cleared
-                //    - Loser: gets their bet deducted from balance, locked tokens cleared
-                // This ensures winner gets net +other_bets, loser gets net -their_bet
-                $originalBetAmounts = [];
-                $totalWinnings = 0;
-                $isBettingGame = false;
-                
-                // Check if this is a betting game and collect bet amounts
-                foreach ($participants as $p) {
-                    // Check both bet_amount and user's locked_bet_tokens to determine betting
-                    $betAmount = $p->bet_amount ?? 0;
-                    $lockedTokens = $p->user->locked_bet_tokens ?? 0;
-                    
-                    // Use the higher of the two as the actual bet amount
-                    $actualBetAmount = max($betAmount, $lockedTokens);
-                    
-                    if ($actualBetAmount > 0) {
-                        $isBettingGame = true;
-                    }
-                    $originalBetAmounts[$p->user_id] = $actualBetAmount;
-                }
-                
-                if ($isBettingGame) {
-                    // Calculate total winnings from all bets
-                    $totalWinnings = array_sum($originalBetAmounts);
-                    $winnerBetAmount = $originalBetAmounts[$winnerParticipant->user_id] ?? 0;
-                    
-                    // Winner gets the FULL pot (winner-takes-all system)
-                    $winnerWinnings = $totalWinnings;
-
-                    Log::info("Crazy betting calculation", [
-                        'room' => $room->room_code,
-                        'total_pot' => $totalWinnings,
-                        'winner_bet' => $winnerBetAmount,
-                        'winner_winnings' => $winnerWinnings,
-                        'all_bets' => $originalBetAmounts,
-                        'note' => 'Winner takes all - gets full pot'
-                    ]);
-
-                    // 1. Award winner the FULL pot (winner-takes-all)
-                    if ($winnerWinnings > 0 && $winnerParticipant) {
-                        $balanceBefore = $winnerParticipant->user->tokens_balance;
-                        
-                        $winnerParticipant->user->awardTokens(
-                            $winnerWinnings,
-                            'prize',
-                            "Multiplayer Crazy winner from room {$room->room_code}"
-                        );
-                        
-                        Log::info("Awarded Crazy game winnings", [
-                            'user_id' => $winnerParticipant->user_id, 
-                            'amount' => $winnerWinnings, 
-                            'room' => $room->room_code,
-                            'balance_before' => $balanceBefore,
-                            'balance_after' => $winnerParticipant->user->fresh()->tokens_balance,
-                            'total_pot' => $totalWinnings,
-                            'winner_bet' => $winnerBetAmount,
-                            'note' => 'Winner takes all - gets full pot'
+                // Players who left or timed out are no longer seated: record them as finished.
+                foreach ($participants as $participant) {
+                    if ($participant->status !== 'invited' && $this->getPlayerIndex($gameState, $participant->user_id) === -1) {
+                        $participant->update([
+                            'completed_game' => true,
+                            'abandoned_game' => true,
+                            'score' => 0,
+                            'finished_at' => $participant->finished_at ?? now(),
                         ]);
                     }
-
-                    // 2. Process all participants - deduct losses and clear locks
-                    foreach ($participants as $p) {
-                        $user = $p->user;
-                        $betAmount = $originalBetAmounts[$user->id] ?? 0;
-
-                        if ($betAmount > 0) {
-                            $balanceBefore = $user->tokens_balance;
-                            
-                            // Deduct every participant's stake; the winner already received the full pot above.
-                            $user->spendTokens(
-                                $betAmount,
-                                "Multiplayer Crazy stake in room {$room->room_code}",
-                                [
-                                    'room_code' => $room->room_code,
-                                    'bet_stake' => true,
-                                    'is_winner' => $user->id === $winnerParticipant->user_id,
-                                ]
-                            );
-                            Log::info("Deducted Crazy bet stake from participant", [
-                                'user_id' => $user->id, 
-                                'amount' => $betAmount, 
-                                'room' => $room->room_code,
-                                'balance_before' => $balanceBefore,
-                                'balance_after' => $user->fresh()->tokens_balance,
-                                'is_winner' => $user->id === $winnerParticipant->user_id,
-                            ]);
-                        }
-                        
-                        // Clear locked tokens for ALL participants (including winner)
-                        if ($user->locked_bet_tokens > 0) {
-                            $lockedAmount = $user->locked_bet_tokens;
-                            $user->update(['locked_bet_tokens' => 0]);
-                            Log::info("Cleared locked tokens", [
-                                'user_id' => $user->id,
-                                'amount_cleared' => $lockedAmount,
-                                'is_winner' => $user->id === $winnerParticipant->user_id
-                            ]);
-                        }
-                        if ($p->locked_tokens > 0) {
-                            $p->update(['locked_tokens' => 0]);
-                        }
-                    }
                 }
-                
+
+                // Winner takes the pot; every stake is collected and released.
+                $settlement = $this->bettingService->settleWinnerTakesAll($room, $participants, $winnerParticipant, 'Crazy');
+                $originalBetAmounts = $settlement['stakes'];
+                $totalWinnings = $settlement['pot'];
+                $isBettingGame = $totalWinnings > 0;
+
                 // Calculate tokens awarded to winner (before using in closure)
                 $tokensAwarded = 0;
                 if ($winnerParticipant) {
@@ -1290,15 +1497,15 @@ class MultiplayerCrazyController extends Controller
                 }
                 
                 // Create final scores array with token changes (corrected calculation)
-                $finalScores = $participants->sortByDesc('score')->values()->map(function ($participant, $index) use ($winnerParticipant, $originalBetAmounts, $totalWinnings, $isBettingGame, $gameState) {
+                $finalScores = $participants->where('status', '!=', 'invited')->sortByDesc('score')->values()->map(function ($participant, $index) use ($winnerParticipant, $originalBetAmounts, $totalWinnings, $isBettingGame, $gameState) {
                     $userId = $participant->user_id;
                     $betAmount = $originalBetAmounts[$userId] ?? 0;
                     $tokensChange = 0;
                     
                     if ($isBettingGame) {
                         if ($winnerParticipant && $userId === $winnerParticipant->user_id) {
-                            // Winner gets full pot and keeps their own bet (winner-takes-all)
-                            $tokensChange = $totalWinnings; // Full pot gained, no deduction
+                            // Net gain: the pot minus the winner's own stake
+                            $tokensChange = $totalWinnings - $betAmount;
                         } else {
                             $tokensChange = -$betAmount; // Losers lose their bet amount
                         }
@@ -1877,6 +2084,12 @@ class MultiplayerCrazyController extends Controller
     {
         // Check if it's a valid 7 combo
         $first = $cardsToPlay[0];
+
+        // The lead card must be legal on the pile, exactly like a single-card play.
+        $topCard = end($gameState['discard_pile']);
+        if ($topCard !== false && !$this->crazyService->canPlayCard($first, $topCard, $gameState['current_suit'] ?? null)) {
+            return ['success' => false, 'message' => 'These cards cannot be played on the current card'];
+        }
         if ($first['number'] === '7') {
             $result = $this->crazyService->process7Combo($cardsToPlay, $gameState['players'][$playerIndex]['hand']);
             if (!$result['valid']) {
@@ -2379,7 +2592,7 @@ class MultiplayerCrazyController extends Controller
             
             // If still empty, create a fresh deck
             if (empty($gameState['deck'])) {
-                $gameState['deck'] = $this->crazyService->generateDeck();
+                $gameState['deck'] = $this->crazyService->generateDecks();
                 shuffle($gameState['deck']);
             }
         }

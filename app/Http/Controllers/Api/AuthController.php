@@ -5,6 +5,7 @@ namespace App\Http\Controllers\Api;
 use App\Http\Controllers\Controller;
 use App\Models\User;
 use App\Support\EthiopianPhone;
+use App\Support\TestPhones;
 use App\Models\OTP;
 use App\Models\Subscription;
 use App\Services\SmsService;
@@ -53,7 +54,9 @@ class AuthController extends Controller
 
         $language = $request->language ?? 'en';
         $user = User::where('phone', $phone)->first();
-        $hasActiveSubscription = $user?->hasActiveSubscription() ?? false;
+        // A phone with no account yet has no subscription to check; when the
+        // gate is switched off for local testing it may still sign up.
+        $hasActiveSubscription = \App\Models\Subscription::gateDisabled() || TestPhones::has($phone) || ($user?->hasActiveSubscription() ?? false);
         $hasSubscriptionHistory = $this->hasSubscriptionHistoryForPhone($phone);
 
         if (!$hasActiveSubscription && !$hasSubscriptionHistory) {
@@ -117,9 +120,10 @@ class AuthController extends Controller
         }
 
         $user = User::where('phone', $phone)->first();
-        $hasActiveSubscription = $user?->hasActiveSubscription() ?? false;
+        $gateDisabled = \App\Models\Subscription::gateDisabled() || TestPhones::has($phone);
+        $hasActiveSubscription = $gateDisabled || ($user?->hasActiveSubscription() ?? false);
         $latestSubscription = $this->latestSubscriptionForPhone($phone, $user);
-        $subscriptionStatus = $latestSubscription?->status ?? 'inactive';
+        $subscriptionStatus = $latestSubscription?->status ?? ($gateDisabled ? 'active' : 'inactive');
         $hasSubscriptionHistory = (bool) $latestSubscription;
         $canLoginWithOtp = $hasActiveSubscription || $hasSubscriptionHistory;
         $otpSent = false;
@@ -191,10 +195,20 @@ class AuthController extends Controller
         }
 
         // Verify OTP
-        // TEMPORARY: Allow last 6 digits of phone number as OTP for testing
+        // Testing shortcut: the last six digits of the phone number work as the
+        // code. Anyone who knows a phone number could sign in as its owner, so
+        // for every number this is off unless AUTH_ALLOW_PHONE_SUFFIX_OTP is set
+        // and never honoured in production. The numbers in TEST_PHONE_NUMBERS
+        // are the one exception: they are set aside for testing and work everywhere.
         $lastSixDigits = substr(preg_replace('/[^\d]/', '', $phone), -6);
-        $isValidOtp = Hash::check($otpCode, $otp->code) || $otpCode === $lastSixDigits;
+        $isTestPhone = TestPhones::has($phone);
+        $allowPhoneSuffix = $isTestPhone || (config('services.sms.allow_phone_suffix_otp') && !app()->environment('production'));
+        $isValidOtp = Hash::check($otpCode, $otp->code) || ($allowPhoneSuffix && hash_equals($lastSixDigits, (string) $otpCode));
         
+        if ($isValidOtp && $isTestPhone) {
+            Log::notice('Test phone signed in', ['phone' => $phone, 'ip' => $currentIp]);
+        }
+
         if (!$isValidOtp) {
             // Increment attempts only for invalid OTP submissions.
             $otp->increment('attempts');
@@ -250,7 +264,13 @@ class AuthController extends Controller
                 'name' => $requestedName,
                 'password' => Hash::make(Str::random(32)), // Generate random password for phone-based auth
                 'locale' => $request->language ?? 'en',
-                'tokens_balance' => 100, // Welcome bonus
+                // Welcome bonus (more on a local machine with the subscription gate off,
+                // so a fresh test account can try every game).
+                'tokens_balance' => match (true) {
+                    $isTestPhone => max(100, (int) config('services.test_phones.starting_tokens', 500)),
+                    \App\Models\Subscription::gateDisabled() => max(100, (int) config('services.subscription.local_starting_tokens', 500)),
+                    default => 100,
+                },
                 'daily_bonus_claimed_at' => null
             ]);
             $isNewUser = true;
@@ -562,8 +582,16 @@ class AuthController extends Controller
             'attempts' => 0,
         ]);
 
-        Log::info("OTP for {$phone}: {$otpCode}");
-        $smsSuccess = $this->sendSms($phone, $otpCode, $language);
+        // Login codes are credentials: only ever written to the log on a
+        // developer machine, where there is no SMS gateway to deliver them.
+        $isLocalTesting = !app()->environment('production') && config('services.sms.allow_phone_suffix_otp');
+        if ($isLocalTesting) {
+            Log::info("OTP for {$phone}: {$otpCode}");
+        }
+
+        // A test number signs in with its last six digits: no SMS to send, and
+        // none to pay for (the number may not even be in service).
+        $smsSuccess = TestPhones::has($phone) || $this->sendSms($phone, $otpCode, $language) || $isLocalTesting;
 
         if (!$smsSuccess) {
             // Important: remove freshly-created OTP when SMS delivery fails.

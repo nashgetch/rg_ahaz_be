@@ -9,3 +9,7 @@ Artisan::command('inspire', function () {
 })->purpose('Display an inspiring quote');
 
 Schedule::command('subscriptions:expire')->everyMinute();
+
+// Resolve timed-out turns and close abandoned rooms. Players' own apps settle
+// most timeouts within seconds; this is the backstop when nobody is watching.
+Schedule::command('multiplayer:sweep')->everyMinute()->withoutOverlapping(5);
