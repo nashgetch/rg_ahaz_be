@@ -3,6 +3,7 @@
 namespace App\Multiplayer;
 
 use App\Multiplayer\Contracts\MultiplayerGame;
+use App\Multiplayer\Games\AyaJibo;
 use App\Multiplayer\Games\ClosestWins;
 use App\Multiplayer\Games\Dama;
 use App\Multiplayer\Games\Gebeta;
@@ -30,6 +31,7 @@ class GameRegistry
         WordRace::class,
         HangmanRace::class,
         FourInARow::class,
+        AyaJibo::class,
     ];
 
     public static function has(?string $slug): bool

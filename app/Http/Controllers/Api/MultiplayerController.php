@@ -223,7 +223,7 @@ class MultiplayerController extends Controller
 
             $room->refresh();
 
-            return $room->current_players >= $room->max_players && $room->startGame();
+            return $room->noteQuickSeat();
         });
     }
 
@@ -466,7 +466,7 @@ class MultiplayerController extends Controller
                         $participant->markReady();
 
                         $room->refresh();
-                        $started = $room->current_players >= $room->max_players && $room->startGame();
+                        $started = $room->noteQuickSeat();
 
                         return [$room, $started];
                     });
@@ -503,6 +503,18 @@ class MultiplayerController extends Controller
         }
 
         $participant = $room->participants()->where('user_id', $user->id)->first();
+
+        // A gathering quick-match room whose countdown ran out starts now:
+        // whichever seated player looks first starts it for everyone.
+        if ($participant && $room->status === 'waiting' && !empty($room->game_config['gather_until'])) {
+            RoomLock::attempt($room->room_code, function () use ($room, $user) {
+                $room->refresh();
+                if ($room->startIfGathered()) {
+                    RoomStateChanged::send($room->room_code, 'start', $user->id, $user->name);
+                }
+            });
+            $room->refresh()->load(['host:id,name', 'game:id,title,slug,mechanic,token_cost', 'participants.user:id,name']);
+        }
 
         if ($participant) {
             return response()->json([

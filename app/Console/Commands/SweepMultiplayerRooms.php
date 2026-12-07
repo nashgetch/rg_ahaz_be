@@ -30,12 +30,37 @@ class SweepMultiplayerRooms extends Command
 
     public function handle(): int
     {
+        $gathered = $this->startGatheredRooms();
         $timedOut = $this->resolveTimeouts();
         $closed = $this->closeAbandonedRooms();
+        if ($gathered) {
+            $this->info("Gathered rooms started: {$gathered}.");
+        }
 
         $this->info("Timeouts resolved: {$timedOut}. Rooms closed: {$closed}.");
 
         return self::SUCCESS;
+    }
+
+    /** Quick-match races whose gathering countdown ran out while nobody was looking. */
+    private function startGatheredRooms(): int
+    {
+        $started = 0;
+
+        MultiplayerRoom::query()
+            ->where('status', 'waiting')
+            ->whereNotNull('game_config->gather_until')
+            ->chunkById(200, function ($rooms) use (&$started) {
+                foreach ($rooms as $room) {
+                    $didStart = $this->withRoom($room, fn ($fresh) => $fresh->startIfGathered());
+                    if ($didStart) {
+                        RoomStateChanged::send($room->room_code, 'start');
+                        $started++;
+                    }
+                }
+            });
+
+        return $started;
     }
 
     private function resolveTimeouts(): int

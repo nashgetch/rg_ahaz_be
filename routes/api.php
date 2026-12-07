@@ -147,6 +147,7 @@ Route::prefix('v1')->middleware(['auth:sanctum', 'sanctum.access'])->group(funct
         Route::prefix('play')->group(function () {
             Route::post('/rooms/{roomCode}/start', [GameRoomController::class, 'start']);
             Route::post('/rooms/{roomCode}/action', [GameRoomController::class, 'action']);
+            Route::post('/rooms/{roomCode}/report', [GameRoomController::class, 'report'])->middleware('throttle:20,1');
             Route::get('/rooms/{roomCode}/state', [GameRoomController::class, 'state']);
         });
 

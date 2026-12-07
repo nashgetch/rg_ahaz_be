@@ -233,6 +233,45 @@ class ArenaGamesTest extends TestCase
         $this->assertNotSame($code, $third->json('data.room_code'));
     }
 
+    public function test_races_gather_up_to_eight_and_start_after_a_short_countdown(): void
+    {
+        $game = Game::where('slug', 'hangman-race')->firstOrFail();
+        [$alice, $bob, $carol] = [$this->user('alice'), $this->user('bob'), $this->user('carol')];
+
+        $code = $this->as($alice)->postJson(self::API . '/quick-match', ['game_id' => $game->id])->assertOk()->json('data.room_code');
+        $room = MultiplayerRoom::where('room_code', $code)->firstOrFail();
+        $this->assertSame(8, $room->max_players);
+        $this->assertArrayNotHasKey('gather_until', $room->game_config, 'alone: no countdown yet');
+
+        // The second player starts the countdown instead of the game.
+        $this->assertFalse($this->as($bob)->postJson(self::API . '/quick-match', ['game_id' => $game->id])->assertOk()->json('data.matched'));
+        $this->assertSame('waiting', $room->fresh()->status);
+        $this->assertNotNull($room->fresh()->game_config['gather_until']);
+
+        // A third finds the same room while it gathers.
+        $this->assertSame($code, $this->as($carol)->postJson(self::API . '/quick-match', ['game_id' => $game->id])->json('data.room_code'));
+
+        // Looking before the countdown ends changes nothing; after it, the race starts with three.
+        $this->as($alice)->getJson(self::API . "/rooms/{$code}")->assertOk()->assertJsonPath('data.status', 'waiting');
+        $this->travel(21)->seconds();
+        $this->as($alice)->getJson(self::API . "/rooms/{$code}")->assertOk()->assertJsonPath('data.status', 'in_progress');
+        $this->as($carol)->postJson(self::API . "/play/rooms/{$code}/start")->assertOk()->assertJsonCount(3, 'data.state.players');
+    }
+
+    public function test_a_gathering_room_left_with_one_player_waits_for_another(): void
+    {
+        $game = Game::where('slug', 'word-race')->firstOrFail();
+        [$alice, $bob] = [$this->user('alice'), $this->user('bob')];
+
+        $code = $this->as($alice)->postJson(self::API . '/quick-match', ['game_id' => $game->id])->json('data.room_code');
+        $this->as($bob)->postJson(self::API . '/quick-match', ['game_id' => $game->id])->assertOk();
+        $this->as($bob)->postJson(self::API . "/rooms/{$code}/leave")->assertOk();
+
+        $this->travel(21)->seconds();
+        $this->as($alice)->getJson(self::API . "/rooms/{$code}")->assertOk()->assertJsonPath('data.status', 'waiting');
+        $this->assertArrayNotHasKey('gather_until', MultiplayerRoom::where('room_code', $code)->first()->game_config);
+    }
+
     public function test_a_player_who_is_waiting_can_be_seen_and_joined_by_others(): void
     {
         $game = Game::where('slug', 'quiz-duel')->firstOrFail();
