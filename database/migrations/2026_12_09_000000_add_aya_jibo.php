@@ -24,7 +24,15 @@ return new class extends Migration
                 $table->text('message');
                 $table->string('status', 20)->default('open');
                 $table->timestamps();
-                $table->unique(['room_id', 'message_id', 'reporter_user_id']);
+            });
+        }
+
+        // One report per message per player. A short name: MySQL allows 64
+        // characters, and the generated one is longer. Added separately so a
+        // server where the table was created but the index failed can re-run this.
+        if (!Schema::hasIndex('multiplayer_chat_reports', 'mp_chat_reports_once')) {
+            Schema::table('multiplayer_chat_reports', function (Blueprint $table) {
+                $table->unique(['room_id', 'message_id', 'reporter_user_id'], 'mp_chat_reports_once');
             });
         }
 
