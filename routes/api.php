@@ -185,6 +185,9 @@ Route::prefix('v1')->middleware(['auth:sanctum', 'sanctum.access'])->group(funct
     // Word Grid Blitz and Letter Leap: the server holds the letters and the score
     Route::post('/word-rounds/word', [\App\Http\Controllers\Api\WordRoundController::class, 'word'])->middleware('throttle:180,1');
     Route::post('/word-rounds/shuffle', [\App\Http\Controllers\Api\WordRoundController::class, 'shuffle'])->middleware('throttle:30,1');
+    // Solo Word Race: one guess at a time, marked on the server
+    Route::post('/word-race-solo/guess', [\App\Http\Controllers\Api\SoloWordRaceController::class, 'guess'])->middleware('throttle:60,1');
+
     Route::get('/word-rounds/state', [\App\Http\Controllers\Api\WordRoundController::class, 'state']);
 
     Route::get('/geo-questions/round-state', [GeoQuestionController::class, 'roundState']);

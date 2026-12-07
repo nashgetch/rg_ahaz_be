@@ -8,6 +8,7 @@ use App\Models\Round;
 use App\Models\User;
 use App\Services\Games\Replay\ReplayRegistry;
 use App\Services\Games\Replay\ReplayRejected;
+use App\Services\Games\SoloWordRace;
 use App\Services\Games\WordRoundRules;
 use Illuminate\Http\Request;
 use Illuminate\Http\JsonResponse;
@@ -146,6 +147,9 @@ class GameController extends Controller
                     if (isset($activeRound->game_data['deal'])) {
                         $responseData['deal'] = $activeRound->game_data['deal'];
                     }
+                    if (isset($activeRound->game_data['race'])) {
+                        $responseData['race'] = SoloWordRace::view($activeRound->game_data['race']);
+                    }
                     if (isset($activeRound->game_data['words'])) {
                         $responseData['words'] = WordRoundRules::view($activeRound->game_data['words']);
                     }
@@ -205,6 +209,9 @@ class GameController extends Controller
                 if (isset($activeRound->game_data['deal'])) {
                     $responseData['deal'] = $activeRound->game_data['deal'];
                 }
+                if (isset($activeRound->game_data['race'])) {
+                    $responseData['race'] = SoloWordRace::view($activeRound->game_data['race']);
+                }
                 if (isset($activeRound->game_data['words'])) {
                     $responseData['words'] = WordRoundRules::view($activeRound->game_data['words']);
                 }
@@ -261,6 +268,11 @@ class GameController extends Controller
                 ];
             }
 
+            // Solo Word Race: the server picks the word and keeps it to itself.
+            if ($game->slug === SoloWordRace::SLUG) {
+                $gameData = ['race' => SoloWordRace::fresh()];
+            }
+
             // Word games: the server deals the letters and keeps the score.
             if (WordRoundRules::kindFor($game->slug)) {
                 $gameData = ['words' => WordRoundRules::fresh($game->slug)];
@@ -304,6 +316,9 @@ class GameController extends Controller
 
             if (isset($gameData['words'])) {
                 $responseData['words'] = WordRoundRules::view($gameData['words']);
+            }
+            if (isset($gameData['race'])) {
+                $responseData['race'] = SoloWordRace::view($gameData['race']);
             }
             if (isset($gameData['deal'])) {
                 $responseData['deal'] = $gameData['deal'];
@@ -384,6 +399,11 @@ class GameController extends Controller
         // Whatever the client reports is replaced by that record.
         if ($game->slug === 'geo-sprint' && isset($round->game_data['geo'])) {
             $request->merge(['score' => (int) ($round->game_data['geo']['score'] ?? 0)]);
+        }
+
+        // Solo Word Race: every guess was marked and scored on the server.
+        if ($game->slug === SoloWordRace::SLUG) {
+            $request->merge(['score' => (int) ($round->game_data['race']['score'] ?? 0)]);
         }
 
         // The word games too: every word was checked and scored as it was played.

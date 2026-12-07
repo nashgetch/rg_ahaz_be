@@ -188,6 +188,7 @@ return [
         'geo-sprint'        => 15000,
         'codebreaker'       => 1900,
         'hangman'           => 1700,
+        'word-race-solo'    => 1100,
     ],
 
     /*

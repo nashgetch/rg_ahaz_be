@@ -266,7 +266,7 @@ trait BuildsGameSchema
             $table->unique(['game_id', 'period_type', 'period_key']);
         });
 
-        foreach ([['crazy', 'Crazy', 15], ['codebreaker', 'Codebreaker', 5], ['number-merge-2048', 'Number Merge 2048', 15], ['geo-sprint', 'Geo Sprint', 8], ['quiz-duel', 'Quiz Duel', 5], ['closest-wins', 'Closest Wins', 5], ['mind-duel', 'Mind Duel', 3], ['dama', 'Dama', 5], ['word-race', 'Word Race', 5], ['word-grid-blitz', 'Word Grid Blitz', 10], ['letter-leap', 'Letter Leap', 12], ['math-sprint-duel', 'Math Sprint Duel', 10], ['rapid-recall', 'Rapid Recall', 8], ['pixel-reveal', 'Pixel Reveal', 7]] as [$slug, $title, $cost]) {
+        foreach ([['crazy', 'Crazy', 15], ['codebreaker', 'Codebreaker', 5], ['number-merge-2048', 'Number Merge 2048', 15], ['geo-sprint', 'Geo Sprint', 8], ['quiz-duel', 'Quiz Duel', 5], ['closest-wins', 'Closest Wins', 5], ['mind-duel', 'Mind Duel', 3], ['dama', 'Dama', 5], ['word-race', 'Word Race', 5], ['word-grid-blitz', 'Word Grid Blitz', 10], ['letter-leap', 'Letter Leap', 12], ['math-sprint-duel', 'Math Sprint Duel', 10], ['rapid-recall', 'Rapid Recall', 8], ['pixel-reveal', 'Pixel Reveal', 7], ['hangman-race', 'Hangman Race', 5], ['word-race-solo', 'Word Race Solo', 8]] as [$slug, $title, $cost]) {
             Game::create([
                 'slug' => $slug,
                 'title' => $title,
