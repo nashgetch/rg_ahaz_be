@@ -131,7 +131,7 @@ trait BuildsGameSchema
             $table->text('message');
             $table->string('status', 20)->default('open');
             $table->timestamps();
-            $table->unique(['room_id', 'message_id', 'reporter_user_id']);
+            $table->unique(['room_id', 'message_id', 'reporter_user_id'], 'mp_chat_reports_once');
         });
 
         Schema::create('multiplayer_participants', function (Blueprint $table) {
