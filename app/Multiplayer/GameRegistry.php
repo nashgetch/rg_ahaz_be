@@ -9,6 +9,7 @@ use App\Multiplayer\Games\Gebeta;
 use App\Multiplayer\Games\Ludo;
 use App\Multiplayer\Games\MindDuel;
 use App\Multiplayer\Games\QuizDuel;
+use App\Multiplayer\Games\HangmanRace;
 use App\Multiplayer\Games\WordRace;
 
 /**
@@ -26,6 +27,7 @@ class GameRegistry
         Dama::class,
         Ludo::class,
         WordRace::class,
+        HangmanRace::class,
     ];
 
     public static function has(?string $slug): bool

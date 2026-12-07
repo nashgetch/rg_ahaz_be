@@ -82,7 +82,7 @@ With `scripts/local/dev.sh --fresh` running:
 
 ```
 cd rg_ahaz_be
-PHP_INI_SCAN_DIR=":$(pwd)/scripts/local/php" vendor/bin/phpunit tests/Feature/MultiplayerIntegrityTest.php tests/Feature/LeaderboardIntegrityTest.php tests/Feature/QuestionBankTest.php tests/Feature/ArenaGamesTest.php tests/Feature/BoardGamesTest.php tests/Feature/LudoTest.php tests/Feature/DailyProgressTest.php tests/Feature/SoloRoundGiveUpTest.php tests/Feature/WordRaceTest.php tests/Feature/WordRoundTest.php tests/Feature/NumberMergeReplayTest.php tests/Feature/MathSprintReplayTest.php tests/Feature/RapidRecallReplayTest.php tests/Feature/PixelRevealReplayTest.php tests/Feature/TestPhonesTest.php
+PHP_INI_SCAN_DIR=":$(pwd)/scripts/local/php" vendor/bin/phpunit tests/Feature/MultiplayerIntegrityTest.php tests/Feature/LeaderboardIntegrityTest.php tests/Feature/QuestionBankTest.php tests/Feature/ArenaGamesTest.php tests/Feature/BoardGamesTest.php tests/Feature/LudoTest.php tests/Feature/DailyProgressTest.php tests/Feature/SoloRoundGiveUpTest.php tests/Feature/WordRaceTest.php tests/Feature/WordRoundTest.php tests/Feature/NumberMergeReplayTest.php tests/Feature/MathSprintReplayTest.php tests/Feature/RapidRecallReplayTest.php tests/Feature/PixelRevealReplayTest.php tests/Feature/TestPhonesTest.php tests/Feature/HangmanRaceTest.php tests/Feature/SoloWordRaceTest.php
 python3 scripts/local/smoke-api.py        # real HTTP + MySQL: rooms, bets, scoring, leaderboards
 node scripts/local/smoke-realtime.cjs     # real websockets through Reverb
 node scripts/local/smoke-arena.cjs        # Quiz Duel and Mind Duel end to end
