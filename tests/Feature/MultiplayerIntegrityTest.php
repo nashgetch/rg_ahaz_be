@@ -329,6 +329,77 @@ class MultiplayerIntegrityTest extends TestCase
         $this->assertSame($alice->id, (int) $room->fresh()->winner_user_id);
     }
 
+    public function test_host_can_start_without_a_player_who_never_got_ready(): void
+    {
+        [$room, $alice, $bob] = $this->waitingRoom('crazy');
+        $carol = $this->user('carol');
+        $room->addParticipant($carol);
+        $this->as($alice)->postJson(self::API . "/rooms/{$room->room_code}/ready")->assertOk();
+        $this->as($bob)->postJson(self::API . "/rooms/{$room->room_code}/ready")->assertOk();
+
+        // Asked plainly, the host is told who is holding things up.
+        $this->as($alice)->postJson(self::API . "/rooms/{$room->room_code}/start")
+            ->assertStatus(400)
+            ->assertJsonPath('data.not_ready', ['carol']);
+
+        // Only the host, once ready, may leave anyone out.
+        $this->as($bob)->postJson(self::API . "/rooms/{$room->room_code}/start", ['without_unready' => true])->assertStatus(403);
+
+        $this->as($alice)->postJson(self::API . "/rooms/{$room->room_code}/start", ['without_unready' => true])->assertOk();
+
+        $room->refresh();
+        $this->assertSame('in_progress', $room->status);
+        $this->assertSame(2, (int) $room->current_players);
+        $this->assertFalse($room->participants()->where('user_id', $carol->id)->exists());
+        // Carol never paid in, so she has lost nothing and is free to play elsewhere.
+        $this->assertSame(100, (int) $carol->fresh()->tokens_balance);
+        $this->as($carol)->getJson(self::API . '/my-active-room')->assertOk()->assertJsonPath('data', null);
+    }
+
+    public function test_the_host_cannot_leave_everyone_out(): void
+    {
+        [$room, $alice, $bob] = $this->waitingRoom('crazy');
+        $this->as($alice)->postJson(self::API . "/rooms/{$room->room_code}/ready")->assertOk();
+
+        // One ready player is not a game.
+        $this->as($alice)->postJson(self::API . "/rooms/{$room->room_code}/start", ['without_unready' => true])->assertStatus(400);
+        $this->assertSame('waiting', $room->fresh()->status);
+    }
+
+    public function test_pending_invitations_do_not_hold_up_the_start(): void
+    {
+        [$room, $alice, $bob] = $this->waitingRoom('crazy');
+        $dan = $this->user('dan');
+        MultiplayerParticipant::create(['room_id' => $room->id, 'user_id' => $dan->id, 'status' => 'invited', 'joined_at' => now()]);
+
+        $this->readyAndStart($room, $alice, $bob);
+        $this->assertSame('in_progress', $room->fresh()->status);
+    }
+
+    public function test_a_seated_player_is_told_which_game_and_can_leave_it_to_play_another(): void
+    {
+        [$running, , $bob] = $this->startedRoom('crazy');
+        [$other] = $this->waitingRoom('codebreaker');
+
+        // Joining any room while seated in a running game names that game...
+        $this->as($bob)->postJson(self::API . "/rooms/{$other->room_code}/join")
+            ->assertStatus(409)
+            ->assertJsonPath('data.seated_elsewhere', true)
+            ->assertJsonPath('data.room_code', $running->room_code)
+            ->assertJsonPath('data.room_status', 'in_progress')
+            ->assertJsonPath('data.game_slug', 'crazy');
+
+        // ...and so does opening a new room.
+        $this->as($bob)->postJson(self::API . '/rooms', [
+            'game_id' => $other->game_id, 'room_name' => 'Mine', 'max_players' => 2, 'game_duration' => 'normal',
+        ])->assertStatus(409)->assertJsonPath('data.room_code', $running->room_code);
+
+        // Leaving the running game (before it was even dealt) frees the seat at once.
+        $this->as($bob)->postJson(self::API . "/rooms/{$running->room_code}/leave")->assertOk();
+        $this->as($bob)->getJson(self::API . '/my-active-room')->assertOk()->assertJsonPath('data', null);
+        $this->as($bob)->postJson(self::API . "/rooms/{$other->room_code}/join")->assertOk();
+    }
+
     public function test_codebreaker_ends_when_the_clock_runs_out_even_if_nobody_acts(): void
     {
         [$room, $alice, $bob] = $this->waitingRoom('codebreaker');
