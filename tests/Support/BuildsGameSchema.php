@@ -121,6 +121,19 @@ trait BuildsGameSchema
             $table->timestamps();
         });
 
+        Schema::create('multiplayer_chat_reports', function (Blueprint $table) {
+            $table->id();
+            $table->foreignId('room_id');
+            $table->unsignedInteger('message_id');
+            $table->foreignId('reporter_user_id');
+            $table->bigInteger('reported_user_id');
+            $table->string('reported_name')->nullable();
+            $table->text('message');
+            $table->string('status', 20)->default('open');
+            $table->timestamps();
+            $table->unique(['room_id', 'message_id', 'reporter_user_id']);
+        });
+
         Schema::create('multiplayer_participants', function (Blueprint $table) {
             $table->id();
             $table->foreignId('room_id');
@@ -266,13 +279,13 @@ trait BuildsGameSchema
             $table->unique(['game_id', 'period_type', 'period_key']);
         });
 
-        foreach ([['crazy', 'Crazy', 15], ['codebreaker', 'Codebreaker', 5], ['number-merge-2048', 'Number Merge 2048', 15], ['geo-sprint', 'Geo Sprint', 8], ['quiz-duel', 'Quiz Duel', 5], ['closest-wins', 'Closest Wins', 5], ['mind-duel', 'Mind Duel', 3], ['dama', 'Dama', 5], ['word-race', 'Word Race', 5], ['word-grid-blitz', 'Word Grid Blitz', 10], ['letter-leap', 'Letter Leap', 12], ['math-sprint-duel', 'Math Sprint Duel', 10], ['rapid-recall', 'Rapid Recall', 8], ['pixel-reveal', 'Pixel Reveal', 7], ['hangman-race', 'Hangman Race', 5], ['word-race-solo', 'Word Race Solo', 8], ['four-in-a-row', 'Four in a Row', 3]] as [$slug, $title, $cost]) {
+        foreach ([['crazy', 'Crazy', 15], ['codebreaker', 'Codebreaker', 5], ['number-merge-2048', 'Number Merge 2048', 15], ['geo-sprint', 'Geo Sprint', 8], ['quiz-duel', 'Quiz Duel', 5], ['closest-wins', 'Closest Wins', 5], ['mind-duel', 'Mind Duel', 3], ['dama', 'Dama', 5], ['word-race', 'Word Race', 5], ['word-grid-blitz', 'Word Grid Blitz', 10], ['letter-leap', 'Letter Leap', 12], ['math-sprint-duel', 'Math Sprint Duel', 10], ['rapid-recall', 'Rapid Recall', 8], ['pixel-reveal', 'Pixel Reveal', 7], ['hangman-race', 'Hangman Race', 5], ['word-race-solo', 'Word Race Solo', 8], ['four-in-a-row', 'Four in a Row', 3], ['aya-jibo', 'Aya Jibo', 5]] as [$slug, $title, $cost]) {
             Game::create([
                 'slug' => $slug,
                 'title' => $title,
                 'description' => $title,
                 'mechanic' => 'multiplayer',
-                'config' => ['time_limit' => 300, 'winner_prize' => 15, 'max_players' => in_array($slug, ['mind-duel', 'dama', 'four-in-a-row'], true) ? 2 : 8] + ($slug === 'dama' ? ['variants' => ['tankegna', 'egregna']] : []),
+                'config' => ['time_limit' => 300, 'winner_prize' => 15, 'max_players' => in_array($slug, ['mind-duel', 'dama', 'four-in-a-row'], true) ? 2 : 8] + ($slug === 'dama' ? ['variants' => ['tankegna', 'egregna']] : []) + ($slug === 'aya-jibo' ? ['prize_per_player' => 10, 'min_paid_players' => 3] : []) + (in_array($slug, ['word-race', 'hangman-race'], true) ? ['quick_match_players' => 8, 'quick_match_gather' => 20] : []),
                 'token_cost' => $cost,
                 'max_score_reward' => 100,
                 'enabled' => true,

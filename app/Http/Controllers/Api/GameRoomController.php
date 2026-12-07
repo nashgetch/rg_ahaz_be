@@ -95,6 +95,42 @@ class GameRoomController extends Controller
         return $this->respond($room, $game);
     }
 
+    /**
+     * Report a chat message (Aya Jibo's village meeting) for a person to look
+     * at. One report per message per player; a player cannot report themselves.
+     */
+    public function report(Request $request, string $roomCode): JsonResponse
+    {
+        $data = $request->validate(['message_id' => 'required|integer|min:1']);
+
+        [$room, $game, $error] = $this->resolve($roomCode);
+        if ($error) {
+            return $error;
+        }
+
+        $message = collect($room->game_state['chat'] ?? [])->firstWhere('id', $data['message_id']);
+        if (!$message) {
+            return $this->fail('That message is no longer in the chat.', 404);
+        }
+        if ((int) $message['user_id'] === (int) Auth::id()) {
+            return $this->fail('You cannot report your own message.', 422);
+        }
+
+        DB::table('multiplayer_chat_reports')->insertOrIgnore([
+            'room_id' => $room->id,
+            'message_id' => (int) $message['id'],
+            'reporter_user_id' => Auth::id(),
+            'reported_user_id' => (int) $message['user_id'],
+            'reported_name' => $message['name'] ?? null,
+            'message' => (string) $message['text'],
+            'status' => 'open',
+            'created_at' => now(),
+            'updated_at' => now(),
+        ]);
+
+        return response()->json(['success' => true, 'message' => 'Thanks. Someone will look at it.']);
+    }
+
     /** The caller's current view. Also where an expired round gets resolved. */
     public function state(string $roomCode): JsonResponse
     {
@@ -174,14 +210,24 @@ class GameRoomController extends Controller
 
     private function save(MultiplayerRoom $room, MultiplayerGame $game, array $state, string $reason): void
     {
+        // A game may say who needs to hear about the change: everyone (the
+        // default), only the phones looking at some places, or nobody (Aya
+        // Jibo's computer villagers walking about out of sight).
+        $announce = $state['_announce'] ?? 'all';
+        unset($state['_announce']);
+
         $room->update(['game_state' => $state]);
 
         if ($result = $game->result($state)) {
             $this->complete($room, $result);
-            $reason = 'finished';
+            GameRoomUpdated::send($room->room_code, 'finished');
+
+            return;
         }
 
-        GameRoomUpdated::send($room->room_code, $reason);
+        if ($announce !== 'none') {
+            GameRoomUpdated::send($room->room_code, $reason, is_array($announce) ? array_values($announce) : null);
+        }
     }
 
     /** Record the result and pay the prize, exactly once. */
@@ -194,7 +240,22 @@ class GameRoomController extends Controller
             }
 
             $participants = $room->participants()->where('status', '!=', 'invited')->with('user:id,name')->get()->keyBy('user_id');
-            $prize = $result['winner'] ? (int) $room->game->getConfigValue('winner_prize', 0) : 0;
+
+            // One winner takes the game's prize. A team game (Aya Jibo) names
+            // every winner instead: they share a pool that grows with the number
+            // of people who played, paid only when enough real people played,
+            // so nobody can farm tokens off computer players.
+            if (isset($result['winners'])) {
+                $winners = array_map('intval', $result['winners']);
+                $humans = (int) ($result['humans'] ?? $participants->count());
+                $pool = $humans >= (int) $room->game->getConfigValue('min_paid_players', 3)
+                    ? $humans * (int) $room->game->getConfigValue('prize_per_player', 0)
+                    : 0;
+                $prize = $winners && $pool > 0 ? max(1, intdiv($pool, count($winners))) : 0;
+            } else {
+                $winners = $result['winner'] ? [(int) $result['winner']] : [];
+                $prize = $winners ? (int) $room->game->getConfigValue('winner_prize', 0) : 0;
+            }
 
             // Anyone the game did not rank (it never started for them) goes last.
             $order = array_column($result['ranking'], 'score', 'user_id');
@@ -211,7 +272,7 @@ class GameRoomController extends Controller
                 }
 
                 $rank++;
-                $isWinner = (int) $userId === (int) $result['winner'];
+                $isWinner = in_array((int) $userId, $winners, true);
 
                 $participant->update([
                     'status' => 'finished',
@@ -233,9 +294,11 @@ class GameRoomController extends Controller
             }
 
             if ($prize > 0) {
-                User::find($result['winner'])?->awardTokens($prize, 'prize', "Multiplayer {$room->game->title} winner", [
-                    'room_code' => $room->room_code,
-                ]);
+                foreach ($winners as $winnerId) {
+                    User::find($winnerId)?->awardTokens($prize, 'prize', "Multiplayer {$room->game->title} winner", [
+                        'room_code' => $room->room_code,
+                    ]);
+                }
             }
 
             $room->update([
@@ -283,7 +346,9 @@ class GameRoomController extends Controller
             'result' => $room->status === 'completed' ? [
                 'winner_user_id' => $room->winner_user_id,
                 'final_scores' => $room->final_scores ?? [],
-                'prize' => (int) $room->game->getConfigValue('winner_prize', 0),
+                // What this player won (a team game splits its pool), else the game's prize.
+                'prize' => (int) (collect($room->final_scores ?? [])->firstWhere('user_id', Auth::id())['tokens_change'] ?? 0)
+                    ?: (int) $room->game->getConfigValue('winner_prize', 0),
             ] : null,
             'you' => Auth::id(),
             'server_time' => now()->toISOString(),

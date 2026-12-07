@@ -15,7 +15,8 @@ class GameRoomUpdated implements ShouldBroadcastNow
 {
     use Dispatchable, InteractsWithSockets;
 
-    public function __construct(public string $roomCode, public string $reason = 'updated') {}
+    /** @param  ?array  $places  only phones looking at these places need to ask (Aya Jibo) */
+    public function __construct(public string $roomCode, public string $reason = 'updated', public ?array $places = null) {}
 
     public function broadcastOn(): PrivateChannel
     {
@@ -29,12 +30,12 @@ class GameRoomUpdated implements ShouldBroadcastNow
 
     public function broadcastWith(): array
     {
-        return ['reason' => $this->reason, 'timestamp' => now()->toISOString()];
+        return ['reason' => $this->reason, 'timestamp' => now()->toISOString()] + ($this->places === null ? [] : ['places' => $this->places]);
     }
 
     /** Never fails the request that triggered it. */
-    public static function send(string $roomCode, string $reason = 'updated'): void
+    public static function send(string $roomCode, string $reason = 'updated', ?array $places = null): void
     {
-        \App\Support\Broadcasts::later(new self($roomCode, $reason));
+        \App\Support\Broadcasts::later(new self($roomCode, $reason, $places));
     }
 }

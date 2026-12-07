@@ -260,6 +260,56 @@ class MultiplayerRoom extends Model
         return true;
     }
 
+    /**
+     * A player has just taken a quick-match seat. A full room starts at once.
+     * A game that gathers (the races: up to eight) starts a short countdown
+     * when the second player sits down, so more can join before it begins.
+     *
+     * @return bool whether the game started
+     */
+    public function noteQuickSeat(): bool
+    {
+        if ($this->current_players >= $this->max_players) {
+            return $this->startGame();
+        }
+
+        $gather = (int) ($this->game_config['quick_match_gather'] ?? 0);
+        $until = $this->game_config['gather_until'] ?? null;
+        $stale = $until && now()->gte(\Carbon\Carbon::parse($until));
+        if ($gather > 0 && $this->current_players >= 2 && (!$until || $stale)) {
+            $this->update(['game_config' => array_merge($this->game_config ?? [], [
+                'gather_until' => now()->addSeconds($gather)->toISOString(),
+            ])]);
+        }
+
+        return false;
+    }
+
+    /**
+     * Start a gathering quick-match room whose countdown has run out. If
+     * players left meanwhile and only one remains, the countdown is dropped
+     * until someone else sits down.
+     *
+     * @return bool whether the game started
+     */
+    public function startIfGathered(): bool
+    {
+        $until = $this->game_config['gather_until'] ?? null;
+        if ($this->status !== 'waiting' || !$until || now()->lt(\Carbon\Carbon::parse($until))) {
+            return false;
+        }
+
+        if ($this->participants()->where('status', '!=', 'invited')->count() < 2) {
+            $config = $this->game_config;
+            unset($config['gather_until']);
+            $this->update(['game_config' => $config]);
+
+            return false;
+        }
+
+        return $this->startGame();
+    }
+
     public function completeGame(): void
     {
         $participants = $this->participants()
