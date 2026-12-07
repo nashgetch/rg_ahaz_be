@@ -139,6 +139,11 @@ class BoardGamesTest extends TestCase
         $this->assertSame('', $state['board'][2][5]);
         $this->assertNull($state['must_continue']);
         $this->assertSame(1, $state['turn']);
+
+        // The other player can see the whole turn: both jumps and both pieces taken.
+        $this->assertSame([[5, 2], [3, 4], [1, 6]], $state['last_move']['path']);
+        $this->assertSame([[4, 3], [2, 5]], $state['last_move']['taken']);
+        $this->assertSame(0, $state['last_move']['seat']);
         $this->assertSame([2, 1], $game->view($state, self::ALICE)['scores']);
     }
 
