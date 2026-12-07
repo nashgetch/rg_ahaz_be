@@ -236,12 +236,21 @@ class Dama extends TurnBasedGame
         $state['must_continue'] = $continues ? [$toRow, $toCol] : null;
         $state['turn'] = $continues ? $seat : 1 - $seat;
         $state['quiet_moves'] = $captured ? 0 : $state['quiet_moves'] + 1;
+        // The whole turn so far, for the other player to see what happened:
+        // a chain of captures is several moves by the same piece in one turn.
+        $previous = $state['last_move'] ?? null;
+        $chain = $previous && ($previous['continues'] ?? false) && ($previous['seat'] ?? null) === $seat ? $previous : null;
+
         $state['last_move'] = [
             'from' => [$fromRow, $fromCol],
             'to' => [$toRow, $toCol],
             'captured' => $captured,
             'promoted' => $promoted,
             'continues' => $continues,
+            // Every square the piece stood on this turn, first to last.
+            'path' => $chain ? [...($chain['path'] ?? [$chain['from'], $chain['to']]), [$toRow, $toCol]] : [[$fromRow, $fromCol], [$toRow, $toCol]],
+            // Every square a piece was taken from this turn.
+            'taken' => array_values(array_filter([...($chain['taken'] ?? []), $captured])),
         ];
 
         return $state;
