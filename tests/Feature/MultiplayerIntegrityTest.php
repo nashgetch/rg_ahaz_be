@@ -166,6 +166,41 @@ class MultiplayerIntegrityTest extends TestCase
         $this->assertSettled($room, $winner, $loser, stake: 10, entryFee: 15);
     }
 
+    public function test_crazy_play_now_pairs_players_and_the_winner_takes_the_fixed_prize(): void
+    {
+        $alice = $this->user('alice');
+        $bob = $this->user('bob');
+        $crazy = Game::where('slug', 'crazy')->firstOrFail();
+
+        $code = $this->as($alice)->postJson(self::API . '/quick-match', ['game_id' => $crazy->id])->assertOk()->json('data.room_code');
+        $this->as($bob)->postJson(self::API . '/quick-match', ['game_id' => $crazy->id])->assertOk()
+            ->assertJsonPath('data.room_code', $code)
+            ->assertJsonPath('data.matched', true);
+
+        $room = MultiplayerRoom::where('room_code', $code)->firstOrFail();
+        $this->as($alice)->postJson(self::API . "/crazy/rooms/{$code}/start")->assertOk();
+
+        $room->refresh();
+        $state = $room->game_state;
+        $index = $state['current_player'];
+        $state['players'][$index]['hand'] = [$state['players'][$index]['hand'][0]];
+        $room->update(['game_state' => $state]);
+        $winner = $state['players'][$index]['user_id'] === $alice->id ? $alice : $bob;
+        $loser = $winner->is($alice) ? $bob : $alice;
+
+        $this->as($winner)->postJson(self::API . "/crazy/rooms/{$code}/play-card", [
+            'cards' => [['id' => $state['players'][$index]['hand'][0]['id']]],
+        ])->assertOk();
+        $this->as($winner)->getJson(self::API . "/crazy/rooms/{$code}/status")->assertOk();
+
+        $prize = (int) $crazy->getConfigValue('winner_prize');
+        $this->assertSame('completed', $room->fresh()->status);
+        $this->assertSame($prize, (int) $winner->fresh()->earned_tokens_balance);
+        $this->assertSame(0, (int) $loser->fresh()->earned_tokens_balance);
+        $scores = collect($room->fresh()->final_scores)->keyBy('user_id');
+        $this->assertSame($prize, $scores[$winner->id]['tokens_change']);
+    }
+
     // --------------------------------------------------------- code breaker
 
     public function test_codebreaker_bet_is_paid_to_the_highest_score_once(): void

@@ -405,7 +405,8 @@ class MultiplayerController extends Controller
         $user = Auth::user();
         $game = Game::find($data['game_id']);
 
-        if (!$game->enabled || !GameRegistry::has($game->slug)) {
+        // Crazy runs on its own controller but is dealt the same way once the room starts.
+        if (!$game->enabled || !(GameRegistry::has($game->slug) || $game->slug === 'crazy')) {
             return response()->json(['success' => false, 'message' => 'Play now is not available for this game.'], 400);
         }
 

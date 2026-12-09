@@ -1484,6 +1484,13 @@ class MultiplayerCrazyController extends Controller
                 $totalWinnings = $settlement['pot'];
                 $isBettingGame = $totalWinnings > 0;
 
+                // Without a challenge (always so in Play now) the winner takes the
+                // game's fixed prize, like every other multiplayer game.
+                $fixedPrize = !$isBettingGame && $winnerParticipant ? (int) $room->game->getConfigValue('winner_prize', 0) : 0;
+                if ($fixedPrize > 0) {
+                    $winnerParticipant->user->awardTokens($fixedPrize, 'prize', 'Multiplayer Crazy winner', ['room_code' => $room->room_code]);
+                }
+
                 // Calculate tokens awarded to winner (before using in closure)
                 $tokensAwarded = 0;
                 if ($winnerParticipant) {
@@ -1497,7 +1504,7 @@ class MultiplayerCrazyController extends Controller
                 }
                 
                 // Create final scores array with token changes (corrected calculation)
-                $finalScores = $participants->where('status', '!=', 'invited')->sortByDesc('score')->values()->map(function ($participant, $index) use ($winnerParticipant, $originalBetAmounts, $totalWinnings, $isBettingGame, $gameState) {
+                $finalScores = $participants->where('status', '!=', 'invited')->sortByDesc('score')->values()->map(function ($participant, $index) use ($winnerParticipant, $originalBetAmounts, $totalWinnings, $isBettingGame, $gameState, $fixedPrize) {
                     $userId = $participant->user_id;
                     $betAmount = $originalBetAmounts[$userId] ?? 0;
                     $tokensChange = 0;
@@ -1510,8 +1517,8 @@ class MultiplayerCrazyController extends Controller
                             $tokensChange = -$betAmount; // Losers lose their bet amount
                         }
                     } else {
-                        // No tokens awarded in non-betting games
-                        $tokensChange = 0;
+                        // The fixed prize, if the game has one.
+                        $tokensChange = $winnerParticipant && $userId === $winnerParticipant->user_id ? $fixedPrize : 0;
                     }
                     
                     $playerIndex = $this->getPlayerIndex($gameState, $userId);
@@ -2612,7 +2619,8 @@ class MultiplayerCrazyController extends Controller
                 $now = now();
                 
                 // Clear notifications older than 30 seconds
-                if ($now->diffInSeconds($notificationTime) > 30) {
+                // Carbon 3 gives a signed difference: measure the age either way round.
+                if (abs($now->diffInSeconds($notificationTime)) > 30) {
                     unset($gameState['last_notification']);
                     \Log::info('Cleared old notification to prevent redundant alerts', [
                         'notification_type' => $notification['type'] ?? 'unknown',
