@@ -368,7 +368,7 @@ class ArenaGamesTest extends TestCase
         $game = Game::where('slug', 'quiz-duel')->firstOrFail();
 
         $this->as($this->user('poor', 2))->postJson(self::API . '/quick-match', ['game_id' => $game->id])->assertStatus(400);
-        $this->as($this->user('alice'))->postJson(self::API . '/quick-match', ['game_id' => Game::where('slug', 'crazy')->value('id')])->assertStatus(400);
+        $this->as($this->user('alice'))->postJson(self::API . '/quick-match', ['game_id' => Game::where('slug', 'codebreaker')->value('id')])->assertStatus(400);
     }
 
     // ---------------------------------------------------------------- Dama
