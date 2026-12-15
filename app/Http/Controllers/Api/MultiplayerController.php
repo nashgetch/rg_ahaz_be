@@ -1234,6 +1234,12 @@ class MultiplayerController extends Controller
 
         $participant = $room->participants()->where('user_id', Auth::id())->first();
 
+        // A "play now" room need not wait for every seat or the countdown: once
+        // two or more have paid in, any of them can start it with whoever is there.
+        if ($room->game_config['quick_match'] ?? false) {
+            return $this->startQuickRoomNow($room, $participant);
+        }
+
         if (!$participant || !$participant->canStartGame()) {
             return response()->json([
                 'success' => false,
@@ -1295,6 +1301,46 @@ class MultiplayerController extends Controller
                 'room_code' => $room->room_code,
                 'status' => $room->status
             ]
+        ]);
+    }
+
+    /**
+     * Start a "play now" room at once with the players already in it (two or
+     * more, every one of them paid in), instead of waiting for the gathering
+     * countdown or the last seat. Pending invitations do not hold it up.
+     */
+    private function startQuickRoomNow(MultiplayerRoom $room, ?MultiplayerParticipant $participant): JsonResponse
+    {
+        if (!$participant || !in_array($participant->status, ['ready', 'playing'], true)) {
+            return response()->json(['success' => false, 'message' => 'You cannot start this game'], 403);
+        }
+
+        // The route already holds this room's lock (room.lock), so a player
+        // sitting down cannot slip in between this check and the start.
+        $room->refresh();
+        $outcome = match (true) {
+            $room->status === 'in_progress' => 'already',
+            $room->status !== 'waiting' => 'closed',
+            $room->participants()->where('status', 'ready')->count() < 2 => 'alone',
+            default => $room->startGame() ? 'started' : 'closed',
+        };
+
+        if ($outcome === 'alone') {
+            return response()->json(['success' => false, 'message' => 'Wait for at least one more player to start.'], 400);
+        }
+        if ($outcome === 'closed') {
+            return response()->json(['success' => false, 'message' => 'Cannot start game at this time'], 400);
+        }
+
+        if ($outcome === 'started') {
+            $user = Auth::user();
+            RoomStateChanged::send($room->room_code, 'start', $user->id, $user->name);
+        }
+
+        return response()->json([
+            'success' => true,
+            'message' => 'Game started successfully',
+            'data' => ['room_code' => $room->room_code, 'status' => $room->fresh()->status],
         ]);
     }
 

@@ -258,6 +258,30 @@ class ArenaGamesTest extends TestCase
         $this->as($carol)->postJson(self::API . "/play/rooms/{$code}/start")->assertOk()->assertJsonCount(3, 'data.state.players');
     }
 
+    public function test_two_players_in_a_play_now_room_can_start_without_waiting(): void
+    {
+        $game = Game::where('slug', 'hangman-race')->firstOrFail();
+        [$alice, $bob, $carol] = [$this->user('alice'), $this->user('bob'), $this->user('carol')];
+
+        $code = $this->as($alice)->postJson(self::API . '/quick-match', ['game_id' => $game->id])->json('data.room_code');
+
+        // Alone, there is nobody to play: Start now waits for a second player.
+        $this->as($alice)->postJson(self::API . "/rooms/{$code}/start")->assertStatus(400);
+
+        $this->as($bob)->postJson(self::API . '/quick-match', ['game_id' => $game->id])->assertOk();
+
+        // Someone who is not at the table cannot start it.
+        $this->as($carol)->postJson(self::API . "/rooms/{$code}/start")->assertStatus(403);
+
+        // Any player at the table can, with six seats still open and the countdown running.
+        $this->as($bob)->postJson(self::API . "/rooms/{$code}/start")->assertOk()->assertJsonPath('data.status', 'in_progress');
+        $this->assertSame('in_progress', MultiplayerRoom::where('room_code', $code)->first()->status);
+
+        // A second tap (or the countdown running out) changes nothing.
+        $this->as($alice)->postJson(self::API . "/rooms/{$code}/start")->assertOk()->assertJsonPath('data.status', 'in_progress');
+        $this->as($alice)->postJson(self::API . "/play/rooms/{$code}/start")->assertOk()->assertJsonCount(2, 'data.state.players');
+    }
+
     public function test_a_gathering_room_left_with_one_player_waits_for_another(): void
     {
         $game = Game::where('slug', 'word-race')->firstOrFail();
