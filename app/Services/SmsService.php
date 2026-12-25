@@ -25,6 +25,19 @@ class SmsService
             'message' => $message,
         ];
 
+        // Logged before the call so the attempt shows up even if it fails.
+        // The message carries the login code, a credential, so in production
+        // the code is masked; everywhere else the payload is logged as sent.
+        $loggedPayload = $payload;
+        if (app()->environment('production')) {
+            $loggedPayload['message'] = preg_replace('/\d{6}/', '******', $message);
+        }
+        Log::info('Sending SMS request to provider.', [
+            'url' => $baseUrl,
+            'api_key_sent' => $apiKey !== '',
+            'payload' => $loggedPayload,
+        ]);
+
         try {
             $request = Http::timeout(15)
                 ->acceptJson()
@@ -56,7 +69,6 @@ class SmsService
                 ];
             }
 
-            // The message text is left out on purpose: it carries the login code.
             Log::info('SMS provider accepted request.', [
                 'status' => $response->status(),
                 'phone' => $phone,
