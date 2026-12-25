@@ -56,6 +56,13 @@ class SmsService
                 ];
             }
 
+            // The message text is left out on purpose: it carries the login code.
+            Log::info('SMS provider accepted request.', [
+                'status' => $response->status(),
+                'phone' => $phone,
+                'response' => $decoded ?? $raw,
+            ]);
+
             return [
                 'success' => true,
                 'message' => 'SMS sent successfully.',
